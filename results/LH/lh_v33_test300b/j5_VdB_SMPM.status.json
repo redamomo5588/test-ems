@@ -1,0 +1,14 @@
+{
+ "alias": "SMPM",
+ "side": "LH",
+ "tag": "lh_v33_test300b",
+ "status": "OK 94.3 s",
+ "extracted": true,
+ "slices": true,
+ "last_timestep": 299,
+ "last_energy_dB": -0.0,
+ "speed_MCps": 121.899,
+ "wall_s": 548,
+ "run_exit": false,
+ "run_id": "46644210469"
+}
