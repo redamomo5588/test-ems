@@ -1,0 +1,14 @@
+{
+ "alias": "PX+",
+ "side": "RADB",
+ "tag": "rad_v33_full",
+ "status": "OK 5447.9 s",
+ "extracted": true,
+ "slices": true,
+ "last_timestep": 72152,
+ "last_energy_dB": -40.04,
+ "speed_MCps": 217.957,
+ "wall_s": 5835,
+ "run_exit": false,
+ "run_id": "46745357439"
+}
