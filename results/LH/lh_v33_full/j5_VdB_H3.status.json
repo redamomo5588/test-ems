@@ -1,0 +1,14 @@
+{
+ "alias": "H3",
+ "side": "LH",
+ "tag": "lh_v33_full",
+ "status": "OK 3101.3 s",
+ "extracted": true,
+ "slices": true,
+ "last_timestep": 23664,
+ "last_energy_dB": -40.46,
+ "speed_MCps": 124.679,
+ "wall_s": 3554,
+ "run_exit": false,
+ "run_id": "46646890145"
+}
