@@ -1,0 +1,14 @@
+{
+ "alias": "PY+",
+ "side": "RADS",
+ "tag": "rad_v33_full",
+ "status": "OK 6744.2 s",
+ "extracted": true,
+ "slices": true,
+ "last_timestep": 53998,
+ "last_energy_dB": -40.11,
+ "speed_MCps": 126.298,
+ "wall_s": 7189,
+ "run_exit": false,
+ "run_id": "46745384396"
+}
