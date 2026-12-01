@@ -115,7 +115,7 @@ jobs:
           python3 - "$c" <<'EOF'
           import sys, os, re, json
           c = sys.argv[1]; log = open(os.path.join(c, 'openEMS.log'), errors='replace').read() if os.path.exists(os.path.join(c, 'openEMS.log')) else ''
-          ts = re.findall(r'Timestep:\s*([0-9]+).*?Energy: ~([0-9.e+-]+) \(\s*-?([0-9.]+)dB\)', log)
+          ts = re.findall(r'Timestep:\s*([0-9]+).*?Energy: ~([0-9.e+-]+) \(\s*-?\s*([0-9.]+)dB\)', log)
           sp = re.findall(r'Speed:\s*([0-9.]+) MCells/s', log); rp = open('run_py.log', errors='replace').read()
           st = dict(alias=os.environ['ALIAS'], side=os.environ['SIDE'], tag=os.environ['TAG'], status=open(os.path.join(c, 'STATUS')).read().strip() if os.path.exists(os.path.join(c, 'STATUS')) else 'no STATUS',
                     extracted=os.path.exists(os.path.join(c, 'result_t15.npz')), slices=os.path.exists(os.path.join(c, 'slices.npz')),
