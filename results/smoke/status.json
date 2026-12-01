@@ -1,0 +1,18 @@
+{
+ "ok": true,
+ "nproc": 4,
+ "cpu": "Intel(R) Xeon(R) 6975P-C",
+ "wall_s": 308.591,
+ "last_timestep": 2000,
+ "speed_MCps": [
+  128.2,
+  128.4,
+  128.4,
+  125.8,
+  128.6
+ ],
+ "max_rss_kB": 2701468,
+ "openems": "f1d021db79acbd644ebcc899247bec72d0f55f9d Fri Nov 20 20:29:06 2026 +0100",
+ "run_id": "46634253236",
+ "runner": "GitHub Actions 1000000363"
+}
