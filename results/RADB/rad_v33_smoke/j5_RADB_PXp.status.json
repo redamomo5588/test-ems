@@ -1,0 +1,14 @@
+{
+ "alias": "PX+",
+ "side": "RADB",
+ "tag": "rad_v33_smoke",
+ "status": "OK 266.4 s",
+ "extracted": true,
+ "slices": true,
+ "last_timestep": 1499,
+ "last_energy_dB": -0.0,
+ "speed_MCps": 121.259,
+ "wall_s": 1964,
+ "run_exit": false,
+ "run_id": "46737338905"
+}
