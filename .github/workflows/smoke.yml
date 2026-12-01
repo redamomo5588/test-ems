@@ -40,6 +40,11 @@ jobs:
           git log -1 --format='%H %cd' > /opt/openEMS/commit.txt
           ./update_openEMS.sh /opt/openEMS > /tmp/build.log 2>&1 || (tail -40 /tmp/build.log; exit 1)
           test -x /opt/openEMS/bin/openEMS
+          echo "build log lines: $(wc -l < /tmp/build.log)"; tail -5 /tmp/build.log
+      - name: openEMS identity
+        run: |
+          ls /opt/openEMS/bin; cat /opt/openEMS/commit.txt 2>/dev/null || echo "commit.txt missing (cached build)"
+          LD_LIBRARY_PATH=/opt/openEMS/lib /opt/openEMS/bin/openEMS --version 2>&1 | head -5 || true
       - name: Decrypt case
         env:
           RUN_KEY: ${{ secrets.RUN_KEY }}
@@ -68,7 +73,7 @@ jobs:
                     run_id=os.environ.get('GITHUB_RUN_ID'), runner=os.environ.get('RUNNER_NAME'))
           os.makedirs(os.environ['GITHUB_WORKSPACE'] + '/results/smoke', exist_ok=True)
           json.dump(st, open(os.environ['GITHUB_WORKSPACE'] + '/results/smoke/status.json', 'w'), indent=1)
-          print('status written, ok =', ok)
+          print('status written, ok =', ok); print(json.dumps(st))
           EOF
       - name: Encrypt log and push results
         run: |
@@ -76,4 +81,5 @@ jobs:
           age -r "$(cat $GITHUB_WORKSPACE/results_recipient.txt)" -o $GITHUB_WORKSPACE/results/smoke/run.tar.xz.age run.tar.xz
           cd $GITHUB_WORKSPACE
           git config user.name "fdtd-bot"; git config user.email "fdtd-bot@users.noreply.github.com"
-          git add results/smoke && git commit -q -m "smoke results run $GITHUB_RUN_ID" && git push -q
+          git add results/smoke && git commit -q -m "smoke results run $GITHUB_RUN_ID"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
