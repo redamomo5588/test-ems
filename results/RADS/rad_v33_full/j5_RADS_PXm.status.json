@@ -1,0 +1,14 @@
+{
+ "alias": "PX-",
+ "side": "RADS",
+ "tag": "rad_v33_full",
+ "status": "OK 7116.3 s",
+ "extracted": true,
+ "slices": true,
+ "last_timestep": 55912,
+ "last_energy_dB": -40.04,
+ "speed_MCps": 124.145,
+ "wall_s": 7696,
+ "run_exit": false,
+ "run_id": "46745384396"
+}
