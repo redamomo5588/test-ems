@@ -1,0 +1,79 @@
+name: smoke
+# Build openEMS (pinned commit), decrypt the smoke case, run 2000 FDTD steps, record speed.
+# Inputs and logs are encrypted; only a timing summary is stored in plain text.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'jobs/smoke/**'
+      - '.github/workflows/smoke.yml'
+permissions:
+  contents: write
+concurrency:
+  group: smoke
+  cancel-in-progress: false
+env:
+  OEMS_COMMIT: f1d021db79acbd644ebcc899247bec72d0f55f9d
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: System libraries
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq build-essential cmake git libhdf5-dev libvtk9-dev \
+            libboost-all-dev libcgal-dev libtinyxml-dev qtbase5-dev libvtk9-qt-dev age xz-utils > /tmp/apt.log 2>&1
+      - name: Cache openEMS build
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: /opt/openEMS
+          key: openems-${{ env.OEMS_COMMIT }}-ubuntu24-v1
+      - name: Build openEMS (pinned commit)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          sudo mkdir -p /opt/openEMS && sudo chown $USER /opt/openEMS
+          git clone -q https://github.com/thliebig/openEMS-Project.git /tmp/oems
+          cd /tmp/oems && git checkout -q $OEMS_COMMIT && git submodule update -q --init --recursive
+          git log -1 --format='%H %cd' > /opt/openEMS/commit.txt
+          ./update_openEMS.sh /opt/openEMS > /tmp/build.log 2>&1 || (tail -40 /tmp/build.log; exit 1)
+          test -x /opt/openEMS/bin/openEMS
+      - name: Decrypt case
+        env:
+          RUN_KEY: ${{ secrets.RUN_KEY }}
+        run: |
+          mkdir -p /tmp/case && cd /tmp/case
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in $GITHUB_WORKSPACE/jobs/smoke/model.xml.xz.enc | xz -d > model.xml
+          echo "$(sha256sum model.xml | cut -c1-64)" | diff - $GITHUB_WORKSPACE/jobs/smoke/model.sha256
+      - name: Run 2000 steps
+        run: |
+          cd /tmp/case
+          export LD_LIBRARY_PATH=/opt/openEMS/lib:$LD_LIBRARY_PATH
+          start=$(date +%s.%N)
+          /usr/bin/time -v /opt/openEMS/bin/openEMS model.xml --engine=multithreaded --numThreads=$(nproc) > run.log 2>&1 || echo "OPENEMS_EXIT=$?" >> run.log
+          end=$(date +%s.%N)
+          python3 - "$start" "$end" <<'EOF'
+          import sys, re, json, os, platform, subprocess
+          t0, t1 = float(sys.argv[1]), float(sys.argv[2]); log = open('run.log', errors='replace').read()
+          mc = re.findall(r'Speed:\s*([0-9.]+)\s*MC/s', log)
+          ts = re.findall(r'Timestep:\s*([0-9]+)', log)
+          rss = re.findall(r'Maximum resident set size \(kbytes\):\s*([0-9]+)', log)
+          ok = 'OPENEMS_EXIT' not in log
+          cpu = [l.split(':', 1)[1].strip() for l in open('/proc/cpuinfo') if l.startswith('model name')][:1]
+          st = dict(ok=ok, nproc=os.cpu_count(), cpu=cpu[0] if cpu else '', wall_s=round(t1 - t0, 3), last_timestep=int(ts[-1]) if ts else None,
+                    speed_MCps=[float(x) for x in mc][-5:], max_rss_kB=int(rss[0]) if rss else None,
+                    openems=open('/opt/openEMS/commit.txt').read().strip() if os.path.exists('/opt/openEMS/commit.txt') else 'cached',
+                    run_id=os.environ.get('GITHUB_RUN_ID'), runner=os.environ.get('RUNNER_NAME'))
+          os.makedirs(os.environ['GITHUB_WORKSPACE'] + '/results/smoke', exist_ok=True)
+          json.dump(st, open(os.environ['GITHUB_WORKSPACE'] + '/results/smoke/status.json', 'w'), indent=1)
+          print('status written, ok =', ok)
+          EOF
+      - name: Encrypt log and push results
+        run: |
+          cd /tmp/case && tar cJf run.tar.xz run.log
+          age -r "$(cat $GITHUB_WORKSPACE/results_recipient.txt)" -o $GITHUB_WORKSPACE/results/smoke/run.tar.xz.age run.tar.xz
+          cd $GITHUB_WORKSPACE
+          git config user.name "fdtd-bot"; git config user.email "fdtd-bot@users.noreply.github.com"
+          git add results/smoke && git commit -q -m "smoke results run $GITHUB_RUN_ID" && git push -q
