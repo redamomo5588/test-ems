@@ -1,1 +1,1 @@
-{"side": "RADB", "tag": "rad_v33_smoke", "cases": ["PX+"], "nrts_override": "1500"}
+{"side": "RADB", "tag": "rad_v33_full", "cases": ["PX+", "PX-", "PY+", "PY-"], "nrts_override": ""}
