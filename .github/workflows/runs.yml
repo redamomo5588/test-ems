@@ -121,6 +121,13 @@ jobs:
                     extracted=os.path.exists(os.path.join(c, 'result_t15.npz')), slices=os.path.exists(os.path.join(c, 'slices.npz')),
                     last_timestep=int(ts[-1][0]) if ts else None, last_energy_dB=-float(ts[-1][2]) if ts else None, speed_MCps=float(sp[-1]) if sp else None,
                     wall_s=int(re.findall(r'WALL_S=([0-9]+)', rp)[-1]) if 'WALL_S=' in rp else None, run_exit='RUN_EXIT' in rp, run_id=os.environ.get('GITHUB_RUN_ID'))
+          # verdict (2026-12-02): openEMS stops on NaN as if the end criterion was reached -> check the energy trace itself
+          db = [-float(t[2]) for t in ts]; bad = []
+          if re.search(r'Energy: ~\s*(inf|nan)', log, re.I) or 'nandB' in log: bad.append('diverged (inf/NaN energy)')
+          if db and min(db) < db[-1] - 10.0: bad.append('energy grew %.2f dB above its minimum' % (db[-1] - min(db)))
+          if not db or db[-1] > -40.0: bad.append('not settled (last %s dB > -40)' % (db[-1] if db else None))
+          if 'Max. number of timesteps was reached' in log: bad.append('max timesteps reached')
+          st['verdict'] = 'FAIL: ' + '; '.join(bad) if bad else 'PASS'
           json.dump(st, open('status.json', 'w'), indent=1); print(json.dumps(st))
           EOF
           tar cJf pack.tar.xz --ignore-failed-read run_py.log slices.log "$c"/result_t15.npz "$c"/result_manifest.json "$c"/manifest.json "$c"/port_table.json \
