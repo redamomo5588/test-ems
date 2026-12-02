@@ -1,0 +1,14 @@
+{
+ "alias": "VIA_b2403",
+ "side": "VIA",
+ "tag": "via_real_v34l",
+ "status": "OK",
+ "extracted": false,
+ "slices": false,
+ "last_timestep": 149685,
+ "last_energy_dB": -42.72,
+ "speed_MCps": 189.52,
+ "wall_s": 1247,
+ "run_exit": false,
+ "run_id": "46979196465"
+}
