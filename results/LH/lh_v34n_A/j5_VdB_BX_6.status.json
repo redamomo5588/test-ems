@@ -1,0 +1,15 @@
+{
+ "alias": "BX.6",
+ "side": "LH",
+ "tag": "lh_v34n_A",
+ "status": "OK 10009.2 s",
+ "extracted": true,
+ "slices": true,
+ "last_timestep": 68208,
+ "last_energy_dB": -40.3,
+ "speed_MCps": 132.476,
+ "wall_s": 10727,
+ "run_exit": false,
+ "run_id": "47115974347",
+ "verdict": "PASS"
+}
