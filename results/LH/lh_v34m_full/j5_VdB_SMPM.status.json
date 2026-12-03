@@ -1,0 +1,15 @@
+{
+ "alias": "SMPM",
+ "side": "LH",
+ "tag": "lh_v34m_full",
+ "status": "OK 3675.1 s",
+ "extracted": true,
+ "slices": true,
+ "last_timestep": 26448,
+ "last_energy_dB": -40.1,
+ "speed_MCps": 126.404,
+ "wall_s": 4158,
+ "run_exit": false,
+ "run_id": "46996841082",
+ "verdict": "PASS"
+}
