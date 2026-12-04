@@ -127,16 +127,99 @@ jobs:
           if db and min(db) < db[-1] - 10.0: bad.append('energy grew %.2f dB above its minimum' % (db[-1] - min(db)))
           if not db or db[-1] > -40.0: bad.append('not settled (last %s dB > -40)' % (db[-1] if db else None))
           if 'Max. number of timesteps was reached' in log: bad.append('max timesteps reached')
+          if re.search(r'forced timestep.*larger than calculated timestep', log, re.I): bad.append('forced time step above the solver CFL step')
+          dt = re.findall(r'FDTD timestep is:\s*([0-9.e+-]+)', log); json.dump(dict(timestep_s=float(dt[-1]) if dt else None), open('timestep.json', 'w'))   # r-8: inside the encrypted pack only
           st['verdict'] = 'FAIL: ' + '; '.join(bad) if bad else 'PASS'
           json.dump(st, open('status.json', 'w'), indent=1); print(json.dumps(st))
           EOF
-          tar cJf pack.tar.xz --ignore-failed-read run_py.log slices.log "$c"/result_t15.npz "$c"/result_manifest.json "$c"/manifest.json "$c"/port_table.json \
+          tar cJf pack.tar.xz --ignore-failed-read run_py.log slices.log timestep.json "$c"/result_t15.npz "$c"/result_manifest.json "$c"/manifest.json "$c"/port_table.json \
             "$c"/STATUS "$c"/openEMS.log "$c"/slices.npz $(ls "$c" | grep -E '^(port_ut|port_it|Vload)' | sed "s#^#$c#")
-          ls -la pack.tar.xz
           D=$GITHUB_WORKSPACE/results/$SIDE/$TAG; mkdir -p $D
           age -r "$(cat $GITHUB_WORKSPACE/results_recipient.txt)" -o $D/$n.tar.xz.age pack.tar.xz
           cp status.json $D/$n.status.json
           cd $GITHUB_WORKSPACE
           git config user.name "fdtd-bot"; git config user.email "fdtd-bot@users.noreply.github.com"
           git add results && git commit -q -m "results $SIDE $TAG $n (run $GITHUB_RUN_ID)"
+          for i in $(seq 1 12); do git pull -q --rebase origin main && git push -q && echo pushed && break; sleep $((RANDOM % 20 + 5)); done
+      - name: Dielectric pack (W = sqrt(kappa dV/2) E) for the GitHub P_diel matrix
+        if: always()
+        env:
+          RUN_KEY: ${{ secrets.RUN_KEY }}
+        run: |
+          cd /tmp/w; c=$(ls -d sim/*/ | head -1)
+          if [ -f "$c/Ediel.h5" ]; then   # r-5 (Red 2026-12-04): after the results push; r-8: no clear-text values in the log
+            mkdir -p /tmp/edart
+            /opt/emvenv/bin/python -I diel_q.py pack "$c" > dielpack.log 2>&1 && echo "dielectric pack: exit 0" || echo "dielectric pack: FAILED"
+            if [ -f "$c/ediel_w.npz" ]; then
+              mkdir -p /tmp/edart && openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in "$c/ediel_w.npz" -out "/tmp/edart/ediel_${ALIAS}.npz.enc"
+            fi
+            openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in dielpack.log -out "/tmp/edart/dielpack_${ALIAS}.log.enc"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ediel-${{ matrix.alias }}
+          path: /tmp/edart/
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: warn
+  diel:
+    needs: [plan, build, run]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      SIDE: ${{ needs.plan.outputs.side }}
+      TAG: ${{ needs.plan.outputs.tag }}
+    steps:
+      - name: Free disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/share/boost "$AGENT_TOOLSDIRECTORY" || true
+          df -h / | tail -1
+      - uses: actions/checkout@v4
+      - name: Runtime libraries
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libhdf5-dev python3.12-dev age xz-utils > /tmp/apt.log 2>&1
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            /opt/openEMS
+            /opt/emvenv
+          key: ${{ env.CACHE_KEY }}
+          fail-on-cache-miss: true
+      - name: Decrypt bundle
+        env:
+          RUN_KEY: ${{ secrets.RUN_KEY }}
+        run: |
+          mkdir -p /tmp/w && cd /tmp/w
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in $GITHUB_WORKSPACE/jobs/$SIDE/bundle.tar.xz.enc > b.tar.xz
+          echo "$(sha256sum b.tar.xz | cut -c1-64)" | diff - $GITHUB_WORKSPACE/jobs/$SIDE/bundle.sha256
+          tar xJf b.tar.xz && rm b.tar.xz
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ediel-*
+          path: /tmp/edart
+          merge-multiple: true
+      - name: Dielectric-loss matrix Q (exact, all runs)
+        env:
+          RUN_KEY: ${{ secrets.RUN_KEY }}
+        run: |
+          mkdir -p /tmp/w/ed && cd /tmp/edart
+          for f in ediel_*.npz.enc; do a=${f#ediel_}; a=${a%.npz.enc}
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in "$f" -out "/tmp/w/ed/$a.npz" && rm "$f"; done
+          mkdir -p /tmp/w/plog; for f in dielpack_*.log.enc; do [ -f "$f" ] && openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in "$f" -out "/tmp/w/plog/${f%.enc}"; done
+          df -h / | tail -1
+          export DIEL_TAG="$TAG" DIEL_RUN_ID="$GITHUB_RUN_ID" DIEL_BUNDLE_SHA="$(cat $GITHUB_WORKSPACE/jobs/$SIDE/bundle.sha256)"   # r-3 binding
+          cd /tmp/w && /opt/emvenv/bin/python -I diel_q.py gram /tmp/w/ed /tmp/w/diel_matrix.npz > diel.log 2>&1; e=$?; echo "GRAM_EXIT=$e" >> diel.log; echo "gram exit $e"
+      - name: Encrypt, push
+        if: always()
+        run: |
+          cd /tmp/w; D=$GITHUB_WORKSPACE/results/$SIDE/$TAG; mkdir -p $D
+          tar cJf dpack.tar.xz --ignore-failed-read diel_matrix.npz diel.log plog
+          age -r "$(cat $GITHUB_WORKSPACE/results_recipient.txt)" -o $D/diel_matrix.tar.xz.age dpack.tar.xz
+          python3 -c "import json,re,os; l=open('diel.log').read() if os.path.exists('diel.log') else ''; json.dump(dict(ok=('GRAM_EXIT=0' in l), run_id=os.environ.get('GITHUB_RUN_ID')), open('$D/diel.status.json','w'), indent=1)"
+          cd $GITHUB_WORKSPACE
+          git config user.name "fdtd-bot"; git config user.email "fdtd-bot@users.noreply.github.com"
+          git add results && git commit -q -m "results $SIDE $TAG dielectric matrix (run $GITHUB_RUN_ID)"
           for i in $(seq 1 12); do git pull -q --rebase origin main && git push -q && echo pushed && break; sleep $((RANDOM % 20 + 5)); done
