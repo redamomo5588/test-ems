@@ -1,0 +1,15 @@
+{
+ "alias": "BY.6",
+ "side": "LH",
+ "tag": "lh_v34p_full",
+ "status": "OK 11770.7 s",
+ "extracted": true,
+ "slices": true,
+ "last_timestep": 64584,
+ "last_energy_dB": -40.11,
+ "speed_MCps": 125.826,
+ "wall_s": 12392,
+ "run_exit": false,
+ "run_id": "47328555337",
+ "verdict": "PASS"
+}
