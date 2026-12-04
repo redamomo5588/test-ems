@@ -1,0 +1,15 @@
+{
+ "alias": "H2",
+ "side": "LH",
+ "tag": "lh_v34r_full",
+ "status": "OK 4000.7 s",
+ "extracted": true,
+ "slices": true,
+ "last_timestep": 20184,
+ "last_energy_dB": -40.2,
+ "speed_MCps": 129.351,
+ "wall_s": 4989,
+ "run_exit": false,
+ "run_id": "47430956742",
+ "verdict": "PASS"
+}
