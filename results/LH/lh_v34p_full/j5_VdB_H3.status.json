@@ -1,0 +1,15 @@
+{
+ "alias": "H3",
+ "side": "LH",
+ "tag": "lh_v34p_full",
+ "status": "OK 4857.1 s",
+ "extracted": true,
+ "slices": true,
+ "last_timestep": 26676,
+ "last_energy_dB": -41.1,
+ "speed_MCps": 126.759,
+ "wall_s": 5475,
+ "run_exit": false,
+ "run_id": "47328555337",
+ "verdict": "PASS"
+}
