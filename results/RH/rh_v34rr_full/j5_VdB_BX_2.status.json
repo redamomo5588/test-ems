@@ -1,0 +1,15 @@
+{
+ "alias": "BX.2",
+ "side": "RH",
+ "tag": "rh_v34rr_full",
+ "status": "OK 4524.5 s",
+ "extracted": true,
+ "slices": true,
+ "last_timestep": 21902,
+ "last_energy_dB": -40.76,
+ "speed_MCps": 130.343,
+ "wall_s": 5314,
+ "run_exit": false,
+ "run_id": "47534755669",
+ "verdict": "PASS"
+}
