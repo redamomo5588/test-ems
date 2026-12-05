@@ -1,0 +1,15 @@
+{
+ "alias": "BY.6",
+ "side": "RH",
+ "tag": "rh_v34rr_full",
+ "status": "OK 13757.9 s",
+ "extracted": true,
+ "slices": true,
+ "last_timestep": 64308,
+ "last_energy_dB": -40.41,
+ "speed_MCps": 124.541,
+ "wall_s": 14548,
+ "run_exit": false,
+ "run_id": "47534755669",
+ "verdict": "PASS"
+}
