@@ -1,0 +1,15 @@
+{
+ "alias": "SMPM",
+ "side": "RH",
+ "tag": "rh_v34rr_full",
+ "status": "OK 3830.9 s",
+ "extracted": true,
+ "slices": true,
+ "last_timestep": 17475,
+ "last_energy_dB": -40.21,
+ "speed_MCps": 122.905,
+ "wall_s": 4559,
+ "run_exit": false,
+ "run_id": "47534755669",
+ "verdict": "PASS"
+}
