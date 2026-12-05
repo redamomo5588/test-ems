@@ -1,0 +1,15 @@
+{
+ "alias": "H2",
+ "side": "RH",
+ "tag": "rh_v34rr_full",
+ "status": "OK 4223.6 s",
+ "extracted": true,
+ "slices": true,
+ "last_timestep": 20271,
+ "last_energy_dB": -40.25,
+ "speed_MCps": 129.072,
+ "wall_s": 4946,
+ "run_exit": false,
+ "run_id": "47534755669",
+ "verdict": "PASS"
+}
