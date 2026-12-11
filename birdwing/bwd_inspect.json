@@ -1,0 +1,520 @@
+{
+ "title": "Data from: BirdWingData: wingspan and wing area data of birds compiled from multiple literature sources and original measurements",
+ "license": {
+  "value": null,
+  "name": null,
+  "url": null
+ },
+ "custom_fields": [],
+ "description": "<table><tr><td><p dir=\"ltr\">Data on wingspan, wing area, and body mass of birds compiled from 25 published literature sources and unpublished data. The dataset covers 856 species of birds across 95 families and 28 orders.</p></td></tr></table><p></p>",
+ "files": {
+  "ReferenceList_ver2.1.csv": {
+   "header": [
+    "First author",
+    "Year",
+    "Journal",
+    "Original data format",
+    "No. of species",
+    "Original measurement included",
+    "Cited data included",
+    "Body mass",
+    "Wingspan",
+    "Wing area",
+    "Wingspan definition",
+    "Wing area definition",
+    "URL/DOI for references",
+    "Place of data",
+    "Details"
+   ],
+   "n_rows": 27,
+   "wingbeat_like_columns": []
+  },
+  "BirdWingData_tidy_ver2.1.csv": {
+   "header": [
+    "Species_original",
+    "Sex",
+    "Adult_Juvenile",
+    "BirdTree_WJSpecID",
+    "Species_BirdTree",
+    "Species_IOC13.1",
+    "Order_IOC13.1",
+    "Family_IOC13.1",
+    "English.name_IOC13.1",
+    "Multiling_IOC13.1_Japanese",
+    "N_studies",
+    "body.mass_g",
+    "wingspan_m",
+    "wing.area_m2",
+    "ref",
+    "def_span",
+    "def_area"
+   ],
+   "n_rows": 2358,
+   "wingbeat_like_columns": []
+  },
+  "HeaderInfo_Reference_ver2.1.txt": {
+   "text": "Header information for \"ReferenceList.csv\"\n\nFirst author:\t\tSurname of the first author\r\n\nYear:\t\t\tPublished year\r\n\nJournal:\t\tJournal name where the data were published\r\n\nOriginal data format:\tFormat of the data file (PDF, Excel, CSV, Word)\r\n\nNo. of species:\t\tNumber of species included in the dataset\r\n\nOriginal measurement:\tWhether wing morphology data based on original measurement were included [0 (No)/1 (Yes)]\r\n\nCited data:\t\tWhether wing morphology data cited from other literature were included [0 (No)/1 (Yes)]\r\n\nBody mass:\t\tWhether data on body mass were included [0 (No)/1 (Yes)]\r\n\nWingspan:\t\tWhether data on wingspan were included [0 (No)/1 (Yes)]\r\n\nWing area:\t\tWhether data on wing area were included [0 (No)/1 (Yes)]\r\n\nWingspan definition:\t\n\tA-II\tThe length of the body between the two wings was included; two wings\r\n\tA-I\tThe length of the body between the two wings was included; ONE wing\r\n\tB-II\tThe length of the body between the two wings was NOT included; two wings\r\n\tB-I\tThe length of the body between the two wings was NOT included; ONE wing\r\n\t?\tNot certain\r\n\nWing area definition:\t\n\tA-II\tThe area of the body between the two wings was included; two wings\r\n\tA-I\tThe area of the body between the two wings was included; ONE wing\r\n\tB-II\tThe area of the body between the two wings was NOT included; two wings\r\n\tB-I\tThe area of the body between the two wings was NOT included; ONE wing\r\n\t?\tNot certain\r\n\nURL/DOI for references:\tWebsite links for each reference\r\n\nPlace of data:\t\tWhere the data are presented in the literature\r\n\nDetails:\t\tFull information for citation"
+  },
+  "FamilyCoverage_ver2.1.csv": {
+   "header": [
+    "Family (253 families)",
+    "No. of species (IOC 13.1)",
+    "No. of species in BirdWingData (95 families)",
+    "Species covered (%)"
+   ],
+   "n_rows": 253,
+   "wingbeat_like_columns": []
+  },
+  "SpeciesList_ver2.1.csv": {
+   "header": [
+    "Order_IOC13.1\n(N = 28 )",
+    "Family_IOC13.1\n(N = 95)",
+    "Species_IOC13.1\n(N = 856)",
+    "English.name_IOC13.1",
+    "Multiling_IOC13.1_Japanese"
+   ],
+   "n_rows": 856,
+   "wingbeat_like_columns": []
+  },
+  "HeaderInfo_BirdWingData_ver2.1.txt": {
+   "text": "Header information for \"BirdWingData_tidy.csv\"\n\nSpecies_original:\tLatin name provided in the cited literature\n* Note that the Latin names are copied exactly as per the original description, even if there appear to be spelling errors\n\nSex:\n\tM: male \n\tF: female \n\tUnknown: described as \"unknown\" in the cited literature \n\tNA: no specific information provided in the cited literature\n\nAdult_Juvenile:\t\n\tA: adult;\n\tJ: juvenile;\n\tNA: no specific information provided in the cited literature\r\n\n\nBirdTree_WJSpecID:\tSpecies ID in BirdTree.org\n\t\nSpecies_BirdTree:\tLatin name in BirdTree.org\n\nSpecies_IOC13.1:\tLatin name in IOC World Bird List (v13.1)\n\nOrder_IOC13.1:\tOrder name in IOC World Bird List (v13.1)\n\nFamily_IOC13.1:\tFamily name in IOC World Bird List (v13.1)\n\nEnglish.name_IOC.13.1:\tSpecies name in English in IOC World Bird List (v13.1)\n\nMultiling_IOC13.1_Japanese:\tSpecies name in Japanese in \"Multiling\" in IOC World Bird List (v13.1)\n\nN_studies:\tNumber of studies providing data for the species within BirdWingData, counted based on \"Species_original\" \n\nbody.mass_g:\tData on body mass (g)\n\nwingspan_m:\tData on wingspan (m)\n\nwing.area_m2:\tData on wing area (m2)\n\nref:\tSurname of the first author and published year of the data source\n\ndef_span:\t\n\tA-II: The length of the body between the two wings was included; two wings\r\n\tA-I: The length of the body between the two wings was included; ONE wing\r\n\tB-II: The length of the body between the two wings was NOT included; two wings\r\n\tB-I: The length of the body between the two wings was NOT included; ONE wing\r\n\t?: Not certain\n\ndef_area:\n\tA-II: The area of the body between the two wings was included; two wings\r\n\tA-I: The area of the body between the two wings was included; ONE wing\r\n\tB-II: The area of the body between the two wings was NOT included; two wings\r\n\tB-I: The area of the body between the two wings was NOT included; ONE wing\r\n\t?: Not certain\r\n"
+  },
+  "ReadMe_CSV_ver2.1.txt": {
+   "text": "--------------------------\nBirdWingData version 2.1\nCSV format (tidy data)\n\nupdated on 04 July, 2024\n--------------------------\n\n[How to cite this dataset]\n- Shiomi, K., Tatani, M., Kikuchi, D.M. (2024) BirdWingData: wingspan and wing area data of birds compiled from multiple literature sources and original measurements. Ecological Research, DOI:10.1111/1440-1703.12502\n\n- Shiomi, K., Tatani, M., Kikuchi, D.M. (2024) Data from: BirdWingData: wingspan and wing area data of birds compiled from multiple literature sources and original measurements. figshare, DOI:10.6084/m9.figshare.23537892\n\n\n[Acknowledgements]\nWe are grateful to Yasuyuki Saito for his cooperation in correcting the dataset and to Jun Hosoya and Yawara Takeda for their help in obtaining photos of the Northern Boobook wings.\n\n\n[Datafiles in BirdWingData]\n\u30fb\"ReadMe.txt\": This file\n\n\u30fb\"BirdWingData_tidy.csv\": Main file\nWingspan, wing area, body mass, and additonal data for each species are listed. \"NA\" means that no specific information is provided in the cited literature.\n***** Please first check \"HeaderInfo-BirdWingData.txt\" for details ***** \n\n\u30fb\"ReferenceList.csv\": Information of cited literature\n\"NA\" means that no specific information exists for the data source.\n***** Please first check \"HeaderInfo-Reference.txt\" for details ***** \n\n\u30fb\"SpeciesList.csv\": List of included species\nTaxonomy follows IOC World Bird List (v13.1).\n\n\u30fb\"OrderCoverage.csv\": Information of the inclusion proportion for each order\nTaxonomy follows IOC World Bird List (v13.1).\n\n\u30fb\"FamilyCoverage.csv\": Information of the inclusion proportion for each family\nTaxonomy follows IOC World Bird List (v13.1).\n\n\u30fb\"(first author's surname)_(year).csv\" in \"EachDataset\" folder: Individual tables of wingspans and/or wing areas copied from the cited papers\nThese files are included to share CSV-formatted data when the original files were published in PDF format. Please see the original literatures for details of the tables.\n\r\n\n[Notes]\n* When using any data from BirdWingData, please cite the literature providing the original data, in addition to our data paper. Note that the literature cited in BirdWingData often compiles data originally published in other papers.\n\n* Definitions of \"wingspan\" and \"wing area\" vary across studies, and some papers do not clearly mention their definitions. Please check \"ReferenceList.csv\" and \"HeaderInfo-Reference.csv\" for the definitions used in each paper.\n\r\n\r\n[Contact]\nwing.measurement@gmail.com\n\n* If you find any mistakes or have suggestions for improvement, please inform the authors.\n\n\n"
+  },
+  "OrderCoverage_ver2.1.csv": {
+   "header": [
+    "Order (44 orders)",
+    "No. of species (IOC 13.1)",
+    "No. of Species in BirdWingData (28 orders)",
+    "Species covered (%)"
+   ],
+   "n_rows": 44,
+   "wingbeat_like_columns": []
+  },
+  "ReadMe_Excel_ver2.1.txt": {
+   "text": "--------------------------\nBirdWingData version 2.1\nMicrosoft Excel format\n\nupdated on 04 July, 2024\n--------------------------\n\n[How to cite this dataset]\n- Shiomi, K., Tatani, M., Kikuchi, D.M. (2024) BirdWingData: wingspan and wing area data of birds compiled from multiple literature sources and original measurements. Ecological Research, DOI:10.1111/1440-1703.12502\n\n- Shiomi, K., Tatani, M., Kikuchi, D.M. (2024) Data from: BirdWingData: wingspan and wing area data of birds compiled from multiple literature sources and original measurements. figshare, DOI:10.6084/m9.figshare.23537892\n\n\n[Acknowledgements]\nWe are grateful to Yasuyuki Saito for his cooperation in correcting the dataset and to Jun Hosoya and Yawara Takeda for their help in obtaining photos of the Northern Boobook wings.\n\n\n[Datafiles in BirdWingData]\n\u30fb\"ReadMe.txt\": This file\n\n\u30fb\"BirdWingData.xlsx\": Main file\nWingspan, wing area, body mass, and additonal data for each species are listed. The data are sorted alphabetically by order, family, and species names. \"NA\" means that no specific information is provided in the cited literature.\n***** Please first check \"HeaderInfo\" sheet for details of each column ***** \n\n\u30fb\"DataInfo.xlsx\": Information of cited literature and included species\n\"NA\" means that no specific information exists for the data source.\n***** Please first check \"HeaderInfo\" sheet for details of \"ReferenceList\" sheet ***** \n\n\u30fb\"(first author's surname)_(year).csv\" in \"EachDataset\" folder: Individual tables including wingspans and/or wing areas copied from the cited papers\nThese files are included to share CSV-formatted data when the original files were published in PDF format. Please see the original literatures for details of the tables.\n\r\n\n[Notes]\n* When using any data from BirdWingData, please cite the literature providing the original data, in addition to our data paper. Note that the literature cited in BirdWingData often compiles data originally published in other papers.\n\n* Definitions of \"wingspan\" and \"wing area\" vary across studies, and some papers do not clearly mention their definitions. Please check \"ReferenceList\" sheet in \"DataInfo.xlsx\" for the definitions used in each paper.\r\n\n\r\n[Contact]\nwing.measurement@gmail.com\n\n* If you find any mistakes or have suggestions for improvement, please inform the authors.\n\n"
+  },
+  "Tanaka_2017.csv": {
+   "header": [
+    "Order",
+    "Taxon",
+    "Weight (kg)",
+    "Wing area (m2)",
+    "Wing span (m)",
+    "Aspect ratio",
+    "Wing loading (N/m2)",
+    "General ecological division",
+    "Reference"
+   ],
+   "n_rows": 23,
+   "wingbeat_like_columns": []
+  },
+  "Hedenstro\u0308m_2016.csv": {
+   "header": [
+    "Species",
+    "",
+    "N",
+    "Mass (kg)",
+    "\u00b1SD",
+    "Span (m)",
+    "\u00b1SD",
+    "Wing area (m2)",
+    "\u00b1SD",
+    "Aspect ratio",
+    "\u00b1SD?",
+    "Wing loading",
+    "\u00b1SD"
+   ],
+   "n_rows": 8,
+   "n_species": 5,
+   "wingbeat_like_columns": []
+  },
+  "Alerstam_2017.csv": {
+   "header": [
+    "Species",
+    "N (mass)",
+    "Mass (kg)",
+    "N (b)",
+    "b: Wingspan (m)",
+    "N (S)",
+    "S: Wing area (m2)"
+   ],
+   "n_rows": 130,
+   "n_species": 130,
+   "wingbeat_like_columns": []
+  },
+  "Bruderer_2010.csv": {
+   "header": [
+    "species",
+    "body-mass (kg)",
+    "wing-span (m)",
+    "wing-area (m2)",
+    "source"
+   ],
+   "n_rows": 158,
+   "n_species": 158,
+   "wingbeat_like_columns": []
+  },
+  "Skandalis_2017.csv": {
+   "header": [
+    "Species",
+    "sex",
+    "Average of BMAS g",
+    "Average of WSPN m",
+    "Average of WARE m^2",
+    "Count of Sex"
+   ],
+   "n_rows": 210,
+   "n_species": 113,
+   "wingbeat_like_columns": []
+  },
+  "Shirai_2013.csv": {
+   "header": [
+    "Variable",
+    "Males",
+    "SD",
+    "range",
+    "N",
+    "Females",
+    "SD",
+    "range",
+    "N"
+   ],
+   "n_rows": 9,
+   "wingbeat_like_columns": []
+  },
+  "Vincze_2019.csv": {
+   "header": [
+    "Species",
+    "Order",
+    "Wing span cm",
+    "SD",
+    "Wing area cm2",
+    "SD",
+    "Wing aspect ratio",
+    "SD",
+    "n",
+    "Flight type",
+    "Migration distance (km)",
+    "Male maximum body mass (g)",
+    "Male mean body mass (g)",
+    "n Male body mass",
+    "Female maximum body mass (g)",
+    "Female mean body mass (g)",
+    "n Female body mass",
+    "Source of body mass data",
+    "n",
+    "\u03b2 (SE)",
+    "p",
+    "95th quantile of residuals"
+   ],
+   "n_rows": 213,
+   "n_species": 213,
+   "wingbeat_like_columns": []
+  },
+  "Kikuchi_2019.csv": {
+   "header": [
+    "",
+    "Bird ID (tracker)",
+    "Capture site",
+    "Wing span (m)",
+    "Wing area (m2)",
+    "Weight (kg)",
+    "Minimum chemical power (W)"
+   ],
+   "n_rows": 25,
+   "wingbeat_like_columns": []
+  },
+  "Watanabe_2016.csv": {
+   "header": [
+    "Scientific name",
+    "body mass (g)",
+    "wing span (m)",
+    "wing area (m2)",
+    "REF"
+   ],
+   "n_rows": 109,
+   "wingbeat_like_columns": []
+  },
+  "Warham_1977.csv": {
+   "header": [
+    "Science name",
+    "Body weight (g)",
+    "Body weight (error) (g)",
+    "n",
+    "Total wing area (cm^2)",
+    "Total wing area (error) (cm^2)",
+    "n",
+    "Mean wing loading (N/m^2)",
+    "Mean wing loading (g/cm^2)",
+    "Wing span (cm)",
+    "Aspect ratio",
+    "Reference (source of weight data: (w), wing area: (a))"
+   ],
+   "n_rows": 48,
+   "wingbeat_like_columns": []
+  },
+  "Pennycuick_2008.csv": {
+   "header": [
+    "",
+    "species",
+    "mass-kg",
+    "wing_span-m",
+    "wing_area-m2",
+    "BMR-W"
+   ],
+   "n_rows": 220,
+   "n_species": 220,
+   "wingbeat_like_columns": []
+  },
+  "Hedenstro\u0308m_1992.csv": {
+   "header": [
+    "Species",
+    "sex",
+    "n",
+    "wing length mm",
+    "s.d.",
+    "tail length mm",
+    "s.d.",
+    "tarsus length mm",
+    "s.d.",
+    "wing span mm",
+    "s.d.",
+    "body mass g",
+    "s.d.",
+    "wing area cm2",
+    "s.d."
+   ],
+   "n_rows": 32,
+   "n_species": 16,
+   "wingbeat_like_columns": []
+  },
+  "Viscor_1987.csv": {
+   "header": [
+    "Species",
+    "BW",
+    "WA cm^2",
+    "WS cm"
+   ],
+   "n_rows": 346,
+   "n_species": 346,
+   "wingbeat_like_columns": []
+  },
+  "Claramunt_2012.csv": {
+   "header": [
+    "species",
+    "N",
+    "WS cm",
+    "WA cm2",
+    "TA cm2",
+    "AR",
+    "WL cm",
+    "SL cm",
+    "H"
+   ],
+   "n_rows": 35,
+   "n_species": 35,
+   "wingbeat_like_columns": []
+  },
+  "Mendelsohn_1989.csv": {
+   "header": [
+    "Species",
+    "Wing Area (cm2)",
+    "SD",
+    "N",
+    "Body Mass (g)",
+    "SD",
+    "N",
+    "Wing span (mm)",
+    "SD",
+    "N"
+   ],
+   "n_rows": 66,
+   "n_species": 66,
+   "wingbeat_like_columns": []
+  },
+  "Klaassen_2011.csv": {
+   "header": [
+    "Common name",
+    "Latin name",
+    "n",
+    "Wing span (m)",
+    "",
+    "n",
+    "Wing area (m2)",
+    "",
+    "n",
+    "Aspect ratio",
+    ""
+   ],
+   "n_rows": 7,
+   "wingbeat_like_columns": []
+  },
+  "Mendelsohn_1988.csv": {
+   "header": [
+    "Species",
+    "",
+    "Sex",
+    "Body mass AVG. (g)",
+    "N",
+    "Wing area AVG. (cm2)",
+    "N",
+    "Wing span AVG. (cm)",
+    "N"
+   ],
+   "n_rows": 6,
+   "n_species": 3,
+   "wingbeat_like_columns": []
+  },
+  "Spear_1997.csv": {
+   "header": [
+    "",
+    "Species-common name",
+    "Species-latin name",
+    "n",
+    "Mass (g)",
+    "s.d.",
+    "Wing span (mm)",
+    "s.d.",
+    "Wing area (cm2)",
+    "s.d.",
+    "Body area (cm2)",
+    "s.d.",
+    "Wing load (N m-2)",
+    "s.d.",
+    "Aspect ratio",
+    "s.d.",
+    "Ref"
+   ],
+   "n_rows": 101,
+   "wingbeat_like_columns": []
+  },
+  "Hertel_1999.csv": {
+   "header": [
+    "",
+    "Species (common name)",
+    "latin name",
+    "n",
+    "Mass (kg)",
+    "",
+    "Aspect ratio",
+    "",
+    "Wing loading (N m-2)",
+    "",
+    "Wing span (m)",
+    "",
+    "Wing area (m2)",
+    ""
+   ],
+   "n_rows": 9,
+   "wingbeat_like_columns": []
+  },
+  "Hambly_2004.csv": {
+   "header": [
+    "Variable ",
+    "Sunbirds",
+    "SEM",
+    "Starlings",
+    "SEM"
+   ],
+   "n_rows": 5,
+   "wingbeat_like_columns": []
+  },
+  "Sato_2010.csv": {
+   "header": [
+    "common name",
+    "species",
+    "n",
+    "body mass (kg)",
+    "girth length (m)",
+    "single wing length (m)",
+    "single wing area (m2)"
+   ],
+   "n_rows": 7,
+   "n_species": 7,
+   "wingbeat_like_columns": []
+  },
+  "Tanaka_2018.csv": {
+   "header": [
+    "Order",
+    "Taxon",
+    "Weight (kg)",
+    "Wing area (m\u00b2)",
+    "Wing span (m)",
+    "Aspect ratio",
+    "Wing loading (N/m2)",
+    "General ecological division",
+    "Reference"
+   ],
+   "n_rows": 109,
+   "wingbeat_like_columns": []
+  },
+  "Yong_1994.csv": {
+   "header": [
+    "Species",
+    "n",
+    "Mass (g)",
+    "Mass error (g)",
+    "Wing length (mm)",
+    "Wing length error (mm)",
+    "Wing width (mm)",
+    "Wing width error (mm)",
+    "Wing area (cm^2)",
+    "Wing area error (mm^2)",
+    "Wing span (mm)",
+    "Wing span error (mm)",
+    "Wing tip to first secondary (mm)",
+    "Wing tip to first secondary error (mm)",
+    "Wing tip to tenth primary (mm)",
+    "Wing tip to tenth primary error (mm)",
+    "Notch (mm)",
+    "Notch error (mm)",
+    "Ninth primary length (mm)",
+    "Ninth primary length error (mm)",
+    "Tail length (mm)",
+    "Tail length error (mm)",
+    "Tail graduation (mm)",
+    "Tail graduation error (mm)",
+    "Wing load (N/m^2)",
+    "Wing load error (N/m^2)",
+    "Aspect ratio",
+    "Aspect ratio error",
+    "Wing-span ratio",
+    "Wing-span ratio error"
+   ],
+   "n_rows": 4,
+   "n_species": 4,
+   "wingbeat_like_columns": []
+  },
+  "Va\u0301ga\u0301si_2016.csv": {
+   "header": [
+    "Species",
+    "Nonpass.pass",
+    "M.g",
+    "WS.b.m",
+    "WA.b.m2",
+    "WL.b.Nm-2",
+    "WS.m",
+    "WA.m2"
+   ],
+   "n_rows": 149,
+   "n_species": 149,
+   "wingbeat_like_columns": []
+  },
+  "Pennycuick_1987.csv": {
+   "header": [
+    "Species (common name)",
+    "latin name",
+    "n (wing)",
+    "Mass (kg)",
+    "Wing span (m)",
+    "Wing area (m2)",
+    "Wing loading (N m\u00af2)",
+    "Aspect ratio"
+   ],
+   "n_rows": 23,
+   "wingbeat_like_columns": []
+  }
+ }
+}
