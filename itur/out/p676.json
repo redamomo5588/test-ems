@@ -1,0 +1,152 @@
+{
+ "itur_version": "0.4.0",
+ "python": "3.12.16",
+ "P_hPa": 1013.25,
+ "T_K": 288.15,
+ "rho_gm3": 7.5,
+ "run_id": "48783076765",
+ "functions": [
+  "absolute_import",
+  "change_version",
+  "dataset_dir",
+  "division",
+  "gamma0_approx",
+  "gamma0_exact",
+  "gamma_exact",
+  "gammaw_approx",
+  "gammaw_exact",
+  "gaseous_attenuation_inclined_path",
+  "gaseous_attenuation_slant_path",
+  "gaseous_attenuation_terrestrial_path",
+  "get_input_type",
+  "get_version",
+  "load_data",
+  "np",
+  "os",
+  "prepare_input_array",
+  "prepare_output_array",
+  "prepare_quantity",
+  "print_function",
+  "radio_refractive_index",
+  "slant_inclined_path_equivalent_height",
+  "standard_pressure",
+  "standard_temperature",
+  "standard_water_vapour_density",
+  "topographic_altitude",
+  "total_water_vapour_content",
+  "u",
+  "warnings",
+  "zenit_water_vapour_attenuation"
+ ],
+ "rows": [
+  {
+   "f_GHz": 9.57,
+   "gamma0_exact_dB_per_km": 0.008135262939602001,
+   "gammaw_exact_dB_per_km": 0.005378766034176125,
+   "gamma0_approx_dB_per_km": 0.013514028973778125,
+   "gammaw_approx_dB_per_km": 0.013514028973778125,
+   "gamma_exact_dB_per_km": 0.013514028973778125,
+   "gamma_total_exact_dB_per_km": 0.013514028973778125,
+   "two_way_loss_dB": {
+    "1105.58062": 0.029881697063055164,
+    "2520.37144": 0.06812074532968579,
+    "4239.11896": 0.11457515289746438,
+    "21915.52668": 0.592334125058255,
+    "23838.42032": 0.6443062057871625,
+    "33373.81886": 0.9020295100793256
+   },
+   "gamma_total_approx_dB_per_km": 0.02702805794755625
+  },
+  {
+   "f_GHz": 9.76,
+   "gamma0_exact_dB_per_km": 0.008174134118027612,
+   "gammaw_exact_dB_per_km": 0.005635780286734034,
+   "gamma0_approx_dB_per_km": 0.013809914404761646,
+   "gammaw_approx_dB_per_km": 0.013809914404761646,
+   "gamma_exact_dB_per_km": 0.013809914404761646,
+   "gamma_total_exact_dB_per_km": 0.013809914404761646,
+   "two_way_loss_dB": {
+    "1105.58062": 0.030535947459526622,
+    "2520.37144": 0.06961222770921169,
+    "4239.11896": 0.1170837399784044,
+    "21915.52668": 0.6053030951721403,
+    "23838.42032": 0.6584130883278615,
+    "33373.81886": 0.9217791636332398
+   },
+   "gamma_total_approx_dB_per_km": 0.02761982880952329
+  },
+  {
+   "f_GHz": 9.94,
+   "gamma0_exact_dB_per_km": 0.00821172103261375,
+   "gammaw_exact_dB_per_km": 0.005888062751007847,
+   "gamma0_approx_dB_per_km": 0.014099783783621598,
+   "gammaw_approx_dB_per_km": 0.014099783783621598,
+   "gamma_exact_dB_per_km": 0.014099783783621598,
+   "gamma_total_exact_dB_per_km": 0.014099783783621598,
+   "two_way_loss_dB": {
+    "1105.58062": 0.03117689539472462,
+    "2520.37144": 0.07107338471683002,
+    "4239.11896": 0.1195413215381017,
+    "21915.52668": 0.6180083753843809,
+    "23838.42032": 0.6722331445101831,
+    "33373.81886": 0.9411272599195053
+   },
+   "gamma_total_approx_dB_per_km": 0.028199567567243195
+  },
+  {
+   "f_GHz": 10.13,
+   "gamma0_exact_dB_per_km": 0.008252212891564652,
+   "gammaw_exact_dB_per_km": 0.006164074287912771,
+   "gamma0_approx_dB_per_km": 0.014416287179477422,
+   "gammaw_approx_dB_per_km": 0.014416287179477422,
+   "gamma_exact_dB_per_km": 0.014416287179477422,
+   "gamma_total_exact_dB_per_km": 0.014416287179477422,
+   "two_way_loss_dB": {
+    "1105.58062": 0.031876735435969396,
+    "2520.37144": 0.07266879695598609,
+    "4239.11896": 0.12222471263065532,
+    "21915.52668": 0.6318810526167588,
+    "23838.42032": 0.6873230264764202,
+    "33373.81886": 0.9622531139232395
+   },
+   "gamma_total_approx_dB_per_km": 0.028832574358954845
+  },
+  {
+   "f_GHz": 10.0,
+   "gamma0_exact_dB_per_km": 0.008224416702709883,
+   "gammaw_exact_dB_per_km": 0.005974125245476721,
+   "gamma0_approx_dB_per_km": 0.014198541948186604,
+   "gammaw_approx_dB_per_km": 0.014198541948186604,
+   "gamma_exact_dB_per_km": 0.014198541948186604,
+   "gamma_total_exact_dB_per_km": 0.014198541948186604,
+   "two_way_loss_dB": {
+    "1105.58062": 0.03139526562034431,
+    "2520.37144": 0.07157119923170295,
+    "4239.11896": 0.12037861675382634,
+    "21915.52668": 0.6223370497651654,
+    "23838.42032": 0.6769416217840479,
+    "33373.81886": 0.9477191341097825
+   },
+   "gamma_total_approx_dB_per_km": 0.02839708389637321
+  },
+  {
+   "f_GHz": 10.15,
+   "gamma0_exact_dB_per_km": 0.008256524521399699,
+   "gammaw_exact_dB_per_km": 0.006193727386622372,
+   "gamma0_approx_dB_per_km": 0.014450251908022071,
+   "gammaw_approx_dB_per_km": 0.014450251908022071,
+   "gamma_exact_dB_per_km": 0.014450251908022071,
+   "gamma_total_exact_dB_per_km": 0.014450251908022071,
+   "two_way_loss_dB": {
+    "1105.58062": 0.031951836927254444,
+    "2520.37144": 0.07284000441956867,
+    "4239.11896": 0.12251267368014507,
+    "21915.52668": 0.6333697624459572,
+    "23838.42032": 0.6889423574266244,
+    "33373.81886": 0.964520179319396
+   },
+   "gamma_total_approx_dB_per_km": 0.028900503816044143
+  }
+ ],
+ "p676_version": 12
+}
