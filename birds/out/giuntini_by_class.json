@@ -1,0 +1,4194 @@
+{
+  "2021_RadarDataset.rds": {
+    "rows": 130179,
+    "echoFiltersApplied": {
+      "classProbCutoff": null,
+      "altitudeRange_AGL": [50, 1000],
+      "targetTimeZone": "Etc/GMT0",
+      "timeRangeEchoData": ["2021-08-08 00:00", "2021-10-31 00:00"],
+      "useEchoValidator": false
+    },
+    "availableClasses": [
+      {
+        "id": 0,
+        "name": "nonbio",
+        "description": "non bio scatterer",
+        "isProtected": 0,
+        "sphereDiaCm": 0,
+        "isUsedForClassification": 1
+      },
+      {
+        "id": 1,
+        "name": "insect",
+        "description": "insect",
+        "isProtected": 0,
+        "sphereDiaCm": 2,
+        "isUsedForClassification": 1
+      },
+      {
+        "id": 3,
+        "name": "unid_bird",
+        "description": "bird",
+        "isProtected": 1,
+        "sphereDiaCm": 11,
+        "isUsedForClassification": 1
+      },
+      {
+        "id": 4,
+        "name": "passerine_type",
+        "description": "single passerine",
+        "isProtected": 1,
+        "sphereDiaCm": 8,
+        "isUsedForClassification": 1
+      },
+      {
+        "id": 5,
+        "name": "wader_type",
+        "description": "single wader",
+        "isProtected": 1,
+        "sphereDiaCm": 13,
+        "isUsedForClassification": 1
+      },
+      {
+        "id": 6,
+        "name": "swift_type",
+        "description": "single swift",
+        "isProtected": 1,
+        "sphereDiaCm": 13,
+        "isUsedForClassification": 1
+      },
+      {
+        "id": 7,
+        "name": "large_bird",
+        "description": "large single bird",
+        "isProtected": 1,
+        "sphereDiaCm": 25,
+        "isUsedForClassification": 1
+      },
+      {
+        "id": 9,
+        "name": "bird_flock",
+        "description": "two or more birds",
+        "isProtected": 1,
+        "sphereDiaCm": 100,
+        "isUsedForClassification": 1
+      },
+      {
+        "id": 13,
+        "name": "precipitation",
+        "description": "precipitation",
+        "isProtected": 0,
+        "sphereDiaCm": 0,
+        "isUsedForClassification": 1
+      }
+    ],
+    "rfFeatures_head": [
+      {
+        "id": 0,
+        "name": "duration_sec",
+        "description": null
+      },
+      {
+        "id": 1,
+        "name": "std_sigRaw2",
+        "description": null
+      },
+      {
+        "id": 2,
+        "name": "skw_sigRaw2",
+        "description": null
+      },
+      {
+        "id": 3,
+        "name": "krt_sigRaw2",
+        "description": null
+      },
+      {
+        "id": 4,
+        "name": "std_sigBP",
+        "description": null
+      },
+      {
+        "id": 5,
+        "name": "skw_sigBP",
+        "description": null
+      },
+      {
+        "id": 6,
+        "name": "krt_sigBP",
+        "description": null
+      },
+      {
+        "id": 7,
+        "name": "shapeFeatures_1",
+        "description": null
+      },
+      {
+        "id": 8,
+        "name": "shapeFeatures_2",
+        "description": null
+      },
+      {
+        "id": 9,
+        "name": "shapeFeatures_3",
+        "description": null
+      },
+      {
+        "id": 10,
+        "name": "shapeFeatures_4",
+        "description": null
+      },
+      {
+        "id": 11,
+        "name": "shapeFeatures_5",
+        "description": null
+      },
+      {
+        "id": 12,
+        "name": "shapeFeatures_6",
+        "description": null
+      },
+      {
+        "id": 13,
+        "name": "spec_entropy",
+        "description": null
+      },
+      {
+        "id": 14,
+        "name": "spec_mod_freq",
+        "description": null
+      },
+      {
+        "id": 15,
+        "name": "spec_mea_freq",
+        "description": null
+      },
+      {
+        "id": 16,
+        "name": "spec_std_freq",
+        "description": null
+      },
+      {
+        "id": 17,
+        "name": "spec_skw_freq",
+        "description": null
+      },
+      {
+        "id": 18,
+        "name": "spec_krt_freq",
+        "description": null
+      },
+      {
+        "id": 19,
+        "name": "StftFreqOfHighestPeak",
+        "description": null
+      },
+      {
+        "id": 20,
+        "name": "StftRelHeightOfHighestPeak",
+        "description": null
+      },
+      {
+        "id": 21,
+        "name": "StftUniquenessOfHighestPeak",
+        "description": null
+      },
+      {
+        "id": 22,
+        "name": "StftInvVarOfPeakDiffs",
+        "description": null
+      },
+      {
+        "id": 23,
+        "name": "HPSfundFreHz1",
+        "description": null
+      },
+      {
+        "id": 24,
+        "name": "HPSfundFreHz2",
+        "description": null
+      },
+      {
+        "id": 25,
+        "name": "HPSfundFreHz3",
+        "description": null
+      },
+      {
+        "id": 26,
+        "name": "HPSfundFreHz4",
+        "description": null
+      },
+      {
+        "id": 27,
+        "name": "HPSfundFreHz5",
+        "description": null
+      },
+      {
+        "id": 28,
+        "name": "HPSfundFreHz6",
+        "description": null
+      },
+      {
+        "id": 29,
+        "name": "HPSfundFreHz7",
+        "description": null
+      },
+      {
+        "id": 30,
+        "name": "HPSfundFreHz8",
+        "description": null
+      },
+      {
+        "id": 31,
+        "name": "HPSfundFreHz9",
+        "description": null
+      },
+      {
+        "id": 32,
+        "name": "HPSfundFreHz10",
+        "description": null
+      },
+      {
+        "id": 33,
+        "name": "HPSentropy1",
+        "description": null
+      },
+      {
+        "id": 34,
+        "name": "HPSentropy2",
+        "description": null
+      },
+      {
+        "id": 35,
+        "name": "HPSentropy3",
+        "description": null
+      },
+      {
+        "id": 36,
+        "name": "HPSentropy4",
+        "description": null
+      },
+      {
+        "id": 37,
+        "name": "HPSentropy5",
+        "description": null
+      },
+      {
+        "id": 38,
+        "name": "HPSentropy6",
+        "description": null
+      },
+      {
+        "id": 39,
+        "name": "HPSentropy7",
+        "description": null
+      },
+      {
+        "id": 40,
+        "name": "HPSentropy8",
+        "description": null
+      },
+      {
+        "id": 41,
+        "name": "HPSentropy9",
+        "description": null
+      },
+      {
+        "id": 42,
+        "name": "HPSentropy10",
+        "description": null
+      },
+      {
+        "id": 43,
+        "name": "BroadSpec_1",
+        "description": null
+      },
+      {
+        "id": 44,
+        "name": "BroadSpec_2",
+        "description": null
+      },
+      {
+        "id": 45,
+        "name": "BroadSpec_3",
+        "description": null
+      },
+      {
+        "id": 46,
+        "name": "BroadSpec_4",
+        "description": null
+      },
+      {
+        "id": 47,
+        "name": "BroadSpec_5",
+        "description": null
+      },
+      {
+        "id": 48,
+        "name": "BroadSpec_6",
+        "description": null
+      },
+      {
+        "id": 49,
+        "name": "BroadSpec_7",
+        "description": null
+      },
+      {
+        "id": 50,
+        "name": "BroadSpec_8",
+        "description": null
+      },
+      {
+        "id": 51,
+        "name": "BroadSpec_9",
+        "description": null
+      },
+      {
+        "id": 52,
+        "name": "BroadSpec_10",
+        "description": null
+      },
+      {
+        "id": 53,
+        "name": "BroadSpec_11",
+        "description": null
+      },
+      {
+        "id": 54,
+        "name": "BroadSpec_12",
+        "description": null
+      },
+      {
+        "id": 55,
+        "name": "BroadSpec_13",
+        "description": null
+      },
+      {
+        "id": 56,
+        "name": "BroadSpec_14",
+        "description": null
+      },
+      {
+        "id": 57,
+        "name": "BroadSpec_15",
+        "description": null
+      },
+      {
+        "id": 58,
+        "name": "BroadSpec_16",
+        "description": null
+      },
+      {
+        "id": 59,
+        "name": "BroadSpec_17",
+        "description": null
+      },
+      {
+        "id": 60,
+        "name": "BroadSpec_18",
+        "description": null
+      },
+      {
+        "id": 61,
+        "name": "BroadSpec_19",
+        "description": null
+      },
+      {
+        "id": 62,
+        "name": "BroadSpec_20",
+        "description": null
+      },
+      {
+        "id": 63,
+        "name": "BroadSpec_21",
+        "description": null
+      },
+      {
+        "id": 64,
+        "name": "BroadSpec_22",
+        "description": null
+      },
+      {
+        "id": 65,
+        "name": "BroadSpec_23",
+        "description": null
+      },
+      {
+        "id": 66,
+        "name": "BroadSpec_24",
+        "description": null
+      },
+      {
+        "id": 67,
+        "name": "BroadSpec_25",
+        "description": null
+      },
+      {
+        "id": 68,
+        "name": "BroadSpec_26",
+        "description": null
+      },
+      {
+        "id": 69,
+        "name": "BroadSpec_27",
+        "description": null
+      },
+      {
+        "id": 70,
+        "name": "BroadSpec_28",
+        "description": null
+      },
+      {
+        "id": 71,
+        "name": "BroadSpec_29",
+        "description": null
+      },
+      {
+        "id": 72,
+        "name": "BroadSpec_30",
+        "description": null
+      },
+      {
+        "id": 73,
+        "name": "ACSineRegrFreq",
+        "description": null
+      },
+      {
+        "id": 74,
+        "name": "ACSineRegrError",
+        "description": null
+      },
+      {
+        "id": 75,
+        "name": "ACFirstPeakFreq",
+        "description": null
+      },
+      {
+        "id": 76,
+        "name": "ACFirstPeakHeight",
+        "description": null
+      },
+      {
+        "id": 77,
+        "name": "ACMaxPeakFreq",
+        "description": null
+      },
+      {
+        "id": 78,
+        "name": "ACMaxPeakHeight",
+        "description": null
+      },
+      {
+        "id": 79,
+        "name": "ACFirstPeakAboveZeroFreq",
+        "description": null
+      },
+      {
+        "id": 80,
+        "name": "ACFirstPeakAboveZeroHeight",
+        "description": null
+      },
+      {
+        "id": 81,
+        "name": "ampliSpecFeat1_1",
+        "description": null
+      },
+      {
+        "id": 82,
+        "name": "ampliSpecFeat1_2",
+        "description": null
+      },
+      {
+        "id": 83,
+        "name": "ampliSpecFeat1_3",
+        "description": null
+      },
+      {
+        "id": 84,
+        "name": "ampliSpecFeat1_4",
+        "description": null
+      },
+      {
+        "id": 85,
+        "name": "ampliSpecFeat1_5",
+        "description": null
+      },
+      {
+        "id": 86,
+        "name": "ampliSpecFeat1_6",
+        "description": null
+      },
+      {
+        "id": 87,
+        "name": "ampliSpecFeat1_7",
+        "description": null
+      },
+      {
+        "id": 88,
+        "name": "ampliSpecFeat1_8",
+        "description": null
+      },
+      {
+        "id": 89,
+        "name": "ampliSpecFeat1_9",
+        "description": null
+      },
+      {
+        "id": 90,
+        "name": "ampliSpecFeat1_10",
+        "description": null
+      },
+      {
+        "id": 91,
+        "name": "ampliSpecFeat1_11",
+        "description": null
+      },
+      {
+        "id": 92,
+        "name": "ampliSpecFeat1_12",
+        "description": null
+      },
+      {
+        "id": 93,
+        "name": "ampliSpecFeat1_13",
+        "description": null
+      },
+      {
+        "id": 94,
+        "name": "ampliSpecFeat1_14",
+        "description": null
+      },
+      {
+        "id": 95,
+        "name": "ampliSpecFeat1_15",
+        "description": null
+      },
+      {
+        "id": 96,
+        "name": "ampliSpecFeat1_16",
+        "description": null
+      },
+      {
+        "id": 97,
+        "name": "ampliSpecFeat1_17",
+        "description": null
+      },
+      {
+        "id": 98,
+        "name": "ampliSpecFeat1_18",
+        "description": null
+      },
+      {
+        "id": 99,
+        "name": "ampliSpecFeat1_19",
+        "description": null
+      },
+      {
+        "id": 100,
+        "name": "ampliSpecFeat1_20",
+        "description": null
+      },
+      {
+        "id": 101,
+        "name": "ampliSpecFeat1_21",
+        "description": null
+      },
+      {
+        "id": 102,
+        "name": "ampliSpecFeat1_22",
+        "description": null
+      },
+      {
+        "id": 103,
+        "name": "ampliSpecFeat1_23",
+        "description": null
+      },
+      {
+        "id": 104,
+        "name": "ampliSpecFeat1_24",
+        "description": null
+      },
+      {
+        "id": 105,
+        "name": "ampliSpecFeat1_25",
+        "description": null
+      },
+      {
+        "id": 106,
+        "name": "ampliSpecFeat1_26",
+        "description": null
+      },
+      {
+        "id": 107,
+        "name": "ampliSpecFeat1_27",
+        "description": null
+      },
+      {
+        "id": 108,
+        "name": "ampliSpecFeat1_28",
+        "description": null
+      },
+      {
+        "id": 109,
+        "name": "RCS2_RCS_nearest_fea14",
+        "description": null
+      },
+      {
+        "id": 110,
+        "name": "RCS2_RCS_max_lowpassed",
+        "description": null
+      },
+      {
+        "id": 111,
+        "name": "RCS2_RCS_max_rawsignal",
+        "description": null
+      },
+      {
+        "id": 112,
+        "name": "RCS2_RCS_mea_rawsignal",
+        "description": null
+      },
+      {
+        "id": 113,
+        "name": "WFPf_proportionFeat_phase",
+        "description": null
+      },
+      {
+        "id": 114,
+        "name": "WFPf_numP_phase",
+        "description": null
+      },
+      {
+        "id": 115,
+        "name": "WFPf_meadur_phase",
+        "description": null
+      },
+      {
+        "id": 116,
+        "name": "WFPf_cv_dur_std_phase",
+        "description": null
+      },
+      {
+        "id": 117,
+        "name": "WFPf_numP_pause",
+        "description": null
+      },
+      {
+        "id": 118,
+        "name": "WFPf_meadur_pause",
+        "description": null
+      },
+      {
+        "id": 119,
+        "name": "WFPf_cv_dur_std_pause",
+        "description": null
+      },
+      {
+        "id": 120,
+        "name": "ChapRatio",
+        "description": null
+      },
+      {
+        "id": 121,
+        "name": "polRatioNew",
+        "description": null
+      },
+      {
+        "id": 122,
+        "name": "spectrLowBins_1",
+        "description": null
+      },
+      {
+        "id": 123,
+        "name": "spectrLowBins_2",
+        "description": null
+      },
+      {
+        "id": 124,
+        "name": "spectrLowBins_3",
+        "description": null
+      },
+      {
+        "id": 125,
+        "name": "spectrLowBins_4",
+        "description": null
+      },
+      {
+        "id": 126,
+        "name": "spectrLowBins_5",
+        "description": null
+      },
+      {
+        "id": 127,
+        "name": "spectrLowBins_6",
+        "description": null
+      },
+      {
+        "id": 128,
+        "name": "spectrLowBins_7",
+        "description": null
+      },
+      {
+        "id": 129,
+        "name": "spectrLowBins_8",
+        "description": null
+      },
+      {
+        "id": 130,
+        "name": "spectrLowBins_9",
+        "description": null
+      },
+      {
+        "id": 131,
+        "name": "spectrLowBins_10",
+        "description": null
+      },
+      {
+        "id": 132,
+        "name": "spectrLowBins_11",
+        "description": null
+      },
+      {
+        "id": 133,
+        "name": "spectrMedBins_1",
+        "description": null
+      },
+      {
+        "id": 134,
+        "name": "spectrMedBins_2",
+        "description": null
+      },
+      {
+        "id": 135,
+        "name": "spectrMedBins_3",
+        "description": null
+      },
+      {
+        "id": 136,
+        "name": "spectrMedBins_4",
+        "description": null
+      },
+      {
+        "id": 137,
+        "name": "spectrMedBins_5",
+        "description": null
+      },
+      {
+        "id": 138,
+        "name": "spectrMedBins_6",
+        "description": null
+      },
+      {
+        "id": 139,
+        "name": "spectrMedBins_7",
+        "description": null
+      },
+      {
+        "id": 140,
+        "name": "spectrMedBins_8",
+        "description": null
+      },
+      {
+        "id": 141,
+        "name": "spectrMedBins_9",
+        "description": null
+      },
+      {
+        "id": 142,
+        "name": "spectrMedBins_10",
+        "description": null
+      },
+      {
+        "id": 143,
+        "name": "spectrMedBins_11",
+        "description": null
+      },
+      {
+        "id": 144,
+        "name": "spectrMedBins_12",
+        "description": null
+      },
+      {
+        "id": 145,
+        "name": "spectrMedBins_13",
+        "description": null
+      },
+      {
+        "id": 146,
+        "name": "spectrMedBins_14",
+        "description": null
+      },
+      {
+        "id": 147,
+        "name": "spectrMedBins_15",
+        "description": null
+      },
+      {
+        "id": 148,
+        "name": "spectrMedBins_16",
+        "description": null
+      },
+      {
+        "id": 149,
+        "name": "spectrMedBins_17",
+        "description": null
+      },
+      {
+        "id": 150,
+        "name": "spectrMedBins_18",
+        "description": null
+      },
+      {
+        "id": 151,
+        "name": "spectrMedBins_19",
+        "description": null
+      },
+      {
+        "id": 152,
+        "name": "spectrMedBins_20",
+        "description": null
+      },
+      {
+        "id": 153,
+        "name": "spectrMedBins_21",
+        "description": null
+      },
+      {
+        "id": 154,
+        "name": "spectrMedBins_22",
+        "description": null
+      },
+      {
+        "id": 155,
+        "name": "spectrMedBins_23",
+        "description": null
+      },
+      {
+        "id": 156,
+        "name": "fundFreqValHz",
+        "description": null
+      },
+      {
+        "id": 157,
+        "name": "fundFreqQualMea",
+        "description": null
+      },
+      {
+        "id": 158,
+        "name": "fundFreqQualMax",
+        "description": null
+      },
+      {
+        "id": 159,
+        "name": "loHPSfundFreHz_1",
+        "description": null
+      },
+      {
+        "id": 160,
+        "name": "loHPSfundFreHz_2",
+        "description": null
+      },
+      {
+        "id": 161,
+        "name": "loHPSfundFreHz_3",
+        "description": null
+      },
+      {
+        "id": 162,
+        "name": "loHPSfundFreHz_4",
+        "description": null
+      },
+      {
+        "id": 163,
+        "name": "loHPSentropy_1",
+        "description": null
+      },
+      {
+        "id": 164,
+        "name": "loHPSentropy_2",
+        "description": null
+      },
+      {
+        "id": 165,
+        "name": "loHPSentropy_3",
+        "description": null
+      },
+      {
+        "id": 166,
+        "name": "loHPSentropy_4",
+        "description": null
+      },
+      {
+        "id": 167,
+        "name": "WFF_predicted",
+        "description": null
+      },
+      {
+        "id": 168,
+        "name": "WFF_credibility",
+        "description": null
+      },
+      {
+        "id": 169,
+        "name": "shapeFeatPhi",
+        "description": null
+      },
+      {
+        "id": 170,
+        "name": "shapeFeatA0",
+        "description": null
+      },
+      {
+        "id": 171,
+        "name": "shapeFeatA2",
+        "description": null
+      },
+      {
+        "id": 172,
+        "name": "shapeFeatA4",
+        "description": null
+      },
+      {
+        "id": 173,
+        "name": "shapeFeatRegrErr",
+        "description": null
+      }
+    ],
+    "p_ge_0": {
+      "bird_flock": {
+        "n": 2772,
+        "feature17.rcs": {
+          "n": 2772,
+          "q": [0.00010079, 0.00015706, 0.00108057, 0.00218064, 0.00454378, 0.01696811, 0.16039044],
+          "mean": 0.01412691
+        },
+        "feature3.speed": {
+          "n": 1773,
+          "q": [2.7636588, 4.984828, 10.1383, 13.3625, 17.9517, 31.01628, 43.649164],
+          "mean": 15.02438021
+        },
+        "ACMaxPeakFreq": {
+          "n": 2772,
+          "q": [2.0363365, 2.193914, 3.4785225, 7.846085, 13.684575, 21.14291, 52.055223],
+          "mean": 9.83059392
+        },
+        "ACSineRegrFreq": {
+          "n": 2772,
+          "q": [9.684, 13.408, 20.66, 31.244, 42.416, 62.604, 77.16484],
+          "mean": 33.27371717
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 2772,
+          "q": [12.582875, 14.994955, 18.264875, 22.59985, 29.75595, 56.453715, 76.769936],
+          "mean": 26.63514696
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 2772,
+          "q": [14.1519, 17.641995, 28.0788, 40.3503, 55.386675, 84.3311, 108.49729],
+          "mean": 44.09001839
+        },
+        "spec_mod_freq": {
+          "n": 2772,
+          "q": [14.1519, 17.641995, 28.0788, 40.3503, 55.386675, 84.3311, 108.49729],
+          "mean": 44.09001839
+        },
+        "spec_mea_freq": {
+          "n": 2772,
+          "q": [51.789648, 54.972065, 59.547475, 62.7013, 65.776725, 71.315465, 77.887667],
+          "mean": 62.80671898
+        },
+        "fundFreqValHz": {
+          "n": 2772,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 2772,
+          "q": [4.3755795, 5.560808, 9.965185, 12.92305, 16.592425, 25.14264, 33.575853],
+          "mean": 13.8131275
+        },
+        "feature1.altitude_AGL": {
+          "n": 2772,
+          "q": [78.915, 123.675, 227.85, 370.35, 515.85, 735.525, 907.785],
+          "mean": 387.32997835
+        },
+        "feature15.polRatio": {
+          "n": 2772,
+          "q": [0.12160867, 0.1702632, 0.29044625, 0.4307065, 0.64302, 1.581995, 2.4627505],
+          "mean": 0.57611904
+        }
+      },
+      "large_bird": {
+        "n": 749,
+        "feature17.rcs": {
+          "n": 749,
+          "q": [0.00013338, 0.00070606, 0.00553275, 0.0113237, 0.0233703, 0.0642134, 0.21443404],
+          "mean": 0.02894048
+        },
+        "feature3.speed": {
+          "n": 425,
+          "q": [4.4816164, 6.15229, 11.27, 15.8772, 21.982, 38.77112, 54.137792],
+          "mean": 18.04362308
+        },
+        "ACMaxPeakFreq": {
+          "n": 749,
+          "q": [2.0666524, 2.247604, 3.36438, 5.9922, 8.88402, 14.7721, 50.275812],
+          "mean": 7.4872275
+        },
+        "ACSineRegrFreq": {
+          "n": 749,
+          "q": [5.764, 6.94, 9.488, 12.82, 18.308, 35.8696, 50.8048],
+          "mean": 15.86833645
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 749,
+          "q": [7.0396204, 7.97544, 10.4867, 13.3906, 18.3232, 39.90398, 71.335092],
+          "mean": 16.98191239
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 749,
+          "q": [6.2674172, 7.132724, 9.66229, 12.603, 19.2997, 41.04008, 62.9315],
+          "mean": 17.03925411
+        },
+        "spec_mod_freq": {
+          "n": 749,
+          "q": [6.2674172, 7.132724, 9.66229, 12.603, 19.2997, 41.04008, 62.9315],
+          "mean": 17.03925411
+        },
+        "spec_mea_freq": {
+          "n": 749,
+          "q": [10.826072, 13.1341, 22.8642, 36.7659, 51.3005, 58.8912, 63.268428],
+          "mean": 36.89932955
+        },
+        "fundFreqValHz": {
+          "n": 749,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 749,
+          "q": [5.0409916, 6.987092, 10.6692, 12.8794, 17.3089, 27.09706, 40.423928],
+          "mean": 14.76778836
+        },
+        "feature1.altitude_AGL": {
+          "n": 749,
+          "q": [54.57, 65.85, 143.85, 259.35, 494.85, 835.35, 970.41],
+          "mean": 336.3746996
+        },
+        "feature15.polRatio": {
+          "n": 749,
+          "q": [0.16226408, 0.1946502, 0.329211, 0.453398, 0.652665, 1.06622, 1.5764448],
+          "mean": 0.52545944
+        }
+      },
+      "passerine_type": {
+        "n": 43891,
+        "feature17.rcs": {
+          "n": 43891,
+          "q": [7.581599e-06, 0.00003136, 0.00015204, 0.0003633, 0.00072043, 0.00191954, 0.00296701],
+          "mean": 0.00057466
+        },
+        "feature3.speed": {
+          "n": 27910,
+          "q": [3.0988348, 4.7465075, 7.907715, 10.95075, 14.905225, 22.785315, 30.091586],
+          "mean": 11.97659181
+        },
+        "ACMaxPeakFreq": {
+          "n": 43891,
+          "q": [2.233006, 3.65973, 11.01755, 15.1421, 17.6022, 22.43625, 32.20969],
+          "mean": 14.58653462
+        },
+        "ACSineRegrFreq": {
+          "n": 43891,
+          "q": [9.488, 11.448, 16.544, 21.836, 33.792, 50.844, 65.544],
+          "mean": 26.27840915
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 43891,
+          "q": [11.12253, 13.84205, 16.7324, 20.1525, 24.40095, 51.90915, 74.22107],
+          "mean": 23.95657942
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 43891,
+          "q": [10.4889, 12.818, 18.2893, 24.7754, 40.5178, 60.4309, 82.40759],
+          "mean": 30.50688475
+        },
+        "spec_mod_freq": {
+          "n": 43891,
+          "q": [10.4889, 12.818, 18.2893, 24.7754, 40.5178, 60.4309, 82.40759],
+          "mean": 30.50688475
+        },
+        "spec_mea_freq": {
+          "n": 43891,
+          "q": [35.17764, 41.20925, 49.0491, 53.9513, 58.7739, 65.11335, 70.05292],
+          "mean": 53.73790094
+        },
+        "fundFreqValHz": {
+          "n": 43891,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 43891,
+          "q": [4.826074, 6.880085, 10.30645, 12.3679, 15.66475, 24.1361, 35.60733],
+          "mean": 13.67762871
+        },
+        "feature1.altitude_AGL": {
+          "n": 43891,
+          "q": [55.35, 76.35, 164.85, 269.85, 385.35, 553.35, 695.85],
+          "mean": 286.14498075
+        },
+        "feature15.polRatio": {
+          "n": 43891,
+          "q": [0.1464288, 0.203709, 0.3348045, 0.487048, 0.719473, 1.360975, 2.344462],
+          "mean": 0.60091243
+        }
+      },
+      "swift_type": {
+        "n": 8217,
+        "feature17.rcs": {
+          "n": 8217,
+          "q": [8.2927608e-06, 0.00007, 0.00044721, 0.00117606, 0.00217094, 0.00417815, 0.00633783],
+          "mean": 0.00151828
+        },
+        "feature3.speed": {
+          "n": 3436,
+          "q": [3.2263655, 4.6310625, 7.615275, 10.80155, 14.9158, 24.542025, 35.44655],
+          "mean": 12.14241712
+        },
+        "ACMaxPeakFreq": {
+          "n": 8217,
+          "q": [2.0692704, 2.336528, 4.28116, 7.34207, 9.83534, 15.18392, 46.539292],
+          "mean": 8.35796229
+        },
+        "ACSineRegrFreq": {
+          "n": 8217,
+          "q": [5.764, 6.94, 9.684, 12.82, 17.132, 30.46, 44.376],
+          "mean": 14.87443398
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 8217,
+          "q": [7.05572, 8.087836, 10.5209, 13.2356, 16.6422, 32.07348, 73.228256],
+          "mean": 15.82365959
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 8217,
+          "q": [6.20171, 7.07593, 9.57332, 12.5867, 16.692, 30.9692, 46.98772],
+          "mean": 14.98052183
+        },
+        "spec_mod_freq": {
+          "n": 8217,
+          "q": [6.20171, 7.07593, 9.57332, 12.5867, 16.692, 30.9692, 46.98772],
+          "mean": 14.98052183
+        },
+        "spec_mea_freq": {
+          "n": 8217,
+          "q": [12.84496, 15.33946, 23.627, 33.3073, 41.8581, 52.24048, 61.782412],
+          "mean": 33.31366813
+        },
+        "fundFreqValHz": {
+          "n": 8217,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 8217,
+          "q": [4.5068168, 5.662994, 9.0188, 11.647, 15.4451, 24.50438, 36.78922],
+          "mean": 12.98272683
+        },
+        "feature1.altitude_AGL": {
+          "n": 8217,
+          "q": [52.35, 64.35, 118.35, 208.35, 332.85, 490.35, 575.85],
+          "mean": 235.85511135
+        },
+        "feature15.polRatio": {
+          "n": 8217,
+          "q": [0.166507, 0.2204504, 0.341006, 0.472145, 0.694113, 1.315356, 2.1537848],
+          "mean": 0.58343053
+        }
+      },
+      "unid_bird": {
+        "n": 69800,
+        "feature17.rcs": {
+          "n": 69800,
+          "q": [8.9463213e-07, 7.99025e-06, 0.00007919, 0.00033358, 0.00102931, 0.00307669, 0.00515281],
+          "mean": 0.00078673
+        },
+        "feature3.speed": {
+          "n": 37516,
+          "q": [2.155171, 3.4354, 6.8507075, 11.0762, 17.06475, 29.994575, 42.177555],
+          "mean": 13.09894841
+        },
+        "ACMaxPeakFreq": {
+          "n": 69800,
+          "q": [2.0679292, 2.3978885, 6.01297, 11.30185, 15.513, 20.73924, 31.221001],
+          "mean": 11.51252012
+        },
+        "ACSineRegrFreq": {
+          "n": 69800,
+          "q": [8.312, 11.252, 16.936, 23.992, 34.576, 50.648, 63.192],
+          "mean": 27.01030172
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 69800,
+          "q": [10.624785, 13.02755, 16.23885, 19.48645, 23.2737, 38.623865, 68.149705],
+          "mean": 21.66574105
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 69800,
+          "q": [8.39115, 11.6535, 17.4817, 25.8415, 39.1225, 59.1806, 77.7347],
+          "mean": 29.68847963
+        },
+        "spec_mod_freq": {
+          "n": 69800,
+          "q": [8.39115, 11.6535, 17.4817, 25.8415, 39.1225, 59.1806, 77.7347],
+          "mean": 29.68847963
+        },
+        "spec_mea_freq": {
+          "n": 69800,
+          "q": [35.340762, 44.91629, 55.78345, 61.7108, 65.943325, 69.870585, 72.111954],
+          "mean": 60.09204906
+        },
+        "fundFreqValHz": {
+          "n": 69800,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 69800,
+          "q": [4.3783784, 5.2111115, 8.4101825, 12.1823, 17.530925, 29.071505, 41.733451],
+          "mean": 14.03093089
+        },
+        "feature1.altitude_AGL": {
+          "n": 69800,
+          "q": [77.85, 125.85, 263.85, 455.85, 619.35, 829.35, 950.85],
+          "mean": 456.19487106
+        },
+        "feature15.polRatio": {
+          "n": 69800,
+          "q": [0.17203287, 0.24502415, 0.4276685, 0.7025215, 1.27672, 2.704551, 4.3969555],
+          "mean": 1.00356301
+        }
+      },
+      "wader_type": {
+        "n": 4750,
+        "feature17.rcs": {
+          "n": 4750,
+          "q": [1.5168989e-06, 0.00002551, 0.00053836, 0.00139042, 0.00272002, 0.00629664, 0.01187067],
+          "mean": 0.00207565
+        },
+        "feature3.speed": {
+          "n": 3497,
+          "q": [3.3072716, 5.685306, 10.3222, 13.7127, 18.2031, 27.61278, 37.014908],
+          "mean": 14.86547996
+        },
+        "ACMaxPeakFreq": {
+          "n": 4750,
+          "q": [3.6859908, 5.765225, 8.0626925, 10.35795, 11.50425, 15.479405, 19.393185],
+          "mean": 10.33323974
+        },
+        "ACSineRegrFreq": {
+          "n": 4750,
+          "q": [8.508, 9.88, 12.82, 16.936, 23.208, 43.788, 53],
+          "mean": 20.24947284
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 4750,
+          "q": [9.6503915, 11.37707, 14.88665, 19.142, 22.6422, 45.4594, 62.737343],
+          "mean": 21.37503916
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 4750,
+          "q": [9.09584, 10.4058, 14.4523, 20.2589, 30.5951, 48.71098, 58.712264],
+          "mean": 23.96523679
+        },
+        "spec_mod_freq": {
+          "n": 4750,
+          "q": [9.09584, 10.4058, 14.4523, 20.2589, 30.5951, 48.71098, 58.712264],
+          "mean": 23.96523679
+        },
+        "spec_mea_freq": {
+          "n": 4750,
+          "q": [29.694236, 38.8804, 49.629675, 54.57305, 58.451525, 63.94193, 66.606249],
+          "mean": 53.42875295
+        },
+        "fundFreqValHz": {
+          "n": 4750,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 4750,
+          "q": [4.6632892, 6.2800855, 11.466125, 15.3141, 20.425825, 32.38793, 55.296668],
+          "mean": 16.95790219
+        },
+        "feature1.altitude_AGL": {
+          "n": 4750,
+          "q": [71.85, 140.85, 358.35, 538.35, 700.35, 914.175, 982.35],
+          "mean": 532.03736842
+        },
+        "feature15.polRatio": {
+          "n": 4750,
+          "q": [0.14279228, 0.20100955, 0.31670675, 0.4699875, 0.7046835, 1.352356, 2.5497828],
+          "mean": 0.59255976
+        }
+      }
+    },
+    "p_ge_0.5": {
+      "bird_flock": {
+        "n": 1211,
+        "feature17.rcs": {
+          "n": 1211,
+          "q": [0.00048637, 0.0007933, 0.00147644, 0.00256507, 0.00521105, 0.01716105, 0.5818676],
+          "mean": 0.02109368
+        },
+        "feature3.speed": {
+          "n": 922,
+          "q": [5.6063014, 7.8803695, 10.803275, 13.42315, 17.342625, 29.000625, 38.761365],
+          "mean": 15.09174805
+        },
+        "ACMaxPeakFreq": {
+          "n": 1211,
+          "q": [2.034841, 2.16933, 3.23766, 7.45002, 14.42495, 18.9878, 29.54096],
+          "mean": 9.25218044
+        },
+        "ACSineRegrFreq": {
+          "n": 1211,
+          "q": [10.3308, 14.388, 21.64, 32.224, 41.828, 59.076, 70.4244],
+          "mean": 33.32473988
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 1211,
+          "q": [12.90076, 15.37045, 18.02175, 22.005, 28.0879, 45.1325, 63.91488],
+          "mean": 24.73305004
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 1211,
+          "q": [16.26469, 18.041, 28.0946, 39.0222, 53.51295, 80.34075, 98.20292],
+          "mean": 42.70549554
+        },
+        "spec_mod_freq": {
+          "n": 1211,
+          "q": [16.26469, 18.041, 28.0946, 39.0222, 53.51295, 80.34075, 98.20292],
+          "mean": 42.70549554
+        },
+        "spec_mea_freq": {
+          "n": 1211,
+          "q": [54.599, 56.81195, 60.7151, 63.036, 65.23635, 68.6892, 73.42564],
+          "mean": 62.98707341
+        },
+        "fundFreqValHz": {
+          "n": 1211,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 1211,
+          "q": [5.155465, 6.7801, 10.9842, 13.4687, 16.8166, 24.4011, 33.15709],
+          "mean": 14.31829393
+        },
+        "feature1.altitude_AGL": {
+          "n": 1211,
+          "q": [99, 149.85, 256.35, 356.85, 491.85, 680.85, 828.15],
+          "mean": 379.0576796
+        },
+        "feature15.polRatio": {
+          "n": 1211,
+          "q": [0.1263688, 0.1778135, 0.2832205, 0.40055, 0.550013, 0.9512015, 1.591955],
+          "mean": 0.46376626
+        }
+      },
+      "large_bird": {
+        "n": 367,
+        "feature17.rcs": {
+          "n": 367,
+          "q": [0.00263294, 0.00444287, 0.00902707, 0.0165194, 0.0287283, 0.0601427, 0.14457084],
+          "mean": 0.02340075
+        },
+        "feature3.speed": {
+          "n": 231,
+          "q": [5.184362, 7.82095, 11.51875, 16.1058, 21.89545, 35.86055, 47.47635],
+          "mean": 17.90753827
+        },
+        "ACMaxPeakFreq": {
+          "n": 367,
+          "q": [2.0679006, 2.27371, 3.49885, 6.09235, 8.923245, 12.4574, 21.016104],
+          "mean": 6.99920556
+        },
+        "ACSineRegrFreq": {
+          "n": 367,
+          "q": [5.69736, 6.4108, 8.508, 11.056, 14.682, 30.5972, 41.32624],
+          "mean": 13.042703
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 367,
+          "q": [7.017571, 7.5128, 9.39761, 11.2241, 14.4368, 30.43092, 59.598306],
+          "mean": 13.95410589
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 367,
+          "q": [6.1988574, 7.01969, 8.68276, 10.6791, 14.36785, 27.79312, 43.504932],
+          "mean": 13.0879542
+        },
+        "spec_mod_freq": {
+          "n": 367,
+          "q": [6.1988574, 7.01969, 8.68276, 10.6791, 14.36785, 27.79312, 43.504932],
+          "mean": 13.0879542
+        },
+        "spec_mea_freq": {
+          "n": 367,
+          "q": [10.314436, 12.52866, 17.9523, 28.1201, 41.602, 54.21059, 60.701822],
+          "mean": 30.17100253
+        },
+        "fundFreqValHz": {
+          "n": 367,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 367,
+          "q": [5.4822228, 8.433175, 11.2453, 14.5581, 19.1163, 27.19714, 40.307242],
+          "mean": 15.98881223
+        },
+        "feature1.altitude_AGL": {
+          "n": 367,
+          "q": [54.84, 73.35, 176.85, 308.85, 516.6, 820.95, 981.42],
+          "mean": 364.17016349
+        },
+        "feature15.polRatio": {
+          "n": 367,
+          "q": [0.16850028, 0.2352453, 0.361995, 0.484808, 0.660842, 1.043577, 1.4831236],
+          "mean": 0.54287743
+        }
+      },
+      "passerine_type": {
+        "n": 29943,
+        "feature17.rcs": {
+          "n": 29943,
+          "q": [0.00003432, 0.00007024, 0.00021021, 0.00040665, 0.0007276, 0.00183618, 0.00265721],
+          "mean": 0.00058357
+        },
+        "feature3.speed": {
+          "n": 21626,
+          "q": [3.2667725, 4.8665975, 7.894255, 10.8106, 14.60505, 21.99225, 28.6899],
+          "mean": 11.7701667
+        },
+        "ACMaxPeakFreq": {
+          "n": 29943,
+          "q": [2.3751196, 5.791718, 11.46455, 15.4759, 17.76565, 22.01785, 24.703276],
+          "mean": 14.96282441
+        },
+        "ACSineRegrFreq": {
+          "n": 29943,
+          "q": [10.076, 11.644, 16.74, 21.64, 33.792, 49.668, 63.192],
+          "mean": 26.16151702
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 29943,
+          "q": [11.402242, 14.20472, 16.74165, 20.0466, 23.8197, 49.51971, 71.350548],
+          "mean": 23.50092641
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 29943,
+          "q": [11.164, 13.427, 18.4598, 24.3934, 40.2775, 58.6886, 77.318428],
+          "mean": 30.23444407
+        },
+        "spec_mod_freq": {
+          "n": 29943,
+          "q": [11.164, 13.427, 18.4598, 24.3934, 40.2775, 58.6886, 77.318428],
+          "mean": 30.23444407
+        },
+        "spec_mea_freq": {
+          "n": 29943,
+          "q": [38.107838, 42.73533, 49.26785, 53.6578, 58.07535, 64.10459, 68.514996],
+          "mean": 53.61974473
+        },
+        "fundFreqValHz": {
+          "n": 29943,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 29943,
+          "q": [5.3387336, 7.94821, 10.9432, 12.9015, 16.2125, 24.58406, 36.087052],
+          "mean": 14.29955176
+        },
+        "feature1.altitude_AGL": {
+          "n": 29943,
+          "q": [56.85, 88.35, 176.85, 275.85, 379.35, 538.35, 663.72],
+          "mean": 287.25627192
+        },
+        "feature15.polRatio": {
+          "n": 29943,
+          "q": [0.1634785, 0.2231411, 0.357817, 0.506188, 0.7233565, 1.253129, 1.9633068],
+          "mean": 0.59425599
+        }
+      },
+      "swift_type": {
+        "n": 3672,
+        "feature17.rcs": {
+          "n": 3672,
+          "q": [0.00010822, 0.00026438, 0.00096599, 0.00160016, 0.00245766, 0.00426969, 0.00617915],
+          "mean": 0.00184712
+        },
+        "feature3.speed": {
+          "n": 1812,
+          "q": [3.5971984, 4.8251265, 7.54583, 10.2358, 13.83155, 22.53981, 31.396788],
+          "mean": 11.45098938
+        },
+        "ACMaxPeakFreq": {
+          "n": 3672,
+          "q": [2.073694, 2.336624, 4.2211425, 7.29421, 9.6378625, 14.344555, 21.114028],
+          "mean": 7.77908989
+        },
+        "ACSineRegrFreq": {
+          "n": 3672,
+          "q": [5.568, 6.744, 9.292, 12.232, 15.76, 27.128, 39.28],
+          "mean": 13.76429085
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 3672,
+          "q": [7.0210171, 7.946715, 10.10475, 12.4781, 15.3446, 23.50605, 49.75805],
+          "mean": 13.90721508
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 3672,
+          "q": [6.20224, 7.0492695, 9.23027, 12.0697, 15.2781, 27.0528, 36.867763],
+          "mean": 13.60056263
+        },
+        "spec_mod_freq": {
+          "n": 3672,
+          "q": [6.20224, 7.0492695, 9.23027, 12.0697, 15.2781, 27.0528, 36.867763],
+          "mean": 13.60056263
+        },
+        "spec_mea_freq": {
+          "n": 3672,
+          "q": [12.473058, 14.29943, 19.467325, 28.54265, 37.62295, 45.062185, 50.809212],
+          "mean": 28.91052563
+        },
+        "fundFreqValHz": {
+          "n": 3672,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 3672,
+          "q": [4.8175114, 6.2134105, 9.70421, 12.5225, 16.57265, 26.7258, 38.674604],
+          "mean": 13.998683
+        },
+        "feature1.altitude_AGL": {
+          "n": 3672,
+          "q": [52.35, 65.85, 118.35, 200.1, 320.85, 464.85, 544.35],
+          "mean": 227.73276144
+        },
+        "feature15.polRatio": {
+          "n": 3672,
+          "q": [0.18219083, 0.24293775, 0.3651565, 0.4948745, 0.7065945, 1.267858, 1.9684279],
+          "mean": 0.59010753
+        }
+      },
+      "unid_bird": {
+        "n": 19375,
+        "feature17.rcs": {
+          "n": 19375,
+          "q": [0.00010987, 0.00020434, 0.00048319, 0.00093877, 0.00179801, 0.00394338, 0.00559171],
+          "mean": 0.00134804
+        },
+        "feature3.speed": {
+          "n": 12713,
+          "q": [3.8478524, 5.6785, 9.70538, 13.8258, 19.4425, 31.6671, 43.087196],
+          "mean": 15.54774463
+        },
+        "ACMaxPeakFreq": {
+          "n": 19375,
+          "q": [2.117475, 2.912312, 10.13435, 13.0772, 15.50935, 19.1383, 22.146284],
+          "mean": 12.37400346
+        },
+        "ACSineRegrFreq": {
+          "n": 19375,
+          "q": [9.488, 11.448, 16.152, 23.012, 33.008, 48.1588, 59.468],
+          "mean": 26.02753714
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 19375,
+          "q": [11.116764, 13.12627, 15.4314, 18.4022, 21.89035, 30.03077, 44.961968],
+          "mean": 19.59586839
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 19375,
+          "q": [9.92273, 12.3866, 17.4802, 25.4552, 37.4608, 54.0929, 68.295044],
+          "mean": 28.66566035
+        },
+        "spec_mod_freq": {
+          "n": 19375,
+          "q": [9.92273, 12.3866, 17.4802, 25.4552, 37.4608, 54.0929, 68.295044],
+          "mean": 28.66566035
+        },
+        "spec_mea_freq": {
+          "n": 19375,
+          "q": [49.876754, 53.93489, 59.94575, 63.4018, 66.01775, 68.74937, 70.22523],
+          "mean": 62.64096331
+        },
+        "fundFreqValHz": {
+          "n": 19375,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 19375,
+          "q": [4.9783632, 6.847357, 11.04095, 14.9336, 20.0337, 31.05281, 44.361038],
+          "mean": 16.47210762
+        },
+        "feature1.altitude_AGL": {
+          "n": 19375,
+          "q": [308.85, 404.85, 515.85, 616.35, 727.35, 904.35, 976.35],
+          "mean": 627.62009032
+        },
+        "feature15.polRatio": {
+          "n": 19375,
+          "q": [0.18088876, 0.243381, 0.3854555, 0.554917, 0.8405505, 1.708245, 3.067378],
+          "mean": 0.71404783
+        }
+      },
+      "wader_type": {
+        "n": 2251,
+        "feature17.rcs": {
+          "n": 2251,
+          "q": [0.00011222, 0.0002904, 0.00100504, 0.00194678, 0.0033368, 0.00752973, 0.01335595],
+          "mean": 0.00270811
+        },
+        "feature3.speed": {
+          "n": 1884,
+          "q": [3.9344468, 6.4607305, 10.792775, 13.9544, 18.36775, 27.575355, 36.907629],
+          "mean": 15.13897903
+        },
+        "ACMaxPeakFreq": {
+          "n": 2251,
+          "q": [5.16332, 5.89654, 7.529735, 9.72054, 11.0321, 13.70985, 15.42405],
+          "mean": 9.55118175
+        },
+        "ACSineRegrFreq": {
+          "n": 2251,
+          "q": [8.9, 9.684, 12.624, 15.956, 21.836, 41.534, 50.942],
+          "mean": 18.90131142
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 2251,
+          "q": [9.69319, 11.50265, 14.7401, 18.9006, 22.19205, 42.385, 61.19945],
+          "mean": 20.6636902
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 2251,
+          "q": [9.175085, 10.39825, 14.0465, 18.7049, 23.9476, 45.33685, 55.17365],
+          "mean": 21.82874721
+        },
+        "spec_mod_freq": {
+          "n": 2251,
+          "q": [9.175085, 10.39825, 14.0465, 18.7049, 23.9476, 45.33685, 55.17365],
+          "mean": 21.82874721
+        },
+        "spec_mea_freq": {
+          "n": 2251,
+          "q": [35.534, 41.36985, 49.5479, 53.7784, 57.2719, 62.0269, 64.8546],
+          "mean": 53.03017663
+        },
+        "fundFreqValHz": {
+          "n": 2251,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 2251,
+          "q": [4.92591, 8.7334, 13.37655, 16.9807, 21.4307, 33.681, 59.1518],
+          "mean": 18.69471927
+        },
+        "feature1.altitude_AGL": {
+          "n": 2251,
+          "q": [154.35, 236.1, 436.35, 589.35, 737.1, 925.35, 985.35],
+          "mean": 586.82512217
+        },
+        "feature15.polRatio": {
+          "n": 2251,
+          "q": [0.14147, 0.2035165, 0.319227, 0.471999, 0.6864745, 1.174555, 1.83567],
+          "mean": 0.55900939
+        }
+      }
+    },
+    "p_ge_0.8": {
+      "bird_flock": {
+        "n": 220,
+        "feature17.rcs": {
+          "n": 220,
+          "q": [0.00103106, 0.00122826, 0.00190276, 0.00321524, 0.0052381, 0.00896027, 0.01327765],
+          "mean": 0.00391077
+        },
+        "feature3.speed": {
+          "n": 213,
+          "q": [6.2404604, 7.9468, 10.5229, 12.7482, 15.3246, 21.60568, 27.049276],
+          "mean": 13.34704615
+        },
+        "ACMaxPeakFreq": {
+          "n": 220,
+          "q": [2.0705751, 2.1493125, 3.028705, 6.04818, 15.238025, 18.488935, 22.044117],
+          "mean": 8.50507373
+        },
+        "ACSineRegrFreq": {
+          "n": 220,
+          "q": [13.44524, 16.9262, 23.159, 32.42, 41.289, 55.646, 68.14884],
+          "mean": 33.49978182
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 220,
+          "q": [14.797828, 16.21383, 17.97285, 20.78495, 25.26285, 36.528115, 45.572891],
+          "mean": 22.83981591
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 220,
+          "q": [17.128028, 18.35903, 30.401075, 39.17595, 52.59775, 73.509165, 91.07508],
+          "mean": 42.73933
+        },
+        "spec_mod_freq": {
+          "n": 220,
+          "q": [17.128028, 18.35903, 30.401075, 39.17595, 52.59775, 73.509165, 91.07508],
+          "mean": 42.73933
+        },
+        "spec_mea_freq": {
+          "n": 220,
+          "q": [58.628546, 60.081095, 61.9985, 63.69105, 65.38585, 67.75449, 70.042769],
+          "mean": 63.75549455
+        },
+        "fundFreqValHz": {
+          "n": 220,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 220,
+          "q": [8.1939496, 9.5640915, 12.84735, 15.3434, 17.89855, 23.853185, 28.835085],
+          "mean": 15.71408018
+        },
+        "feature1.altitude_AGL": {
+          "n": 220,
+          "q": [119.055, 161.85, 267.975, 332.85, 410.85, 552.225, 650.07],
+          "mean": 344.40681818
+        },
+        "feature15.polRatio": {
+          "n": 220,
+          "q": [0.18802873, 0.22245025, 0.29182775, 0.4016535, 0.5132175, 0.7285427, 0.96071149],
+          "mean": 0.42891609
+        }
+      },
+      "large_bird": {
+        "n": 146,
+        "feature17.rcs": {
+          "n": 146,
+          "q": [0.00719346, 0.00955419, 0.0155269, 0.02251735, 0.03430117, 0.06780868, 0.09810724],
+          "mean": 0.02884935
+        },
+        "feature3.speed": {
+          "n": 101,
+          "q": [6.12347, 7.90311, 11.5062, 14.9798, 21.071, 28.9309, 36.4943],
+          "mean": 16.59662733
+        },
+        "ACMaxPeakFreq": {
+          "n": 146,
+          "q": [2.0866385, 2.32369, 4.0321975, 7.02455, 9.2353125, 11.46255, 13.98366],
+          "mean": 6.79590062
+        },
+        "ACSineRegrFreq": {
+          "n": 146,
+          "q": [5.2446, 6.156, 7.92, 9.684, 12.232, 16.936, 20.1994],
+          "mean": 10.468
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 146,
+          "q": [7.0144525, 7.26311, 8.719985, 9.850045, 11.5859, 16.97195, 45.150295],
+          "mean": 11.24906199
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 146,
+          "q": [5.764068, 6.60844, 7.9136375, 9.62385, 11.2373, 16.94705, 21.295905],
+          "mean": 10.36244425
+        },
+        "spec_mod_freq": {
+          "n": 146,
+          "q": [5.764068, 6.60844, 7.9136375, 9.62385, 11.2373, 16.94705, 21.295905],
+          "mean": 10.36244425
+        },
+        "spec_mea_freq": {
+          "n": 146,
+          "q": [10.512735, 11.34345, 14.980125, 22.1377, 30.0259, 38.00785, 42.292245],
+          "mean": 23.00924247
+        },
+        "fundFreqValHz": {
+          "n": 146,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 146,
+          "q": [6.9891885, 8.8346325, 13.454375, 16.96895, 22.098775, 31.00165, 47.89766],
+          "mean": 18.39735658
+        },
+        "feature1.altitude_AGL": {
+          "n": 146,
+          "q": [78.375, 122.85, 235.35, 420.6, 581.1, 780.6, 915.675],
+          "mean": 421.03150685
+        },
+        "feature15.polRatio": {
+          "n": 146,
+          "q": [0.250095, 0.29301575, 0.3951365, 0.512575, 0.661394, 1.003988, 1.493561],
+          "mean": 0.56157538
+        }
+      },
+      "passerine_type": {
+        "n": 10550,
+        "feature17.rcs": {
+          "n": 10550,
+          "q": [0.00008029, 0.00012491, 0.00024307, 0.00038936, 0.00060874, 0.00135851, 0.00232609],
+          "mean": 0.00050325
+        },
+        "feature3.speed": {
+          "n": 8724,
+          "q": [3.0228675, 4.5115235, 7.093995, 9.46601, 12.558475, 18.72215, 24.296403],
+          "mean": 10.25804309
+        },
+        "ACMaxPeakFreq": {
+          "n": 10550,
+          "q": [2.7887659, 10.528235, 14.773275, 16.4832, 18.50475, 21.96502, 23.994577],
+          "mean": 16.29540011
+        },
+        "ACSineRegrFreq": {
+          "n": 10550,
+          "q": [10.86, 13.4962, 17.328, 21.836, 34.184, 49.276, 60.84],
+          "mean": 26.62512531
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 10550,
+          "q": [13.063295, 14.712705, 16.803425, 19.4871, 23.348875, 44.790385, 66.375674],
+          "mean": 22.83569439
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 10550,
+          "q": [13.8454, 15.42921, 18.7288, 26.46575, 40.06325, 56.24988, 74.14343],
+          "mean": 30.46085834
+        },
+        "spec_mod_freq": {
+          "n": 10550,
+          "q": [13.8454, 15.42921, 18.7288, 26.46575, 40.06325, 56.24988, 74.14343],
+          "mean": 30.46085834
+        },
+        "spec_mea_freq": {
+          "n": 10550,
+          "q": [40.804967, 44.096875, 49.73015, 53.68485, 57.676975, 63.318855, 66.834164],
+          "mean": 53.70179351
+        },
+        "fundFreqValHz": {
+          "n": 10550,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 10550,
+          "q": [5.978897, 8.9912075, 11.826125, 13.9194, 17.48665, 26.43399, 39.086065],
+          "mean": 15.40870908
+        },
+        "feature1.altitude_AGL": {
+          "n": 10550,
+          "q": [61.35, 93.525, 176.85, 253.35, 334.35, 458.85, 571.35],
+          "mean": 260.9957346
+        },
+        "feature15.polRatio": {
+          "n": 10550,
+          "q": [0.19294771, 0.2520696, 0.38916425, 0.5304845, 0.743348, 1.225437, 1.8396965],
+          "mean": 0.61069612
+        }
+      },
+      "swift_type": {
+        "n": 65,
+        "feature17.rcs": {
+          "n": 65,
+          "q": [0.00041284, 0.00064653, 0.00103095, 0.00173801, 0.0026999, 0.00399344, 0.00553765],
+          "mean": 0.0019863
+        },
+        "feature3.speed": {
+          "n": 42,
+          "q": [3.9638322, 5.461044, 7.22553, 9.98349, 11.9262, 14.90438, 20.325705],
+          "mean": 10.05768143
+        },
+        "ACMaxPeakFreq": {
+          "n": 65,
+          "q": [2.0966312, 2.354612, 5.56539, 7.14888, 9.411, 14.36138, 14.760676],
+          "mean": 7.52627015
+        },
+        "ACSineRegrFreq": {
+          "n": 65,
+          "q": [5.96, 6.4304, 11.252, 13.408, 15.172, 24.776, 27.6376],
+          "mean": 13.71255385
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 65,
+          "q": [7.48244, 8.590106, 10.4972, 13.3269, 15.2414, 20.6493, 24.2785],
+          "mean": 13.567622
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 65,
+          "q": [6.2108072, 6.941436, 10.6791, 13.0063, 14.864, 27.07492, 32.841556],
+          "mean": 14.15841031
+        },
+        "spec_mod_freq": {
+          "n": 65,
+          "q": [6.2108072, 6.941436, 10.6791, 13.0063, 14.864, 27.07492, 32.841556],
+          "mean": 14.15841031
+        },
+        "spec_mea_freq": {
+          "n": 65,
+          "q": [13.607076, 14.09608, 17.1239, 33.8489, 38.0223, 44.21192, 47.316788],
+          "mean": 28.90381077
+        },
+        "fundFreqValHz": {
+          "n": 65,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 65,
+          "q": [8.3847872, 9.107312, 11.3913, 14.0983, 19.3354, 35.8082, 43.328168],
+          "mean": 17.08598046
+        },
+        "feature1.altitude_AGL": {
+          "n": 65,
+          "q": [56.31, 63.45, 92.85, 160.35, 340.35, 493.65, 555.93],
+          "mean": 221.06538462
+        },
+        "feature15.polRatio": {
+          "n": 65,
+          "q": [0.19201392, 0.2215496, 0.348639, 0.562267, 0.825356, 1.220082, 1.8957028],
+          "mean": 0.65535543
+        }
+      },
+      "unid_bird": {
+        "n": 293,
+        "feature17.rcs": {
+          "n": 293,
+          "q": [0.0002618, 0.00039555, 0.0008919, 0.00133196, 0.00229305, 0.00371523, 0.0048521],
+          "mean": 0.00165308
+        },
+        "feature3.speed": {
+          "n": 255,
+          "q": [4.8173234, 6.509044, 9.211105, 12.0233, 16.1308, 23.75149, 31.692606],
+          "mean": 13.25240216
+        },
+        "ACMaxPeakFreq": {
+          "n": 293,
+          "q": [2.9216164, 10.40622, 11.4758, 12.5406, 14.4818, 15.34674, 15.75738],
+          "mean": 12.70577133
+        },
+        "ACSineRegrFreq": {
+          "n": 293,
+          "q": [10.45232, 11.1736, 13.016, 14.976, 23.208, 41.2008, 48.31168],
+          "mean": 19.16290785
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 293,
+          "q": [11.146428, 11.99124, 14.3169, 15.4585, 20.7111, 23.6777, 25.991384],
+          "mean": 17.44267986
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 293,
+          "q": [10.822, 11.4851, 13.2303, 14.8841, 21.896, 27.96264, 31.3218],
+          "mean": 17.18025324
+        },
+        "spec_mod_freq": {
+          "n": 293,
+          "q": [10.822, 11.4851, 13.2303, 14.8841, 21.896, 27.96264, 31.3218],
+          "mean": 17.18025324
+        },
+        "spec_mea_freq": {
+          "n": 293,
+          "q": [53.73432, 55.68252, 58.9837, 61.4532, 63.5063, 65.76436, 67.002624],
+          "mean": 61.23267031
+        },
+        "fundFreqValHz": {
+          "n": 293,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 293,
+          "q": [8.4697108, 10.81442, 15.8915, 19.6984, 24.2483, 34.10662, 50.60888],
+          "mean": 21.07303771
+        },
+        "feature1.altitude_AGL": {
+          "n": 293,
+          "q": [441.63, 488.85, 596.85, 673.35, 775.35, 885.45, 938.85],
+          "mean": 680.9831058
+        },
+        "feature15.polRatio": {
+          "n": 293,
+          "q": [0.218485, 0.3012044, 0.42664, 0.594085, 0.821445, 1.238906, 1.7537744],
+          "mean": 0.66189295
+        }
+      },
+      "wader_type": {
+        "n": 262,
+        "feature17.rcs": {
+          "n": 262,
+          "q": [0.00033356, 0.000602, 0.0013527, 0.00252807, 0.0049408, 0.00825288, 0.01078572],
+          "mean": 0.00341155
+        },
+        "feature3.speed": {
+          "n": 236,
+          "q": [3.476399, 6.472495, 10.911425, 14.82845, 18.8388, 26.80645, 36.56839],
+          "mean": 15.49909148
+        },
+        "ACMaxPeakFreq": {
+          "n": 262,
+          "q": [5.3093446, 5.8274085, 6.9459825, 7.574945, 9.1202775, 10.90372, 12.782525],
+          "mean": 8.04894431
+        },
+        "ACSineRegrFreq": {
+          "n": 262,
+          "q": [9.096, 9.8898, 13.604, 14.78, 17.524, 22.4142, 28.42748],
+          "mean": 15.71212214
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 262,
+          "q": [9.6320234, 11.338445, 14.37725, 16.1132, 19.6052, 26.43806, 70.680909],
+          "mean": 18.63941447
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 262,
+          "q": [9.1330331, 10.03201, 13.721, 14.9933, 17.898, 23.081305, 31.812238],
+          "mean": 16.10485256
+        },
+        "spec_mod_freq": {
+          "n": 262,
+          "q": [9.1330331, 10.03201, 13.721, 14.9933, 17.898, 23.081305, 31.812238],
+          "mean": 16.10485256
+        },
+        "spec_mea_freq": {
+          "n": 262,
+          "q": [36.243078, 39.853175, 46.0498, 50.42625, 53.746575, 57.817465, 60.656705],
+          "mean": 49.82387214
+        },
+        "fundFreqValHz": {
+          "n": 262,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 262,
+          "q": [7.1567361, 10.895435, 14.243025, 17.56965, 21.94, 35.52798, 59.297335],
+          "mean": 19.68124443
+        },
+        "feature1.altitude_AGL": {
+          "n": 262,
+          "q": [183.18, 250.95, 424.725, 551.1, 710.1, 917.475, 977.775],
+          "mean": 568.14961832
+        },
+        "feature15.polRatio": {
+          "n": 262,
+          "q": [0.16550207, 0.20318335, 0.30278425, 0.4282105, 0.61564125, 1.1476685, 1.5862067],
+          "mean": 0.50630466
+        }
+      }
+    }
+  },
+  "2022_RadarDataset.rds": {
+    "rows": 123101,
+    "echoFiltersApplied": {
+      "classProbCutoff": null,
+      "altitudeRange_AGL": [50, 1000],
+      "targetTimeZone": "Etc/GMT0",
+      "timeRangeEchoData": ["2022-08-08 00:00", "2022-10-31 00:00"],
+      "useEchoValidator": false
+    },
+    "availableClasses": [
+      {
+        "id": 0,
+        "name": "nonbio",
+        "description": "non bio scatterer",
+        "isProtected": 0,
+        "sphereDiaCm": 0,
+        "isUsedForClassification": 1
+      },
+      {
+        "id": 1,
+        "name": "insect",
+        "description": "insect",
+        "isProtected": 0,
+        "sphereDiaCm": 2,
+        "isUsedForClassification": 1
+      },
+      {
+        "id": 3,
+        "name": "unid_bird",
+        "description": "bird",
+        "isProtected": 1,
+        "sphereDiaCm": 11,
+        "isUsedForClassification": 1
+      },
+      {
+        "id": 4,
+        "name": "passerine_type",
+        "description": "single passerine",
+        "isProtected": 1,
+        "sphereDiaCm": 8,
+        "isUsedForClassification": 1
+      },
+      {
+        "id": 5,
+        "name": "wader_type",
+        "description": "single wader",
+        "isProtected": 1,
+        "sphereDiaCm": 13,
+        "isUsedForClassification": 1
+      },
+      {
+        "id": 6,
+        "name": "swift_type",
+        "description": "single swift",
+        "isProtected": 1,
+        "sphereDiaCm": 13,
+        "isUsedForClassification": 1
+      },
+      {
+        "id": 7,
+        "name": "large_bird",
+        "description": "large single bird",
+        "isProtected": 1,
+        "sphereDiaCm": 25,
+        "isUsedForClassification": 1
+      },
+      {
+        "id": 9,
+        "name": "bird_flock",
+        "description": "two or more birds",
+        "isProtected": 1,
+        "sphereDiaCm": 100,
+        "isUsedForClassification": 1
+      },
+      {
+        "id": 13,
+        "name": "precipitation",
+        "description": "precipitation",
+        "isProtected": 0,
+        "sphereDiaCm": 0,
+        "isUsedForClassification": 1
+      }
+    ],
+    "rfFeatures_head": [
+      {
+        "id": 0,
+        "name": "duration_sec",
+        "description": null
+      },
+      {
+        "id": 1,
+        "name": "std_sigRaw2",
+        "description": null
+      },
+      {
+        "id": 2,
+        "name": "skw_sigRaw2",
+        "description": null
+      },
+      {
+        "id": 3,
+        "name": "krt_sigRaw2",
+        "description": null
+      },
+      {
+        "id": 4,
+        "name": "std_sigBP",
+        "description": null
+      },
+      {
+        "id": 5,
+        "name": "skw_sigBP",
+        "description": null
+      },
+      {
+        "id": 6,
+        "name": "krt_sigBP",
+        "description": null
+      },
+      {
+        "id": 7,
+        "name": "shapeFeatures_1",
+        "description": null
+      },
+      {
+        "id": 8,
+        "name": "shapeFeatures_2",
+        "description": null
+      },
+      {
+        "id": 9,
+        "name": "shapeFeatures_3",
+        "description": null
+      },
+      {
+        "id": 10,
+        "name": "shapeFeatures_4",
+        "description": null
+      },
+      {
+        "id": 11,
+        "name": "shapeFeatures_5",
+        "description": null
+      },
+      {
+        "id": 12,
+        "name": "shapeFeatures_6",
+        "description": null
+      },
+      {
+        "id": 13,
+        "name": "spec_entropy",
+        "description": null
+      },
+      {
+        "id": 14,
+        "name": "spec_mod_freq",
+        "description": null
+      },
+      {
+        "id": 15,
+        "name": "spec_mea_freq",
+        "description": null
+      },
+      {
+        "id": 16,
+        "name": "spec_std_freq",
+        "description": null
+      },
+      {
+        "id": 17,
+        "name": "spec_skw_freq",
+        "description": null
+      },
+      {
+        "id": 18,
+        "name": "spec_krt_freq",
+        "description": null
+      },
+      {
+        "id": 19,
+        "name": "StftFreqOfHighestPeak",
+        "description": null
+      },
+      {
+        "id": 20,
+        "name": "StftRelHeightOfHighestPeak",
+        "description": null
+      },
+      {
+        "id": 21,
+        "name": "StftUniquenessOfHighestPeak",
+        "description": null
+      },
+      {
+        "id": 22,
+        "name": "StftInvVarOfPeakDiffs",
+        "description": null
+      },
+      {
+        "id": 23,
+        "name": "HPSfundFreHz1",
+        "description": null
+      },
+      {
+        "id": 24,
+        "name": "HPSfundFreHz2",
+        "description": null
+      },
+      {
+        "id": 25,
+        "name": "HPSfundFreHz3",
+        "description": null
+      },
+      {
+        "id": 26,
+        "name": "HPSfundFreHz4",
+        "description": null
+      },
+      {
+        "id": 27,
+        "name": "HPSfundFreHz5",
+        "description": null
+      },
+      {
+        "id": 28,
+        "name": "HPSfundFreHz6",
+        "description": null
+      },
+      {
+        "id": 29,
+        "name": "HPSfundFreHz7",
+        "description": null
+      },
+      {
+        "id": 30,
+        "name": "HPSfundFreHz8",
+        "description": null
+      },
+      {
+        "id": 31,
+        "name": "HPSfundFreHz9",
+        "description": null
+      },
+      {
+        "id": 32,
+        "name": "HPSfundFreHz10",
+        "description": null
+      },
+      {
+        "id": 33,
+        "name": "HPSentropy1",
+        "description": null
+      },
+      {
+        "id": 34,
+        "name": "HPSentropy2",
+        "description": null
+      },
+      {
+        "id": 35,
+        "name": "HPSentropy3",
+        "description": null
+      },
+      {
+        "id": 36,
+        "name": "HPSentropy4",
+        "description": null
+      },
+      {
+        "id": 37,
+        "name": "HPSentropy5",
+        "description": null
+      },
+      {
+        "id": 38,
+        "name": "HPSentropy6",
+        "description": null
+      },
+      {
+        "id": 39,
+        "name": "HPSentropy7",
+        "description": null
+      },
+      {
+        "id": 40,
+        "name": "HPSentropy8",
+        "description": null
+      },
+      {
+        "id": 41,
+        "name": "HPSentropy9",
+        "description": null
+      },
+      {
+        "id": 42,
+        "name": "HPSentropy10",
+        "description": null
+      },
+      {
+        "id": 43,
+        "name": "BroadSpec_1",
+        "description": null
+      },
+      {
+        "id": 44,
+        "name": "BroadSpec_2",
+        "description": null
+      },
+      {
+        "id": 45,
+        "name": "BroadSpec_3",
+        "description": null
+      },
+      {
+        "id": 46,
+        "name": "BroadSpec_4",
+        "description": null
+      },
+      {
+        "id": 47,
+        "name": "BroadSpec_5",
+        "description": null
+      },
+      {
+        "id": 48,
+        "name": "BroadSpec_6",
+        "description": null
+      },
+      {
+        "id": 49,
+        "name": "BroadSpec_7",
+        "description": null
+      },
+      {
+        "id": 50,
+        "name": "BroadSpec_8",
+        "description": null
+      },
+      {
+        "id": 51,
+        "name": "BroadSpec_9",
+        "description": null
+      },
+      {
+        "id": 52,
+        "name": "BroadSpec_10",
+        "description": null
+      },
+      {
+        "id": 53,
+        "name": "BroadSpec_11",
+        "description": null
+      },
+      {
+        "id": 54,
+        "name": "BroadSpec_12",
+        "description": null
+      },
+      {
+        "id": 55,
+        "name": "BroadSpec_13",
+        "description": null
+      },
+      {
+        "id": 56,
+        "name": "BroadSpec_14",
+        "description": null
+      },
+      {
+        "id": 57,
+        "name": "BroadSpec_15",
+        "description": null
+      },
+      {
+        "id": 58,
+        "name": "BroadSpec_16",
+        "description": null
+      },
+      {
+        "id": 59,
+        "name": "BroadSpec_17",
+        "description": null
+      },
+      {
+        "id": 60,
+        "name": "BroadSpec_18",
+        "description": null
+      },
+      {
+        "id": 61,
+        "name": "BroadSpec_19",
+        "description": null
+      },
+      {
+        "id": 62,
+        "name": "BroadSpec_20",
+        "description": null
+      },
+      {
+        "id": 63,
+        "name": "BroadSpec_21",
+        "description": null
+      },
+      {
+        "id": 64,
+        "name": "BroadSpec_22",
+        "description": null
+      },
+      {
+        "id": 65,
+        "name": "BroadSpec_23",
+        "description": null
+      },
+      {
+        "id": 66,
+        "name": "BroadSpec_24",
+        "description": null
+      },
+      {
+        "id": 67,
+        "name": "BroadSpec_25",
+        "description": null
+      },
+      {
+        "id": 68,
+        "name": "BroadSpec_26",
+        "description": null
+      },
+      {
+        "id": 69,
+        "name": "BroadSpec_27",
+        "description": null
+      },
+      {
+        "id": 70,
+        "name": "BroadSpec_28",
+        "description": null
+      },
+      {
+        "id": 71,
+        "name": "BroadSpec_29",
+        "description": null
+      },
+      {
+        "id": 72,
+        "name": "BroadSpec_30",
+        "description": null
+      },
+      {
+        "id": 73,
+        "name": "ACSineRegrFreq",
+        "description": null
+      },
+      {
+        "id": 74,
+        "name": "ACSineRegrError",
+        "description": null
+      },
+      {
+        "id": 75,
+        "name": "ACFirstPeakFreq",
+        "description": null
+      },
+      {
+        "id": 76,
+        "name": "ACFirstPeakHeight",
+        "description": null
+      },
+      {
+        "id": 77,
+        "name": "ACMaxPeakFreq",
+        "description": null
+      },
+      {
+        "id": 78,
+        "name": "ACMaxPeakHeight",
+        "description": null
+      },
+      {
+        "id": 79,
+        "name": "ACFirstPeakAboveZeroFreq",
+        "description": null
+      },
+      {
+        "id": 80,
+        "name": "ACFirstPeakAboveZeroHeight",
+        "description": null
+      },
+      {
+        "id": 81,
+        "name": "ampliSpecFeat1_1",
+        "description": null
+      },
+      {
+        "id": 82,
+        "name": "ampliSpecFeat1_2",
+        "description": null
+      },
+      {
+        "id": 83,
+        "name": "ampliSpecFeat1_3",
+        "description": null
+      },
+      {
+        "id": 84,
+        "name": "ampliSpecFeat1_4",
+        "description": null
+      },
+      {
+        "id": 85,
+        "name": "ampliSpecFeat1_5",
+        "description": null
+      },
+      {
+        "id": 86,
+        "name": "ampliSpecFeat1_6",
+        "description": null
+      },
+      {
+        "id": 87,
+        "name": "ampliSpecFeat1_7",
+        "description": null
+      },
+      {
+        "id": 88,
+        "name": "ampliSpecFeat1_8",
+        "description": null
+      },
+      {
+        "id": 89,
+        "name": "ampliSpecFeat1_9",
+        "description": null
+      },
+      {
+        "id": 90,
+        "name": "ampliSpecFeat1_10",
+        "description": null
+      },
+      {
+        "id": 91,
+        "name": "ampliSpecFeat1_11",
+        "description": null
+      },
+      {
+        "id": 92,
+        "name": "ampliSpecFeat1_12",
+        "description": null
+      },
+      {
+        "id": 93,
+        "name": "ampliSpecFeat1_13",
+        "description": null
+      },
+      {
+        "id": 94,
+        "name": "ampliSpecFeat1_14",
+        "description": null
+      },
+      {
+        "id": 95,
+        "name": "ampliSpecFeat1_15",
+        "description": null
+      },
+      {
+        "id": 96,
+        "name": "ampliSpecFeat1_16",
+        "description": null
+      },
+      {
+        "id": 97,
+        "name": "ampliSpecFeat1_17",
+        "description": null
+      },
+      {
+        "id": 98,
+        "name": "ampliSpecFeat1_18",
+        "description": null
+      },
+      {
+        "id": 99,
+        "name": "ampliSpecFeat1_19",
+        "description": null
+      },
+      {
+        "id": 100,
+        "name": "ampliSpecFeat1_20",
+        "description": null
+      },
+      {
+        "id": 101,
+        "name": "ampliSpecFeat1_21",
+        "description": null
+      },
+      {
+        "id": 102,
+        "name": "ampliSpecFeat1_22",
+        "description": null
+      },
+      {
+        "id": 103,
+        "name": "ampliSpecFeat1_23",
+        "description": null
+      },
+      {
+        "id": 104,
+        "name": "ampliSpecFeat1_24",
+        "description": null
+      },
+      {
+        "id": 105,
+        "name": "ampliSpecFeat1_25",
+        "description": null
+      },
+      {
+        "id": 106,
+        "name": "ampliSpecFeat1_26",
+        "description": null
+      },
+      {
+        "id": 107,
+        "name": "ampliSpecFeat1_27",
+        "description": null
+      },
+      {
+        "id": 108,
+        "name": "ampliSpecFeat1_28",
+        "description": null
+      },
+      {
+        "id": 109,
+        "name": "RCS2_RCS_nearest_fea14",
+        "description": null
+      },
+      {
+        "id": 110,
+        "name": "RCS2_RCS_max_lowpassed",
+        "description": null
+      },
+      {
+        "id": 111,
+        "name": "RCS2_RCS_max_rawsignal",
+        "description": null
+      },
+      {
+        "id": 112,
+        "name": "RCS2_RCS_mea_rawsignal",
+        "description": null
+      },
+      {
+        "id": 113,
+        "name": "WFPf_proportionFeat_phase",
+        "description": null
+      },
+      {
+        "id": 114,
+        "name": "WFPf_numP_phase",
+        "description": null
+      },
+      {
+        "id": 115,
+        "name": "WFPf_meadur_phase",
+        "description": null
+      },
+      {
+        "id": 116,
+        "name": "WFPf_cv_dur_std_phase",
+        "description": null
+      },
+      {
+        "id": 117,
+        "name": "WFPf_numP_pause",
+        "description": null
+      },
+      {
+        "id": 118,
+        "name": "WFPf_meadur_pause",
+        "description": null
+      },
+      {
+        "id": 119,
+        "name": "WFPf_cv_dur_std_pause",
+        "description": null
+      },
+      {
+        "id": 120,
+        "name": "ChapRatio",
+        "description": null
+      },
+      {
+        "id": 121,
+        "name": "polRatioNew",
+        "description": null
+      },
+      {
+        "id": 122,
+        "name": "spectrLowBins_1",
+        "description": null
+      },
+      {
+        "id": 123,
+        "name": "spectrLowBins_2",
+        "description": null
+      },
+      {
+        "id": 124,
+        "name": "spectrLowBins_3",
+        "description": null
+      },
+      {
+        "id": 125,
+        "name": "spectrLowBins_4",
+        "description": null
+      },
+      {
+        "id": 126,
+        "name": "spectrLowBins_5",
+        "description": null
+      },
+      {
+        "id": 127,
+        "name": "spectrLowBins_6",
+        "description": null
+      },
+      {
+        "id": 128,
+        "name": "spectrLowBins_7",
+        "description": null
+      },
+      {
+        "id": 129,
+        "name": "spectrLowBins_8",
+        "description": null
+      },
+      {
+        "id": 130,
+        "name": "spectrLowBins_9",
+        "description": null
+      },
+      {
+        "id": 131,
+        "name": "spectrLowBins_10",
+        "description": null
+      },
+      {
+        "id": 132,
+        "name": "spectrLowBins_11",
+        "description": null
+      },
+      {
+        "id": 133,
+        "name": "spectrMedBins_1",
+        "description": null
+      },
+      {
+        "id": 134,
+        "name": "spectrMedBins_2",
+        "description": null
+      },
+      {
+        "id": 135,
+        "name": "spectrMedBins_3",
+        "description": null
+      },
+      {
+        "id": 136,
+        "name": "spectrMedBins_4",
+        "description": null
+      },
+      {
+        "id": 137,
+        "name": "spectrMedBins_5",
+        "description": null
+      },
+      {
+        "id": 138,
+        "name": "spectrMedBins_6",
+        "description": null
+      },
+      {
+        "id": 139,
+        "name": "spectrMedBins_7",
+        "description": null
+      },
+      {
+        "id": 140,
+        "name": "spectrMedBins_8",
+        "description": null
+      },
+      {
+        "id": 141,
+        "name": "spectrMedBins_9",
+        "description": null
+      },
+      {
+        "id": 142,
+        "name": "spectrMedBins_10",
+        "description": null
+      },
+      {
+        "id": 143,
+        "name": "spectrMedBins_11",
+        "description": null
+      },
+      {
+        "id": 144,
+        "name": "spectrMedBins_12",
+        "description": null
+      },
+      {
+        "id": 145,
+        "name": "spectrMedBins_13",
+        "description": null
+      },
+      {
+        "id": 146,
+        "name": "spectrMedBins_14",
+        "description": null
+      },
+      {
+        "id": 147,
+        "name": "spectrMedBins_15",
+        "description": null
+      },
+      {
+        "id": 148,
+        "name": "spectrMedBins_16",
+        "description": null
+      },
+      {
+        "id": 149,
+        "name": "spectrMedBins_17",
+        "description": null
+      },
+      {
+        "id": 150,
+        "name": "spectrMedBins_18",
+        "description": null
+      },
+      {
+        "id": 151,
+        "name": "spectrMedBins_19",
+        "description": null
+      },
+      {
+        "id": 152,
+        "name": "spectrMedBins_20",
+        "description": null
+      },
+      {
+        "id": 153,
+        "name": "spectrMedBins_21",
+        "description": null
+      },
+      {
+        "id": 154,
+        "name": "spectrMedBins_22",
+        "description": null
+      },
+      {
+        "id": 155,
+        "name": "spectrMedBins_23",
+        "description": null
+      },
+      {
+        "id": 156,
+        "name": "fundFreqValHz",
+        "description": null
+      },
+      {
+        "id": 157,
+        "name": "fundFreqQualMea",
+        "description": null
+      },
+      {
+        "id": 158,
+        "name": "fundFreqQualMax",
+        "description": null
+      },
+      {
+        "id": 159,
+        "name": "loHPSfundFreHz_1",
+        "description": null
+      },
+      {
+        "id": 160,
+        "name": "loHPSfundFreHz_2",
+        "description": null
+      },
+      {
+        "id": 161,
+        "name": "loHPSfundFreHz_3",
+        "description": null
+      },
+      {
+        "id": 162,
+        "name": "loHPSfundFreHz_4",
+        "description": null
+      },
+      {
+        "id": 163,
+        "name": "loHPSentropy_1",
+        "description": null
+      },
+      {
+        "id": 164,
+        "name": "loHPSentropy_2",
+        "description": null
+      },
+      {
+        "id": 165,
+        "name": "loHPSentropy_3",
+        "description": null
+      },
+      {
+        "id": 166,
+        "name": "loHPSentropy_4",
+        "description": null
+      },
+      {
+        "id": 167,
+        "name": "WFF_predicted",
+        "description": null
+      },
+      {
+        "id": 168,
+        "name": "WFF_credibility",
+        "description": null
+      },
+      {
+        "id": 169,
+        "name": "shapeFeatPhi",
+        "description": null
+      },
+      {
+        "id": 170,
+        "name": "shapeFeatA0",
+        "description": null
+      },
+      {
+        "id": 171,
+        "name": "shapeFeatA2",
+        "description": null
+      },
+      {
+        "id": 172,
+        "name": "shapeFeatA4",
+        "description": null
+      },
+      {
+        "id": 173,
+        "name": "shapeFeatRegrErr",
+        "description": null
+      }
+    ],
+    "p_ge_0": {
+      "bird_flock": {
+        "n": 2208,
+        "feature17.rcs": {
+          "n": 2208,
+          "q": [0.00012738, 0.00040525, 0.00111692, 0.00200778, 0.0042992, 0.03033916, 0.5682718],
+          "mean": 0.02004409
+        },
+        "feature3.speed": {
+          "n": 1726,
+          "q": [3.9801575, 6.6561475, 9.2994325, 11.4716, 15.1286, 28.023825, 44.007075],
+          "mean": 13.55591184
+        },
+        "ACMaxPeakFreq": {
+          "n": 2208,
+          "q": [2.05357504, 2.28133795, 3.69025999, 8.88940001, 15.78985, 19.84462967, 35.19325539],
+          "mean": 10.18889674
+        },
+        "ACSineRegrFreq": {
+          "n": 2208,
+          "q": [10.08972022, 14.38799953, 20.4640007, 30.85199928, 40.30899906, 57.24340057, 70.23428116],
+          "mean": 32.03234964
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 2208,
+          "q": [13.51659422, 15.5982749, 18.01435041, 21.84870052, 28.16990042, 44.78435383, 74.17101463],
+          "mean": 25.0021225
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 2208,
+          "q": [13.8602259, 16.83343563, 26.85169983, 37.21030045, 51.61270142, 76.51157074, 97.97861206],
+          "mean": 40.94175493
+        },
+        "spec_mod_freq": {
+          "n": 2208,
+          "q": [13.8602259, 16.83343563, 26.85169983, 37.21030045, 51.61270142, 76.51157074, 97.97861206],
+          "mean": 40.94175493
+        },
+        "spec_mea_freq": {
+          "n": 2208,
+          "q": [49.76591534, 53.45025368, 58.57644939, 61.87935066, 64.44709969, 68.72391777, 74.7437883],
+          "mean": 61.59281986
+        },
+        "fundFreqValHz": {
+          "n": 2208,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 2208,
+          "q": [4.6847775, 6.3508555, 11.817975, 14.5323, 18.221625, 26.032695, 36.432357],
+          "mean": 15.38369086
+        },
+        "feature1.altitude_AGL": {
+          "n": 2208,
+          "q": [88.305, 134.7, 227.7, 320.7, 466.2, 698.175, 881.49],
+          "mean": 359.5736413
+        },
+        "feature15.polRatio": {
+          "n": 2208,
+          "q": [0.10633927, 0.15744195, 0.27751675, 0.391345, 0.5597255, 1.1726355, 2.5266773],
+          "mean": 0.498265
+        }
+      },
+      "large_bird": {
+        "n": 766,
+        "feature17.rcs": {
+          "n": 766,
+          "q": [0.00016327, 0.00072632, 0.00599549, 0.01258325, 0.02449352, 0.07931245, 1.3504945],
+          "mean": 0.28048151
+        },
+        "feature3.speed": {
+          "n": 427,
+          "q": [3.1721924, 5.664191, 10.5129, 15.481, 23.6042, 37.75201, 52.623864],
+          "mean": 17.91891169
+        },
+        "ACMaxPeakFreq": {
+          "n": 766,
+          "q": [2.03728954, 2.22632003, 3.600555, 6.10923004, 8.73776793, 13.2592504, 46.28922501],
+          "mean": 7.31600274
+        },
+        "ACSineRegrFreq": {
+          "n": 766,
+          "q": [5.37200022, 6.74399996, 9.68400002, 13.01599979, 19.09199905, 35.35999966, 52.2258009],
+          "mean": 15.94039166
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 766,
+          "q": [6.70711608, 7.87155735, 10.34777522, 13.50635004, 18.27637529, 37.12944889, 75.87278557],
+          "mean": 16.75855662
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 766,
+          "q": [6.17911687, 7.13248014, 9.8445878, 13.32795, 20.21610022, 42.45472527, 64.67401962],
+          "mean": 17.42163152
+        },
+        "spec_mod_freq": {
+          "n": 766,
+          "q": [6.17911687, 7.13248014, 9.8445878, 13.32795, 20.21610022, 42.45472527, 64.67401962],
+          "mean": 17.42163152
+        },
+        "spec_mea_freq": {
+          "n": 766,
+          "q": [10.84878988, 13.24960041, 23.94920015, 39.60865021, 51.79902554, 58.764925, 65.98590164],
+          "mean": 38.05751866
+        },
+        "fundFreqValHz": {
+          "n": 766,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 766,
+          "q": [4.7914145, 6.50731, 10.3313, 12.67835, 17.57495, 27.672925, 42.937455],
+          "mean": 14.74103261
+        },
+        "feature1.altitude_AGL": {
+          "n": 766,
+          "q": [56.175, 68.7, 133.2, 281.7, 540.075, 868.95, 970.2],
+          "mean": 354.18759791
+        },
+        "feature15.polRatio": {
+          "n": 766,
+          "q": [0.124328, 0.1746715, 0.30475025, 0.425632, 0.6324965, 1.0830175, 1.7489845],
+          "mean": 0.51362539
+        }
+      },
+      "passerine_type": {
+        "n": 47416,
+        "feature17.rcs": {
+          "n": 47416,
+          "q": [6.9168885e-06, 0.0000324, 0.00016897, 0.00039252, 0.00076588, 0.00210792, 0.00309411],
+          "mean": 0.00061419
+        },
+        "feature3.speed": {
+          "n": 32548,
+          "q": [3.1330989, 4.7687655, 7.839685, 10.6026, 14.1886, 22.011105, 30.761632],
+          "mean": 11.63764217
+        },
+        "ACMaxPeakFreq": {
+          "n": 47416,
+          "q": [2.30706941, 4.47408998, 10.78289986, 14.87624979, 17.40142488, 22.13019991, 25.67757511],
+          "mean": 14.37657976
+        },
+        "ACSineRegrFreq": {
+          "n": 47416,
+          "q": [9.48799992, 11.25199986, 16.73999977, 21.63999939, 32.61600113, 49.08000183, 62.60400009],
+          "mean": 25.72329474
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 47416,
+          "q": [11.146595, 13.98127484, 16.76850033, 20.17345047, 23.8932004, 47.57517433, 72.23276405],
+          "mean": 23.35728439
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 47416,
+          "q": [10.48890018, 13.31939983, 18.48310089, 23.72520065, 38.18059826, 58.2220993, 78.25150299],
+          "mean": 29.5588097
+        },
+        "spec_mod_freq": {
+          "n": 47416,
+          "q": [10.48890018, 13.31939983, 18.48310089, 23.72520065, 38.18059826, 58.2220993, 78.25150299],
+          "mean": 29.5580477
+        },
+        "spec_mea_freq": {
+          "n": 47416,
+          "q": [35.14387054, 41.14445114, 48.71542454, 53.63209915, 58.44562531, 64.49594879, 68.96390762],
+          "mean": 53.40856526
+        },
+        "fundFreqValHz": {
+          "n": 47416,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 47416,
+          "q": [4.8996325, 7.1611125, 10.740925, 13.1445, 16.8783, 26.0062, 38.053465],
+          "mean": 14.56512833
+        },
+        "feature1.altitude_AGL": {
+          "n": 47416,
+          "q": [56.7, 80.7, 175.2, 284.7, 404.7, 581.7, 722.475],
+          "mean": 300.8879218
+        },
+        "feature15.polRatio": {
+          "n": 47416,
+          "q": [0.1495213, 0.208008, 0.33947, 0.491155, 0.7209395, 1.3662075, 2.3507925],
+          "mean": 0.60526998
+        }
+      },
+      "swift_type": {
+        "n": 5479,
+        "feature17.rcs": {
+          "n": 5479,
+          "q": [8.7034652e-06, 0.00005901, 0.00034842, 0.00096587, 0.00183772, 0.00353302, 0.00587941],
+          "mean": 0.00128446
+        },
+        "feature3.speed": {
+          "n": 2299,
+          "q": [3.1239986, 4.354687, 7.246615, 10.2355, 14.2198, 23.46868, 34.713706],
+          "mean": 11.59103771
+        },
+        "ACMaxPeakFreq": {
+          "n": 5479,
+          "q": [2.05890206, 2.33278294, 4.15165997, 7.31033993, 9.77268505, 15.35233021, 38.39998116],
+          "mean": 8.19782462
+        },
+        "ACSineRegrFreq": {
+          "n": 5479,
+          "q": [5.76399994, 7.13600016, 9.88000011, 13.40799999, 18.11199951, 31.63599968, 43.00400162],
+          "mean": 15.32020734
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 5479,
+          "q": [7.07829109, 8.23227997, 10.93785, 13.80990028, 17.80280018, 33.53707848, 68.25550842],
+          "mean": 16.41015443
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 5479,
+          "q": [6.20222998, 7.38893213, 9.92273045, 13.23029995, 17.75569916, 31.84293041, 45.73292831],
+          "mean": 15.45478486
+        },
+        "spec_mod_freq": {
+          "n": 5479,
+          "q": [6.20222998, 7.38893213, 9.92273045, 13.23029995, 17.75569916, 31.84293041, 45.73292831],
+          "mean": 15.45478486
+        },
+        "spec_mea_freq": {
+          "n": 5479,
+          "q": [12.65986803, 14.98305979, 23.37209988, 32.78139877, 40.88500023, 52.28031998, 60.4852314],
+          "mean": 32.80108266
+        },
+        "fundFreqValHz": {
+          "n": 5479,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 5479,
+          "q": [4.532075, 5.640467, 8.95763, 11.255, 14.18965, 21.79479, 31.74493],
+          "mean": 12.23647969
+        },
+        "feature1.altitude_AGL": {
+          "n": 5479,
+          "q": [52.2, 59.7, 100.2, 155.7, 259.2, 478.35, 600.03],
+          "mean": 197.83798138
+        },
+        "feature15.polRatio": {
+          "n": 5479,
+          "q": [0.1575308, 0.2194007, 0.3426635, 0.485878, 0.726793, 1.38864, 2.289856],
+          "mean": 0.60659399
+        }
+      },
+      "unid_bird": {
+        "n": 61574,
+        "feature17.rcs": {
+          "n": 61574,
+          "q": [6.0325999e-07, 3.9310655e-06, 0.00013864, 0.00048158, 0.00116021, 0.00325008, 0.00518042],
+          "mean": 0.00088971
+        },
+        "feature3.speed": {
+          "n": 35094,
+          "q": [2.3055313, 3.816615, 7.6832125, 11.77475, 17.459375, 30.412335, 42.850155],
+          "mean": 13.70144184
+        },
+        "ACMaxPeakFreq": {
+          "n": 61574,
+          "q": [2.09682945, 2.53103503, 7.90908992, 12.46685028, 16.02807426, 21.38198051, 26.61717285],
+          "mean": 12.31313479
+        },
+        "ACSineRegrFreq": {
+          "n": 61574,
+          "q": [8.70400047, 11.44799995, 17.13199997, 23.79599953, 34.57600021, 50.84400177, 62.99599838],
+          "mean": 27.03126689
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 61574,
+          "q": [10.82733812, 13.4911654, 16.27100039, 19.42245007, 22.78527451, 35.81640415, 59.21575451],
+          "mean": 21.14631343
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 61574,
+          "q": [8.81070995, 12.10270023, 18.07379913, 26.4605999, 39.53860092, 59.09980011, 76.39070129],
+          "mean": 29.96394906
+        },
+        "spec_mod_freq": {
+          "n": 61574,
+          "q": [8.81070995, 12.10270023, 18.07379913, 26.4605999, 39.53860092, 59.09980011, 76.39070129],
+          "mean": 29.96394906
+        },
+        "spec_mea_freq": {
+          "n": 61574,
+          "q": [37.82739597, 48.39119473, 58.36097622, 63.22195053, 66.72927666, 70.05480461, 72.05157043],
+          "mean": 61.737504
+        },
+        "fundFreqValHz": {
+          "n": 61574,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 61574,
+          "q": [4.430894, 5.349305, 9.0330025, 13.12025, 18.662125, 29.847045, 42.649985],
+          "mean": 14.82434288
+        },
+        "feature1.altitude_AGL": {
+          "n": 61574,
+          "q": [73.2, 122.7, 347.7, 515.7, 656.7, 851.7, 961.2],
+          "mean": 503.46632994
+        },
+        "feature15.polRatio": {
+          "n": 61574,
+          "q": [0.17545217, 0.24196595, 0.406746, 0.631543, 1.1734475, 3.0484945, 5.0993841],
+          "mean": 1.00399333
+        }
+      },
+      "wader_type": {
+        "n": 5658,
+        "feature17.rcs": {
+          "n": 5658,
+          "q": [1.1820029e-06, 0.00003069, 0.0006461, 0.00153992, 0.00289815, 0.00618828, 0.01206402],
+          "mean": 0.00232192
+        },
+        "feature3.speed": {
+          "n": 4325,
+          "q": [3.6620912, 5.71922, 10.055, 13.6062, 18.4086, 28.91878, 41.245412],
+          "mean": 15.06423889
+        },
+        "ACMaxPeakFreq": {
+          "n": 5658,
+          "q": [3.99585547, 6.14358864, 8.18104243, 9.85859489, 11.00975037, 15.08272982, 17.89524656],
+          "mean": 10.00120696
+        },
+        "ACSineRegrFreq": {
+          "n": 5658,
+          "q": [8.50800037, 9.68400002, 13.60400009, 17.71999931, 22.42399979, 42.61199951, 52.02000046],
+          "mean": 20.17069283
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 5658,
+          "q": [9.47703712, 11.3375102, 15.29264975, 19.62334919, 22.25185061, 43.73531494, 62.62915302],
+          "mean": 21.33615137
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 5658,
+          "q": [8.81719069, 10.40290461, 14.86520004, 20.25889969, 28.9022007, 46.6476738, 57.13560696],
+          "mean": 23.50080827
+        },
+        "spec_mod_freq": {
+          "n": 5658,
+          "q": [8.81719069, 10.40290461, 14.86520004, 20.25889969, 28.9022007, 46.6476738, 57.13560696],
+          "mean": 23.50080827
+        },
+        "spec_mea_freq": {
+          "n": 5658,
+          "q": [29.50546286, 40.2038599, 49.48247433, 54.37489891, 58.42222404, 63.89369946, 66.80494102],
+          "mean": 53.46157807
+        },
+        "fundFreqValHz": {
+          "n": 5658,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 5658,
+          "q": [4.7785364, 7.2213405, 11.86095, 15.7091, 21.350925, 33.31933, 53.11724],
+          "mean": 17.6083086
+        },
+        "feature1.altitude_AGL": {
+          "n": 5658,
+          "q": [79.2, 151.2, 382.2, 566.7, 724.2, 914.925, 979.2],
+          "mean": 550.42136797
+        },
+        "feature15.polRatio": {
+          "n": 5658,
+          "q": [0.13350785, 0.19107735, 0.31427225, 0.4642045, 0.70227875, 1.297953, 2.3558056],
+          "mean": 0.57711035
+        }
+      }
+    },
+    "p_ge_0.5": {
+      "bird_flock": {
+        "n": 1176,
+        "feature17.rcs": {
+          "n": 1176,
+          "q": [0.00053493, 0.00073179, 0.00125624, 0.00213337, 0.00434445, 0.03040795, 0.81089425],
+          "mean": 0.02664842
+        },
+        "feature3.speed": {
+          "n": 1027,
+          "q": [5.5729176, 7.171201, 9.18038, 10.9586, 13.8174, 23.67548, 36.13669],
+          "mean": 12.55602959
+        },
+        "ACMaxPeakFreq": {
+          "n": 1176,
+          "q": [2.04524004, 2.22368753, 3.49799496, 8.92314005, 16.30537462, 18.70550013, 22.9857254],
+          "mean": 9.94821706
+        },
+        "ACSineRegrFreq": {
+          "n": 1176,
+          "q": [11.69300008, 15.36800003, 21.83600044, 32.12599945, 40.84799957, 55.40100098, 69.36599922],
+          "mean": 32.8056667
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 1176,
+          "q": [14.37932491, 15.86924982, 18.07289982, 21.92580032, 27.89574957, 39.85232449, 63.90347385],
+          "mean": 24.47321081
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 1176,
+          "q": [15.30825019, 17.63519955, 28.33032513, 37.76180077, 51.39407444, 74.30140305, 92.01662254],
+          "mean": 41.22320432
+        },
+        "spec_mod_freq": {
+          "n": 1176,
+          "q": [15.30825019, 17.63519955, 28.33032513, 37.76180077, 51.39407444, 74.30140305, 92.01662254],
+          "mean": 41.22320432
+        },
+        "spec_mea_freq": {
+          "n": 1176,
+          "q": [53.83180046, 56.35697556, 60.50500107, 62.67199898, 64.70087814, 67.82249832, 71.56355095],
+          "mean": 62.5290795
+        },
+        "fundFreqValHz": {
+          "n": 1176,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 1176,
+          "q": [5.7210675, 8.7209375, 12.667725, 15.30355, 18.8223, 25.769975, 34.062825],
+          "mean": 16.17109498
+        },
+        "feature1.altitude_AGL": {
+          "n": 1176,
+          "q": [112.95, 148.2, 233.7, 305.7, 424.575, 606.45, 759.075],
+          "mean": 339.55076531
+        },
+        "feature15.polRatio": {
+          "n": 1176,
+          "q": [0.1112045, 0.164954, 0.2830685, 0.3752005, 0.50630375, 0.863775, 1.2532725],
+          "mean": 0.42706572
+        }
+      },
+      "large_bird": {
+        "n": 400,
+        "feature17.rcs": {
+          "n": 400,
+          "q": [0.00261231, 0.00546156, 0.00945724, 0.01646405, 0.0296389, 0.06283263, 0.10201412],
+          "mean": 0.02337439
+        },
+        "feature3.speed": {
+          "n": 247,
+          "q": [4.6301316, 5.926943, 10.9191, 15.481, 21.8732, 36.42601, 50.176516],
+          "mean": 17.6021434
+        },
+        "ACMaxPeakFreq": {
+          "n": 400,
+          "q": [2.0457524, 2.30684556, 3.7631551, 6.61489987, 8.88643026, 11.71005502, 16.27098494],
+          "mean": 7.15255344
+        },
+        "ACSineRegrFreq": {
+          "n": 400,
+          "q": [4.97804002, 6.15600014, 8.70400047, 11.05599976, 14.58399963, 28.1079998, 42.65511951],
+          "mean": 13.08019
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 400,
+          "q": [6.62538663, 7.11947203, 9.2191925, 11.07324982, 14.46342516, 25.01473579, 83.85067162],
+          "mean": 13.92868062
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 400,
+          "q": [5.83413031, 6.71292019, 8.74011993, 10.86524963, 14.47070026, 29.15688496, 56.21525822],
+          "mean": 13.61990156
+        },
+        "spec_mod_freq": {
+          "n": 400,
+          "q": [5.83413031, 6.71292019, 8.74011993, 10.86524963, 14.47070026, 29.15688496, 56.21525822],
+          "mean": 13.61990156
+        },
+        "spec_mea_freq": {
+          "n": 400,
+          "q": [10.63518068, 11.70035534, 17.89570045, 29.0961504, 43.55752468, 55.70015907, 61.40145325],
+          "mean": 31.12884275
+        },
+        "fundFreqValHz": {
+          "n": 400,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 400,
+          "q": [4.8490434, 7.2665785, 11.122825, 14.1329, 19.442525, 30.88481, 43.155178],
+          "mean": 16.18233848
+        },
+        "feature1.altitude_AGL": {
+          "n": 400,
+          "q": [61.2, 76.125, 168.825, 350.7, 552.825, 810.225, 955.35],
+          "mean": 377.985
+        },
+        "feature15.polRatio": {
+          "n": 400,
+          "q": [0.15154561, 0.2239712, 0.34431725, 0.4970375, 0.672387, 1.1374665, 2.0242002],
+          "mean": 0.56690486
+        }
+      },
+      "passerine_type": {
+        "n": 33847,
+        "feature17.rcs": {
+          "n": 33847,
+          "q": [0.00003489, 0.00007257, 0.00022383, 0.00043077, 0.00077706, 0.00206782, 0.00292286],
+          "mean": 0.00063646
+        },
+        "feature3.speed": {
+          "n": 25838,
+          "q": [3.2941919, 4.8877905, 7.817835, 10.4725, 13.883275, 21.077045, 29.093499],
+          "mean": 11.41887915
+        },
+        "ACMaxPeakFreq": {
+          "n": 33847,
+          "q": [2.42813325, 7.86782217, 11.10029984, 15.13630009, 17.52169991, 21.85025024, 23.97381157],
+          "mean": 14.71818525
+        },
+        "ACSineRegrFreq": {
+          "n": 33847,
+          "q": [9.88000011, 11.44799995, 16.93600082, 21.63999939, 32.41999817, 48.29600143, 61.23199844],
+          "mean": 25.64634607
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 33847,
+          "q": [11.48563808, 14.15142031, 16.74444962, 20.07430077, 23.40944958, 44.88610039, 70.4979776],
+          "mean": 22.93560022
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 33847,
+          "q": [11.07590008, 14.0394001, 18.72879982, 23.4951992, 37.62369919, 56.60269928, 75.520401],
+          "mean": 29.28700299
+        },
+        "spec_mod_freq": {
+          "n": 33847,
+          "q": [11.07590008, 14.0394001, 18.72879982, 23.4951992, 37.62369919, 56.60269928, 75.520401],
+          "mean": 29.28700299
+        },
+        "spec_mea_freq": {
+          "n": 33847,
+          "q": [37.90090256, 42.52809029, 48.83194923, 53.26300049, 57.78384972, 63.71017036, 67.88972672],
+          "mean": 53.26429323
+        },
+        "fundFreqValHz": {
+          "n": 33847,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 33847,
+          "q": [5.39008, 8.130093, 11.4088, 13.71, 17.3985, 26.4541, 38.051946],
+          "mean": 15.14861137
+        },
+        "feature1.altitude_AGL": {
+          "n": 33847,
+          "q": [59.7, 92.7, 188.7, 290.7, 400.2, 566.7, 692.7],
+          "mean": 304.03097468
+        },
+        "feature15.polRatio": {
+          "n": 33847,
+          "q": [0.16732344, 0.2286721, 0.3621975, 0.5115, 0.729691, 1.288686, 2.0008004],
+          "mean": 0.60325255
+        }
+      },
+      "swift_type": {
+        "n": 2297,
+        "feature17.rcs": {
+          "n": 2297,
+          "q": [0.0000986, 0.00023299, 0.00077915, 0.00137195, 0.0021588, 0.00361952, 0.0055547],
+          "mean": 0.00160689
+        },
+        "feature3.speed": {
+          "n": 1081,
+          "q": [3.277008, 4.41012, 7.22985, 10.085, 13.6841, 21.9206, 31.98974],
+          "mean": 11.19229338
+        },
+        "ACMaxPeakFreq": {
+          "n": 2297,
+          "q": [2.06313278, 2.32315607, 3.97680998, 7.19391012, 9.48948956, 14.35958004, 18.42325233],
+          "mean": 7.57473359
+        },
+        "ACSineRegrFreq": {
+          "n": 2297,
+          "q": [5.76399994, 6.94000006, 9.48799992, 12.42800045, 16.34799957, 28.30400085, 40.46384125],
+          "mean": 14.21162559
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 2297,
+          "q": [6.9165443, 7.96722002, 10.22319984, 12.85499954, 16.04249954, 26.66698036, 52.50308517],
+          "mean": 14.64594554
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 2297,
+          "q": [6.1920278, 7.03635187, 9.23027039, 12.07069969, 15.71100044, 27.31081963, 37.94659821],
+          "mean": 13.71722003
+        },
+        "spec_mod_freq": {
+          "n": 2297,
+          "q": [6.1920278, 7.03635187, 9.23027039, 12.07069969, 15.71100044, 27.31081963, 37.94659821],
+          "mean": 13.71722003
+        },
+        "spec_mea_freq": {
+          "n": 2297,
+          "q": [12.11375244, 13.62782021, 18.75979996, 28.08510017, 36.64300156, 44.92187881, 50.19324768],
+          "mean": 28.23402542
+        },
+        "fundFreqValHz": {
+          "n": 2297,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 2297,
+          "q": [4.7438568, 6.31598, 9.51619, 11.7375, 14.7696, 23.03412, 33.895916],
+          "mean": 12.86669315
+        },
+        "feature1.altitude_AGL": {
+          "n": 2297,
+          "q": [52.2, 60.9, 95.7, 142.2, 233.7, 434.7, 538.38],
+          "mean": 181.19346974
+        },
+        "feature15.polRatio": {
+          "n": 2297,
+          "q": [0.18398916, 0.2440084, 0.36859, 0.51125, 0.730797, 1.315342, 2.1713768],
+          "mean": 0.61260712
+        }
+      },
+      "unid_bird": {
+        "n": 20272,
+        "feature17.rcs": {
+          "n": 20272,
+          "q": [0.00012516, 0.0002193, 0.00049376, 0.00092082, 0.00175003, 0.00391979, 0.00557506],
+          "mean": 0.00133231
+        },
+        "feature3.speed": {
+          "n": 14174,
+          "q": [3.9365592, 5.767724, 9.3140025, 13.12325, 18.717825, 30.99039, 43.741968],
+          "mean": 15.07512252
+        },
+        "ACMaxPeakFreq": {
+          "n": 20272,
+          "q": [2.17286695, 3.32567401, 10.44067502, 14.01224995, 15.70052457, 19.60341482, 22.69201355],
+          "mean": 12.90548729
+        },
+        "ACSineRegrFreq": {
+          "n": 20272,
+          "q": [9.48799992, 11.44799995, 16.54400063, 22.62000084, 32.41999817, 47.99219894, 59.27199936],
+          "mean": 25.90843369
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 20272,
+          "q": [11.1155361, 13.49970994, 15.50964975, 18.56690025, 21.65887499, 28.64242535, 39.85460087],
+          "mean": 19.36602222
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 20272,
+          "q": [10.32310009, 13.00629997, 18.16710091, 25.17350006, 35.71709824, 52.44520187, 67.45047844],
+          "mean": 28.33813209
+        },
+        "spec_mod_freq": {
+          "n": 20272,
+          "q": [10.32310009, 13.00629997, 18.16710091, 25.17350006, 35.71709824, 52.44520187, 67.45047844],
+          "mean": 28.33813209
+        },
+        "spec_mea_freq": {
+          "n": 20272,
+          "q": [50.34468544, 54.50248528, 60.44347668, 63.71279907, 66.2281723, 68.81111946, 70.24519417],
+          "mean": 62.96936954
+        },
+        "fundFreqValHz": {
+          "n": 20272,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 20272,
+          "q": [5.1780853, 7.325695, 11.73655, 15.8682, 21.04555, 31.785965, 44.279677],
+          "mean": 17.23377917
+        },
+        "feature1.altitude_AGL": {
+          "n": 20272,
+          "q": [347.7, 422.7, 526.2, 620.7, 733.2, 905.7, 979.2],
+          "mean": 635.16058603
+        },
+        "feature15.polRatio": {
+          "n": 20272,
+          "q": [0.18361965, 0.24550115, 0.3820705, 0.540186, 0.80086775, 1.746604, 3.483313],
+          "mean": 0.71192795
+        }
+      },
+      "wader_type": {
+        "n": 2704,
+        "feature17.rcs": {
+          "n": 2704,
+          "q": [0.00011084, 0.00030093, 0.00105598, 0.00210478, 0.00350341, 0.00776082, 0.01323652],
+          "mean": 0.00280706
+        },
+        "feature3.speed": {
+          "n": 2330,
+          "q": [4.0690007, 6.4249145, 10.494625, 13.959, 18.4885, 30.02053, 41.325669],
+          "mean": 15.39046747
+        },
+        "ACMaxPeakFreq": {
+          "n": 2704,
+          "q": [5.17698309, 6.28780766, 7.6637677, 9.34807014, 10.53752518, 13.4260951, 15.23322668],
+          "mean": 9.30639879
+        },
+        "ACSineRegrFreq": {
+          "n": 2704,
+          "q": [8.89999962, 9.68400002, 13.60400009, 17.13199997, 21.24799919, 40.06399918, 48.68211975],
+          "mean": 18.91622338
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 2704,
+          "q": [9.62330284, 11.26631532, 15.06107521, 19.3930006, 21.91792488, 43.21427345, 64.5671088],
+          "mean": 20.83124232
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 2704,
+          "q": [9.49722958, 10.4048996, 14.47070026, 19.14500046, 23.11097574, 44.05360031, 53.26278175],
+          "mean": 21.69993856
+        },
+        "spec_mod_freq": {
+          "n": 2704,
+          "q": [9.49722958, 10.4048996, 14.47070026, 19.14500046, 23.11097574, 44.05360031, 53.26278175],
+          "mean": 21.69993856
+        },
+        "spec_mea_freq": {
+          "n": 2704,
+          "q": [36.17582733, 41.97394943, 49.12349987, 53.48215103, 57.02897549, 61.70326977, 64.80240234],
+          "mean": 52.80693426
+        },
+        "fundFreqValHz": {
+          "n": 2704,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 2704,
+          "q": [5.9075968, 9.20731, 13.3785, 17.26035, 22.626, 34.323515, 53.912714],
+          "mean": 19.05183202
+        },
+        "feature1.altitude_AGL": {
+          "n": 2704,
+          "q": [158.79, 245.925, 452.325, 608.7, 758.7, 926.475, 977.7],
+          "mean": 600.91486686
+        },
+        "feature15.polRatio": {
+          "n": 2704,
+          "q": [0.14004525, 0.1959276, 0.315042, 0.4612485, 0.684326, 1.211778, 1.9761614],
+          "mean": 0.55478697
+        }
+      }
+    },
+    "p_ge_0.8": {
+      "bird_flock": {
+        "n": 298,
+        "feature17.rcs": {
+          "n": 298,
+          "q": [0.00100372, 0.00118614, 0.00173822, 0.00261197, 0.0046973, 0.01033817, 0.01675403],
+          "mean": 0.00380925
+        },
+        "feature3.speed": {
+          "n": 287,
+          "q": [5.9100264, 7.375768, 9.164105, 10.4545, 12.43955, 16.82755, 21.932572],
+          "mean": 11.10681463
+        },
+        "ACMaxPeakFreq": {
+          "n": 298,
+          "q": [2.03399308, 2.12858799, 3.18524504, 8.55769968, 16.55000019, 18.45302505, 21.94822475],
+          "mean": 9.53323797
+        },
+        "ACSineRegrFreq": {
+          "n": 298,
+          "q": [13.98424028, 16.54400063, 24.57999992, 33.4980011, 43.59199905, 56.3614006, 66.13788376],
+          "mean": 34.26424167
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 298,
+          "q": [15.43907472, 16.34633074, 17.98522568, 21.84659958, 26.98797512, 35.96279964, 44.57411808],
+          "mean": 23.34775977
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 298,
+          "q": [17.60198782, 19.95190048, 31.02060032, 39.51334953, 51.59182453, 70.14269066, 87.18424301],
+          "mean": 41.8572547
+        },
+        "spec_mod_freq": {
+          "n": 298,
+          "q": [17.60198782, 19.95190048, 31.02060032, 39.51334953, 51.59182453, 70.14269066, 87.18424301],
+          "mean": 41.8572547
+        },
+        "spec_mea_freq": {
+          "n": 298,
+          "q": [58.21284527, 59.79066391, 61.57627678, 63.0638485, 64.86122513, 67.56841164, 68.7436953],
+          "mean": 63.28053322
+        },
+        "fundFreqValHz": {
+          "n": 298,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 298,
+          "q": [9.7337346, 11.635805, 14.2228, 16.54865, 19.800725, 26.233545, 30.357487],
+          "mean": 17.31295591
+        },
+        "feature1.altitude_AGL": {
+          "n": 298,
+          "q": [144.975, 168.75, 236.7, 294.45, 376.2, 525.825, 587.88],
+          "mean": 312.13288591
+        },
+        "feature15.polRatio": {
+          "n": 298,
+          "q": [0.20308834, 0.235432, 0.321635, 0.3889535, 0.4895155, 0.71442895, 1.1730451],
+          "mean": 0.42904581
+        }
+      },
+      "large_bird": {
+        "n": 143,
+        "feature17.rcs": {
+          "n": 143,
+          "q": [0.00692649, 0.00941366, 0.01454085, 0.0225344, 0.03429155, 0.07841796, 0.12478336],
+          "mean": 0.03018582
+        },
+        "feature3.speed": {
+          "n": 95,
+          "q": [5.4161808, 5.990227, 11.3015, 15.6399, 21.11265, 39.42363, 52.761452],
+          "mean": 17.982158
+        },
+        "ACMaxPeakFreq": {
+          "n": 143,
+          "q": [2.08760761, 2.32216592, 4.296875, 7.00753021, 9.27538013, 11.54917011, 12.95165443],
+          "mean": 6.83241
+        },
+        "ACSineRegrFreq": {
+          "n": 143,
+          "q": [4.67031986, 5.97960005, 8.11600018, 10.07600021, 11.64400005, 18.11199951, 28.93119976],
+          "mean": 10.62013987
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 143,
+          "q": [6.47015864, 6.79397221, 8.81081009, 10.19449997, 11.69899988, 14.99744024, 58.87269974],
+          "mean": 11.4577255
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 143,
+          "q": [5.82987885, 6.65153799, 8.29678535, 9.85762978, 11.82194996, 17.88602066, 20.48892254],
+          "mean": 10.59272977
+        },
+        "spec_mod_freq": {
+          "n": 143,
+          "q": [5.82987885, 6.65153799, 8.29678535, 9.85762978, 11.82194996, 17.88602066, 20.48892254],
+          "mean": 10.59272977
+        },
+        "spec_mea_freq": {
+          "n": 143,
+          "q": [10.64437576, 11.49328995, 15.24685001, 19.21999931, 25.15095043, 34.80070953, 38.8444313],
+          "mean": 20.90936089
+        },
+        "fundFreqValHz": {
+          "n": 143,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 143,
+          "q": [5.2352736, 8.296398, 12.53165, 17.2103, 21.22185, 33.41981, 41.518274],
+          "mean": 17.87443483
+        },
+        "feature1.altitude_AGL": {
+          "n": 143,
+          "q": [80.22, 100.95, 228.45, 425.7, 561.45, 824.55, 938.19],
+          "mean": 417.97972028
+        },
+        "feature15.polRatio": {
+          "n": 143,
+          "q": [0.23267762, 0.2754813, 0.385957, 0.548548, 0.69393, 1.084171, 1.4694544],
+          "mean": 0.58643583
+        }
+      },
+      "passerine_type": {
+        "n": 12172,
+        "feature17.rcs": {
+          "n": 12172,
+          "q": [0.00008008, 0.00012884, 0.00025983, 0.00041834, 0.0006508, 0.00165054, 0.00259],
+          "mean": 0.00055506
+        },
+        "feature3.speed": {
+          "n": 10393,
+          "q": [3.0677228, 4.514184, 7.14987, 9.33312, 12.2107, 17.91814, 23.915156],
+          "mean": 10.07697361
+        },
+        "ACMaxPeakFreq": {
+          "n": 12172,
+          "q": [3.14708366, 10.31691518, 14.22557521, 15.9822998, 18.17075014, 21.88202009, 23.62488657],
+          "mean": 15.87369977
+        },
+        "ACSineRegrFreq": {
+          "n": 12172,
+          "q": [10.66399956, 13.21199989, 17.32799911, 21.63999939, 33.00799942, 47.70800018, 59.27199936],
+          "mean": 26.02423593
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 12172,
+          "q": [13.24609686, 14.45305004, 16.64295006, 19.4052496, 23.15462446, 41.99699535, 65.92089966],
+          "mean": 22.40804166
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 12172,
+          "q": [13.73560047, 15.29749966, 18.87000084, 25.59300041, 37.37680054, 54.52629852, 72.16569885],
+          "mean": 29.52506156
+        },
+        "spec_mod_freq": {
+          "n": 12172,
+          "q": [13.73560047, 15.29749966, 18.87000084, 25.59300041, 37.37680054, 54.52629852, 72.16569885],
+          "mean": 29.52506156
+        },
+        "spec_mea_freq": {
+          "n": 12172,
+          "q": [40.59488243, 43.96790543, 49.13067436, 53.05245018, 57.23544884, 62.72922497, 65.98682564],
+          "mean": 53.19664421
+        },
+        "fundFreqValHz": {
+          "n": 12172,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 12172,
+          "q": [6.2080999, 9.2520525, 12.337275, 14.71005, 18.3837, 27.801755, 38.630261],
+          "mean": 16.1516441
+        },
+        "feature1.altitude_AGL": {
+          "n": 12172,
+          "q": [68.7, 106.2, 191.7, 268.2, 351.075, 487.875, 607.2],
+          "mean": 278.53868715
+        },
+        "feature15.polRatio": {
+          "n": 12172,
+          "q": [0.19122324, 0.2571647, 0.391912, 0.5365935, 0.747914, 1.265843, 1.8737091],
+          "mean": 0.61940371
+        }
+      },
+      "swift_type": {
+        "n": 37,
+        "feature17.rcs": {
+          "n": 37,
+          "q": [0.00053095, 0.00063991, 0.00106669, 0.00136655, 0.00201672, 0.00303067, 0.00534376],
+          "mean": 0.00164826
+        },
+        "feature3.speed": {
+          "n": 18,
+          "q": [4.1973165, 4.6647825, 5.32995, 8.206505, 11.16, 15.56856, 22.688432],
+          "mean": 9.18213611
+        },
+        "ACMaxPeakFreq": {
+          "n": 37,
+          "q": [2.1622912, 2.418888, 4.36147022, 6.63540983, 7.41854, 11.07888012, 12.42180813],
+          "mean": 6.38427024
+        },
+        "ACSineRegrFreq": {
+          "n": 37,
+          "q": [6.38336008, 7.29279985, 10.07600021, 13.01599979, 14.97599983, 20.3855999, 23.61567986],
+          "mean": 12.95772969
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 37,
+          "q": [6.34105793, 7.239818, 10.96710014, 13.46700001, 15.36909962, 19.30429955, 21.61279625],
+          "mean": 13.41773327
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 37,
+          "q": [6.53315561, 7.35002604, 10.75049973, 12.80060005, 14.15069962, 15.84104023, 29.4461121],
+          "mean": 12.82999268
+        },
+        "spec_mod_freq": {
+          "n": 37,
+          "q": [6.53315561, 7.35002604, 10.75049973, 12.80060005, 14.15069962, 15.84104023, 29.4461121],
+          "mean": 12.82999268
+        },
+        "spec_mea_freq": {
+          "n": 37,
+          "q": [13.96279636, 14.90405979, 16.73719978, 19.68029976, 35.41080093, 40.66773987, 43.50442749],
+          "mean": 25.09541628
+        },
+        "fundFreqValHz": {
+          "n": 37,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 37,
+          "q": [6.85711, 7.718054, 10.242, 12.9803, 17.2842, 31.64976, 48.498304],
+          "mean": 15.45778784
+        },
+        "feature1.altitude_AGL": {
+          "n": 37,
+          "q": [58.32, 62.4, 79.2, 104.7, 154.2, 454.8, 537.36],
+          "mean": 153.22702703
+        },
+        "feature15.polRatio": {
+          "n": 37,
+          "q": [0.22073056, 0.2717264, 0.380945, 0.518464, 0.743503, 0.9489972, 1.18375],
+          "mean": 0.58537157
+        }
+      },
+      "unid_bird": {
+        "n": 310,
+        "feature17.rcs": {
+          "n": 310,
+          "q": [0.00030075, 0.00040003, 0.00073135, 0.00121474, 0.00202169, 0.00372843, 0.00531151],
+          "mean": 0.00152177
+        },
+        "feature3.speed": {
+          "n": 269,
+          "q": [3.7340348, 5.282722, 7.93658, 11.2, 14.3526, 20.96068, 29.091776],
+          "mean": 11.86607394
+        },
+        "ACMaxPeakFreq": {
+          "n": 310,
+          "q": [6.36180677, 10.38014002, 11.38072491, 13.62229967, 14.68214989, 15.65063505, 16.08215586],
+          "mean": 12.95394813
+        },
+        "ACSineRegrFreq": {
+          "n": 310,
+          "q": [9.48799992, 10.66399956, 13.21199989, 15.46600008, 23.20800018, 45.77739964, 57.99016045],
+          "mean": 20.1573548
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 310,
+          "q": [10.64923683, 11.37468529, 14.1230998, 15.31955004, 20.94632578, 24.58911018, 28.24213137],
+          "mean": 17.11391479
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 310,
+          "q": [9.70433115, 11.14890003, 14.05720043, 15.35879993, 22.25955057, 28.44475985, 42.69879116],
+          "mean": 17.98144179
+        },
+        "spec_mod_freq": {
+          "n": 310,
+          "q": [9.70433115, 11.14890003, 14.05720043, 15.35879993, 22.25955057, 28.44475985, 42.69879116],
+          "mean": 17.98144179
+        },
+        "spec_mea_freq": {
+          "n": 310,
+          "q": [53.69545841, 56.33373432, 60.12762356, 62.03490067, 63.81767559, 65.82679253, 66.86638031],
+          "mean": 61.71087479
+        },
+        "fundFreqValHz": {
+          "n": 310,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 310,
+          "q": [10.35653, 12.019025, 16.791225, 21.24495, 27.207575, 38.479735, 52.433538],
+          "mean": 22.80048974
+        },
+        "feature1.altitude_AGL": {
+          "n": 310,
+          "q": [445.995, 503.7, 580.2, 649.2, 759.45, 900.675, 951.66],
+          "mean": 673.33548387
+        },
+        "feature15.polRatio": {
+          "n": 310,
+          "q": [0.22983932, 0.28759805, 0.40624775, 0.538589, 0.703733, 1.08453, 1.2643929],
+          "mean": 0.5845738
+        }
+      },
+      "wader_type": {
+        "n": 325,
+        "feature17.rcs": {
+          "n": 325,
+          "q": [0.00021963, 0.0006013, 0.00161682, 0.00288752, 0.00485443, 0.00860086, 0.01206534],
+          "mean": 0.00355365
+        },
+        "feature3.speed": {
+          "n": 299,
+          "q": [4.7212464, 6.629334, 10.2603, 13.1594, 17.03565, 22.63926, 34.579772],
+          "mean": 14.06502408
+        },
+        "ACMaxPeakFreq": {
+          "n": 325,
+          "q": [5.25428226, 5.87672186, 6.98788977, 7.80923986, 9.21905994, 10.64159966, 12.5272757],
+          "mean": 8.14000508
+        },
+        "ACSineRegrFreq": {
+          "n": 325,
+          "q": [8.89999962, 10.11520023, 13.60400009, 15.17199993, 18.30800056, 27.71600037, 36.0499205],
+          "mean": 16.55787075
+        },
+        "ACFirstPeakAboveZeroFreq": {
+          "n": 325,
+          "q": [9.93147026, 11.94604015, 14.38659954, 17.2791996, 21.06389999, 39.1897995, 75.25355927],
+          "mean": 19.84412524
+        },
+        "StftFreqOfHighestPeak": {
+          "n": 325,
+          "q": [8.84000557, 10.04532814, 13.73449993, 15.52359962, 18.77840042, 29.42981987, 40.28982101],
+          "mean": 17.1570826
+        },
+        "spec_mod_freq": {
+          "n": 325,
+          "q": [8.84000557, 10.04532814, 13.73449993, 15.52359962, 18.77840042, 29.42981987, 40.28982101],
+          "mean": 17.1570826
+        },
+        "spec_mea_freq": {
+          "n": 325,
+          "q": [37.78120956, 40.16376038, 46.4197998, 49.83649826, 53.35979843, 58.30078049, 61.46738098],
+          "mean": 49.85174246
+        },
+        "fundFreqValHz": {
+          "n": 325,
+          "q": [0, 0, 0, 0, 0, 0, 0],
+          "mean": 0
+        },
+        "feature19.durationOfEcho": {
+          "n": 325,
+          "q": [7.8623336, 11.28414, 15.1584, 18.4716, 23.2185, 33.92644, 42.057888],
+          "mean": 19.88056588
+        },
+        "feature1.altitude_AGL": {
+          "n": 325,
+          "q": [178.86, 256.2, 409.2, 572.7, 737.7, 904.5, 969.48],
+          "mean": 574.27846154
+        },
+        "feature15.polRatio": {
+          "n": 325,
+          "q": [0.15024132, 0.189916, 0.301449, 0.438188, 0.653799, 1.117482, 1.5519064],
+          "mean": 0.52091554
+        }
+      }
+    }
+  }
+}
