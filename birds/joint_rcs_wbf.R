@@ -5,7 +5,7 @@ suppressMessages(library(jsonlite))
 qv <- c(.01, .05, .25, .5, .75, .95, .99)
 Q <- function(v) { v <- v[is.finite(v)]; if (length(v)) list(n = length(v), q = unname(quantile(v, qv)), mean = mean(v)) else NULL }
 H2 <- function(a, b, ab, bb) { ok <- is.finite(a) & is.finite(b); if (sum(ok) < 20) return(NULL)
-  t <- table(cut(a[ok], ab, include.lowest = TRUE), cut(b[ok], bb, include.lowest = TRUE)); list(rcs_dbsm_breaks = ab, wbf_hz_breaks = bb, counts = unname(as.matrix(t))) }
+  t <- table(cut(a[ok], ab, include.lowest = TRUE), cut(b[ok], bb, include.lowest = TRUE)); list(rcs_dbsm_breaks = ab, wbf_hz_breaks = bb, counts = matrix(as.integer(t), nrow = nrow(t))) }
 est <- c("ACMaxPeakFreq", "HPSfundFreHz1", "loHPSfundFreHz_1", "StftFreqOfHighestPeak", "ACSineRegrFreq")
 rb <- seq(-60, 0, by = 2); wb <- seq(0, 60, by = 1)
 res <- list()
