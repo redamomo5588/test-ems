@@ -1,0 +1,25 @@
+name: tsms-inventory
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'drones/tsms_inventory.py'
+      - '.github/workflows/tsms_inv.yml'
+permissions:
+  contents: write
+jobs:
+  inv:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -I drones/tsms_inventory.py
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "fdtd-bot"; git config user.email "fdtd-bot@users.noreply.github.com"
+          git add drones/tsms_inventory.json && git commit -q -m "TSMS-Drone inventory (run $GITHUB_RUN_ID)" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
