@@ -15,14 +15,26 @@ try:
     rep['license'] = ds.get('license'); rep['title'] = ds.get('title')
     vers = get(base + ds['_links']['stash:versions']['href'])
     vl = vers['_embedded']['stash:versions']; v = vl[-1]
-    files = get(base + v['_links']['stash:files']['href'])['_embedded']['stash:files']
+    rep['versions'] = [x['_links']['self']['href'] for x in vl]
+    files = []; u = base + v['_links']['stash:files']['href']
+    while u:
+        pg = get(u); files += pg['_embedded']['stash:files']
+        nx = pg.get('_links', {}).get('next', {}).get('href'); u = base + nx if nx else None
+    rep['raw_files'] = files
     for f in files:
         e = {'path': f.get('path'), 'size': f.get('size')}
-        if f.get('size', 0) < 5_000_000:
-            href = f['_links'].get('stash:download', {}).get('href')
-            b = get(base + href, raw=True)
-            name = os.path.join(OUT, f['path'].replace('/', '_'))
-            open(name, 'wb').write(b); e['sha256'] = hashlib.sha256(b).hexdigest(); e['kept'] = True
+        if (f.get('size') or 0) < 5_000_000:
+            fid = f['_links']['self']['href'].rstrip('/').split('/')[-1]
+            for href in [f['_links'].get('stash:download', {}).get('href'), f'/api/v2/files/{fid}/download',
+                         f'/stash/downloads/file_stream/{fid}', f'/downloads/file_stream/{fid}']:
+                if not href: continue
+                try:
+                    b = get(base + href, raw=True)
+                    if b[:2] != b'PK': e.setdefault('tries', []).append([href, 'not xlsx', len(b)]); continue
+                    name = os.path.join(OUT, f['path'].replace('/', '_'))
+                    open(name, 'wb').write(b); e['sha256'] = hashlib.sha256(b).hexdigest(); e['kept'] = href; break
+                except Exception as ex2:
+                    e.setdefault('tries', []).append([href, repr(ex2)])
         rep['files'].append(e)
 except Exception as ex:
     rep['errors'].append('dryad: ' + repr(ex))
