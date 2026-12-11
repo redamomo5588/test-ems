@@ -1,0 +1,156 @@
+{
+ "gate1_reproduce_reznikov": {
+  "pass_": true,
+  "rule": "|T-matrix - published| <= 0.5 cm2 (published integers)",
+  "rows": [
+   {
+    "species": "Ciconia nigra",
+    "mass_g": 3100,
+    "band": "C",
+    "published_cm2": 173,
+    "tmatrix_cm2": 172.74223,
+    "mie_cm2": 172.74258,
+    "d_tm_vs_pub_cm2": -0.25777,
+    "rel_tm_vs_mie": -2.03e-06
+   },
+   {
+    "species": "Ciconia nigra",
+    "mass_g": 3100,
+    "band": "S",
+    "published_cm2": 188,
+    "tmatrix_cm2": 188.4557,
+    "mie_cm2": 188.45561,
+    "d_tm_vs_pub_cm2": 0.4557,
+    "rel_tm_vs_mie": 4.8e-07
+   },
+   {
+    "species": "Buteo buteo",
+    "mass_g": 690,
+    "band": "C",
+    "published_cm2": 49,
+    "tmatrix_cm2": 48.63617,
+    "mie_cm2": 48.6362,
+    "d_tm_vs_pub_cm2": -0.36383,
+    "rel_tm_vs_mie": -6.3e-07
+   },
+   {
+    "species": "Buteo buteo",
+    "mass_g": 690,
+    "band": "S",
+    "published_cm2": 99,
+    "tmatrix_cm2": 99.45124,
+    "mie_cm2": 99.45128,
+    "d_tm_vs_pub_cm2": 0.45124,
+    "rel_tm_vs_mie": -3.7e-07
+   },
+   {
+    "species": "Accipiter brevipes",
+    "mass_g": 168,
+    "band": "C",
+    "published_cm2": 15,
+    "tmatrix_cm2": 15.29834,
+    "mie_cm2": 15.29837,
+    "d_tm_vs_pub_cm2": 0.29834,
+    "rel_tm_vs_mie": -1.52e-06
+   },
+   {
+    "species": "Accipiter brevipes",
+    "mass_g": 168,
+    "band": "S",
+    "published_cm2": 53,
+    "tmatrix_cm2": 53.12231,
+    "mie_cm2": 53.12232,
+    "d_tm_vs_pub_cm2": 0.12231,
+    "rel_tm_vs_mie": -2.6e-07
+   },
+   {
+    "species": "Grus grus",
+    "mass_g": 5050,
+    "band": "C",
+    "published_cm2": 217,
+    "tmatrix_cm2": 216.64636,
+    "mie_cm2": 216.6464,
+    "d_tm_vs_pub_cm2": -0.35364,
+    "rel_tm_vs_mie": -1.7e-07
+   },
+   {
+    "species": "Grus grus",
+    "mass_g": 5050,
+    "band": "S",
+    "published_cm2": 215,
+    "tmatrix_cm2": 214.65028,
+    "mie_cm2": 214.6501,
+    "d_tm_vs_pub_cm2": -0.34972,
+    "rel_tm_vs_mie": 8e-07
+   },
+   {
+    "species": "Pelecanus onocrotalus",
+    "mass_g": 7750,
+    "band": "C",
+    "published_cm2": 292,
+    "tmatrix_cm2": 291.59465,
+    "mie_cm2": 291.59532,
+    "d_tm_vs_pub_cm2": -0.40535,
+    "rel_tm_vs_mie": -2.3e-06
+   },
+   {
+    "species": "Pelecanus onocrotalus",
+    "mass_g": 7750,
+    "band": "S",
+    "published_cm2": 260,
+    "tmatrix_cm2": 259.76028,
+    "mie_cm2": 259.76042,
+    "d_tm_vs_pub_cm2": -0.23972,
+    "rel_tm_vs_mie": -5.5e-07
+   }
+  ]
+ },
+ "gate2_tmatrix_vs_mie": {
+  "worst_abs_rel": 4.789833969876127e-06,
+  "tmatrix_failures_or_skipped": 40,
+  "x_tm_max": 35.0,
+  "cases": 44036
+ },
+ "water": {
+  "model": "ITU-R P.840 double-Debye",
+  "T_K": 313.15,
+  "m_by_f": {
+   "9.57": [
+    8.20979,
+    1.30631
+   ],
+   "9.76": [
+    8.19685,
+    1.32836
+   ],
+   "9.94": [
+    8.18445,
+    1.34907
+   ],
+   "10.13": [
+    8.17119,
+    1.37073
+   ]
+  },
+  "check_vs_reznikov": {
+   "C_5.3cm": [
+    8.43236,
+    0.81101
+   ],
+   "S_10cm": [
+    8.52534,
+    0.4385
+   ],
+   "reznikov_C": [
+    8.45,
+    0.74
+   ],
+   "reznikov_S": [
+    8.52,
+    0.428
+   ]
+  }
+ },
+ "run_id": "48875220689",
+ "seconds": 76.5
+}
