@@ -1,0 +1,374 @@
+[
+ {
+  "tag": "birdwingdata",
+  "id": 23537892,
+  "version": 2,
+  "title": "Data from: BirdWingData: wingspan and wing area data of birds compiled from multiple literature sources and original measurements",
+  "doi": "10.6084/m9.figshare.23537892.v2",
+  "license": null,
+  "files": [
+   {
+    "name": "ReferenceList_ver2.1.csv",
+    "size": 7786,
+    "md5_figshare": "9b2305ef959a40bd8616c2635b85a605",
+    "md5": "9b2305ef959a40bd8616c2635b85a605",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "BirdWingData_tidy_ver2.1.csv",
+    "size": 419658,
+    "md5_figshare": "c9438fc3a2bebaa4ec782c5e7abd9b12",
+    "md5": "c9438fc3a2bebaa4ec782c5e7abd9b12",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "HeaderInfo_Reference_ver2.1.txt",
+    "size": 1580,
+    "md5_figshare": "590d850b20de13d50c98232314f6eb39",
+    "md5": "590d850b20de13d50c98232314f6eb39",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "FamilyCoverage_ver2.1.csv",
+    "size": 5420,
+    "md5_figshare": "e31722728f863adeec854e990a6508ed",
+    "md5": "e31722728f863adeec854e990a6508ed",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "SpeciesList_ver2.1.csv",
+    "size": 74960,
+    "md5_figshare": "f8f5b758f9071d348ce06d0eed417839",
+    "md5": "f8f5b758f9071d348ce06d0eed417839",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "HeaderInfo_BirdWingData_ver2.1.txt",
+    "size": 1910,
+    "md5_figshare": "23fa1131ff781c802f236236d86fde80",
+    "md5": "23fa1131ff781c802f236236d86fde80",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "ReadMe_CSV_ver2.1.txt",
+    "size": 2590,
+    "md5_figshare": "76b67166e774df99312477302394e942",
+    "md5": "76b67166e774df99312477302394e942",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "OrderCoverage_ver2.1.csv",
+    "size": 1191,
+    "md5_figshare": "0ef9da114645a2d19bbf96beea2df3ca",
+    "md5": "0ef9da114645a2d19bbf96beea2df3ca",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "BirdWingData_ver2.1.xlsx",
+    "size": 682354,
+    "md5_figshare": "685fc47ca0b97aa7890c27e9eaa4a649",
+    "md5": "685fc47ca0b97aa7890c27e9eaa4a649",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "DataInfo_ver2.1.xlsx",
+    "size": 79720,
+    "md5_figshare": "77f5192fb752f9cbb6c80b6729c53c62",
+    "md5": "77f5192fb752f9cbb6c80b6729c53c62",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "ReadMe_Excel_ver2.1.txt",
+    "size": 2344,
+    "md5_figshare": "ba2994b75a4f434d46f06305d7a6831d",
+    "md5": "ba2994b75a4f434d46f06305d7a6831d",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Tanaka_2017.csv",
+    "size": 1732,
+    "md5_figshare": "d15fabf8c6bae916b0b7d5122f2e6ce4",
+    "md5": "d15fabf8c6bae916b0b7d5122f2e6ce4",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Hedenstro\u0308m_2016.csv",
+    "size": 733,
+    "md5_figshare": "e75711c91fea45d2614fc2e9bd5d6055",
+    "md5": "e75711c91fea45d2614fc2e9bd5d6055",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Alerstam_2017.csv",
+    "size": 5722,
+    "md5_figshare": "ec7738c3abd143ce00b67eecc2614b3d",
+    "md5": "ec7738c3abd143ce00b67eecc2614b3d",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Bruderer_2010.csv",
+    "size": 6352,
+    "md5_figshare": "98e4c3ba9bd70137f47474ff5180fb64",
+    "md5": "98e4c3ba9bd70137f47474ff5180fb64",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Skandalis_2017.csv",
+    "size": 11829,
+    "md5_figshare": "4ad9c97b143c83f29f485dfb89a029dd",
+    "md5": "4ad9c97b143c83f29f485dfb89a029dd",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Shirai_2013.csv",
+    "size": 694,
+    "md5_figshare": "c8107601e5c5c37f8ec738bba26f7694",
+    "md5": "c8107601e5c5c37f8ec738bba26f7694",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Vincze_2019.csv",
+    "size": 23793,
+    "md5_figshare": "ff09a1dc60ac3675f6e74daeb6c6c196",
+    "md5": "ff09a1dc60ac3675f6e74daeb6c6c196",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Kikuchi_2019.csv",
+    "size": 1315,
+    "md5_figshare": "96f450980a161c258efa1db522858bf8",
+    "md5": "96f450980a161c258efa1db522858bf8",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Watanabe_2016.csv",
+    "size": 4272,
+    "md5_figshare": "98fe72aa1f5a70b2efb1e42be9c2a026",
+    "md5": "98fe72aa1f5a70b2efb1e42be9c2a026",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Warham_1977.csv",
+    "size": 3621,
+    "md5_figshare": "5977e6c50dd7802c06444346c7fda818",
+    "md5": "5977e6c50dd7802c06444346c7fda818",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Pennycuick_2008.csv",
+    "size": 10046,
+    "md5_figshare": "dbd9c5d1f3a367d201e27ab7fb638370",
+    "md5": "dbd9c5d1f3a367d201e27ab7fb638370",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Hedenstro\u0308m_1992.csv",
+    "size": 2619,
+    "md5_figshare": "7ae7fe1c83c7e9263e27ff85ee837c7c",
+    "md5": "7ae7fe1c83c7e9263e27ff85ee837c7c",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Viscor_1987.csv",
+    "size": 11682,
+    "md5_figshare": "7e98272fcdcc3b9f6abc7805a1a267ae",
+    "md5": "7e98272fcdcc3b9f6abc7805a1a267ae",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Claramunt_2012.csv",
+    "size": 2022,
+    "md5_figshare": "f682901bb2c2f4ef8519d2aba6f3fac8",
+    "md5": "f682901bb2c2f4ef8519d2aba6f3fac8",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Mendelsohn_1989.csv",
+    "size": 3648,
+    "md5_figshare": "e11d84a28e3a484e00ba5ad69e198672",
+    "md5": "e11d84a28e3a484e00ba5ad69e198672",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Klaassen_2011.csv",
+    "size": 496,
+    "md5_figshare": "10c5c2a1b2f42d8cb79d5c829378850c",
+    "md5": "10c5c2a1b2f42d8cb79d5c829378850c",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Mendelsohn_1988.csv",
+    "size": 336,
+    "md5_figshare": "ef9166876e62751c15ae7f16c740b52f",
+    "md5": "ef9166876e62751c15ae7f16c740b52f",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Spear_1997.csv",
+    "size": 11054,
+    "md5_figshare": "da38c9305d8a3f34aa70b0a1127480bc",
+    "md5": "da38c9305d8a3f34aa70b0a1127480bc",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Hertel_1999.csv",
+    "size": 964,
+    "md5_figshare": "fc9260128dda23a2b9ad55b2b1b3d233",
+    "md5": "fc9260128dda23a2b9ad55b2b1b3d233",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Hambly_2004.csv",
+    "size": 207,
+    "md5_figshare": "6dff4226a986c4bbca43ea696e5fde7e",
+    "md5": "6dff4226a986c4bbca43ea696e5fde7e",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Sato_2010.csv",
+    "size": 522,
+    "md5_figshare": "ac9f3d1cea2db214b8e51169baa8355d",
+    "md5": "ac9f3d1cea2db214b8e51169baa8355d",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Tanaka_2018.csv",
+    "size": 7707,
+    "md5_figshare": "9c27c02dd112814d0a7aebecbd43b826",
+    "md5": "9c27c02dd112814d0a7aebecbd43b826",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Yong_1994.csv",
+    "size": 1317,
+    "md5_figshare": "34ef04034e301300597deeed0d22a884",
+    "md5": "34ef04034e301300597deeed0d22a884",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Va\u0301ga\u0301si_2016.csv",
+    "size": 7601,
+    "md5_figshare": "9bcae580967d57faf2afa2ada9bfbfd5",
+    "md5": "9bcae580967d57faf2afa2ada9bfbfd5",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   },
+   {
+    "name": "Pennycuick_1987.csv",
+    "size": 1571,
+    "md5_figshare": "4acdc28b175cb0b63033c6a3758315bc",
+    "md5": "4acdc28b175cb0b63033c6a3758315bc",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   }
+  ]
+ },
+ {
+  "tag": "fox2026",
+  "id": 32089083,
+  "version": null,
+  "title": "Avian wingspan database: empirical and predicted wingspan for 10,618 flighted bird species",
+  "doi": "10.6084/m9.figshare.32089083.v1",
+  "license": null,
+  "files": [
+   {
+    "name": "AppendixS1_wingspan_data_all_xlsx.xlsx",
+    "size": 4879919,
+    "md5_figshare": "4970a3506c98859c3aeb7e98e5f5ce35",
+    "md5": "4970a3506c98859c3aeb7e98e5f5ce35",
+    "md5_ok": true,
+    "kept": null,
+    "why_not_kept": "licence"
+   }
+  ]
+ },
+ {
+  "tag": "reznikov_30164921",
+  "id": 30164921,
+  "version": null,
+  "title": "Table S1: Axis ratio as a function of the major and minor semiaxis from Estimating large-birds\u2019 radar cross section for aeroecology studies using T-matrix modeling",
+  "doi": "10.6084/m9.figshare.30164921.v1",
+  "license": "CC BY 4.0",
+  "files": [
+   {
+    "name": "rsif20250510_si_001.docx",
+    "size": 243109,
+    "md5_figshare": "0e481b58dce80c3a3d2874f21909a268",
+    "md5": "0e481b58dce80c3a3d2874f21909a268",
+    "md5_ok": true,
+    "kept": "birdwing/data/reznikov_30164921_rsif20250510_si_001.docx",
+    "sha256": "55ce35e92e7387dccd36bd0cc289966d7d48e29cd88848de2f187417bb8869e1"
+   }
+  ]
+ }
+]
