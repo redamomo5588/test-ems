@@ -1,0 +1,32 @@
+name: itur-p676
+# ITU-R P.676 gaseous attenuation with the itur package (pinned). Public ITU-R numbers only; nothing encrypted.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'itur/p676.py'
+      - '.github/workflows/itur.yml'
+permissions:
+  contents: write
+jobs:
+  p676:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install itur (pinned)
+        run: pip install -q itur==0.4.0 && pip freeze | grep -iE "itur|numpy|scipy|pyproj|astropy"
+      - name: Compute
+        run: python -I itur/p676.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p676
+          path: itur/out/
+      - name: Commit result
+        run: |
+          git config user.name "fdtd-bot"; git config user.email "fdtd-bot@users.noreply.github.com"
+          git add itur/out && git commit -q -m "itur P.676 result (run $GITHUB_RUN_ID)"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
