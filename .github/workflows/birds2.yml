@@ -1,0 +1,43 @@
+name: birds-rds
+# Read the Giuntini 2024 BirdScan .rds files with R and commit column statistics only (no raw data stored).
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'birds/rds_stats.R'
+      - '.github/workflows/birds2.yml'
+permissions:
+  contents: write
+jobs:
+  rds:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: R
+        run: sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq r-base-core r-cran-jsonlite > /tmp/apt.log 2>&1 && R --version | head -1
+      - name: Download (Zenodo 10899141, md5 checked)
+        run: |
+          mkdir -p /tmp/birds/zenodo_10899141 && cd /tmp/birds/zenodo_10899141
+          python3 - <<'PY'
+          import json, urllib.request, hashlib
+          m = json.load(urllib.request.urlopen('https://zenodo.org/api/records/10899141'))
+          for f in m['files']:
+              if not f['key'].endswith('.rds'): continue
+              h = hashlib.md5(); 
+              with urllib.request.urlopen(f['links']['self']) as r, open(f['key'], 'wb') as o:
+                  while True:
+                      b = r.read(1 << 20)
+                      if not b: break
+                      o.write(b); h.update(b)
+              print(f['key'], f['size'], 'md5 ok' if f['checksum'].endswith(h.hexdigest()) else 'MD5 MISMATCH')
+          PY
+      - name: Stats
+        run: Rscript birds/rds_stats.R && ls -la birds/out
+      - name: Commit summary only
+        if: always()
+        run: |
+          test -f birds/out/giuntini_rds.json || exit 0
+          git config user.name "fdtd-bot"; git config user.email "fdtd-bot@users.noreply.github.com"
+          git add birds/out/giuntini_rds.json && git commit -q -m "birds giuntini rds stats (run $GITHUB_RUN_ID)"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
