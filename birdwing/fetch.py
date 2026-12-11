@@ -6,6 +6,8 @@ import json, os, hashlib, urllib.request
 OUT = 'birdwing/data'; os.makedirs(OUT, exist_ok=True)
 KEEP_MAX = 25e6
 rep = []
+# licence confirmed outside the figshare API (record page), evidence URL kept in the report
+LIC_OVERRIDE = {32089083: ('CC BY 4.0', 'https://researchportal.murdoch.edu.au/esploro/outputs/dataset/Avian-wingspan-database-empirical-and-predicted/991005878748907891')}
 
 
 def get(url):
@@ -21,7 +23,10 @@ def article(aid, version=None, tag=''):
     if not lic:                                    # version endpoint may omit the licence: read the article record
         b = json.loads(get('https://api.figshare.com/v2/articles/%s' % aid))
         lic = (b.get('license') or {}).get('name'); a.setdefault('doi', b.get('doi'))
-    e = dict(tag=tag, id=aid, version=version, title=a.get('title'), doi=a.get('doi'), license=lic, files=[])
+    lic_src = 'figshare API'
+    if not lic and aid in LIC_OVERRIDE:
+        lic, lic_src = LIC_OVERRIDE[aid]
+    e = dict(tag=tag, id=aid, version=version, title=a.get('title'), doi=a.get('doi'), license=lic, license_source=lic_src, files=[])
     ok_lic = bool(lic) and (lic.startswith('CC BY') or lic.startswith('CC0'))
     for f in a.get('files', []):
         d = dict(name=f['name'], size=f['size'], md5_figshare=f.get('computed_md5') or f.get('supplied_md5'))
