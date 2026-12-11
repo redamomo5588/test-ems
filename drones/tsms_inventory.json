@@ -1,0 +1,354 @@
+{
+ "title": "Time-Synchronized Multi-Sensor Drone Dataset (TSMS-Drone)",
+ "doi": "10.25452/figshare.plus.30027313.v1",
+ "license": {
+  "value": 1,
+  "name": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "n_files": 85,
+ "total_bytes": 392813308724,
+ "files": [
+  {
+   "name": "CW Radar.7z",
+   "size": 2428324221
+  },
+  {
+   "name": "RF Receiver.7z",
+   "size": 18618976365
+  },
+  {
+   "name": "Example_CW_radar_processing.m",
+   "size": 3508
+  },
+  {
+   "name": "Example_RF_Receiver_processing.m",
+   "size": 2445
+  },
+  {
+   "name": "Example_FMCW_radar_processing.m",
+   "size": 3256
+  },
+  {
+   "name": "Matrice 30.7z",
+   "size": 4649188016
+  },
+  {
+   "name": "Matrice 30.7z",
+   "size": 4665668745
+  },
+  {
+   "name": "Matrice 30.7z",
+   "size": 4649580638
+  },
+  {
+   "name": "Matrice 30.7z",
+   "size": 4649587422
+  },
+  {
+   "name": "Matrice 30.7z",
+   "size": 4651050497
+  },
+  {
+   "name": "Matrice 30.7z",
+   "size": 4660146439
+  },
+  {
+   "name": "Matrice 30.7z",
+   "size": 4654439316
+  },
+  {
+   "name": "Matrice 30.7z",
+   "size": 4657044139
+  },
+  {
+   "name": "Matrice 30.7z",
+   "size": 4665194705
+  },
+  {
+   "name": "Matrice 30.7z",
+   "size": 4650260874
+  },
+  {
+   "name": "Matrice 30.7z",
+   "size": 4665772203
+  },
+  {
+   "name": "Phantom 4 Pro.7z",
+   "size": 5075041566
+  },
+  {
+   "name": "Corner Reflector.7z",
+   "size": 4907205658
+  },
+  {
+   "name": "Inspire 2.7z",
+   "size": 5074802422
+  },
+  {
+   "name": "Mavic 2 Pro.7z",
+   "size": 5073751034
+  },
+  {
+   "name": "Phantom 4 Pro.7z",
+   "size": 5071981473
+  },
+  {
+   "name": "Corner Reflector.7z",
+   "size": 4901217295
+  },
+  {
+   "name": "Inspire 2.7z",
+   "size": 5075720821
+  },
+  {
+   "name": "Mavic 2 Pro.7z",
+   "size": 5073087873
+  },
+  {
+   "name": "Phantom 4 Pro.7z",
+   "size": 5070931770
+  },
+  {
+   "name": "Corner Reflector.7z",
+   "size": 4905165976
+  },
+  {
+   "name": "Inspire 2.7z",
+   "size": 5074067607
+  },
+  {
+   "name": "Mavic 2 Pro.7z",
+   "size": 5068741269
+  },
+  {
+   "name": "Phantom 4 Pro.7z",
+   "size": 5066832087
+  },
+  {
+   "name": "Corner Reflector.7z",
+   "size": 4898627948
+  },
+  {
+   "name": "Inspire 2.7z",
+   "size": 5069199672
+  },
+  {
+   "name": "Mavic 2 Pro.7z",
+   "size": 5067147072
+  },
+  {
+   "name": "Matrice 30.7z",
+   "size": 4659462143
+  },
+  {
+   "name": "Corner Reflector.7z",
+   "size": 4900477041
+  },
+  {
+   "name": "Corner Reflector.7z",
+   "size": 4925555462
+  },
+  {
+   "name": "Corner Reflector.7z",
+   "size": 4920878501
+  },
+  {
+   "name": "Phantom 4 Pro.7z",
+   "size": 5066482769
+  },
+  {
+   "name": "Inspire 2.7z",
+   "size": 5095006451
+  },
+  {
+   "name": "Mavic 2 Pro.7z",
+   "size": 5093972217
+  },
+  {
+   "name": "Phantom 4 Pro.7z",
+   "size": 5094103110
+  },
+  {
+   "name": "Mavic 2 Pro.7z",
+   "size": 5063882468
+  },
+  {
+   "name": "Inspire 2.7z",
+   "size": 5066126741
+  },
+  {
+   "name": "Inspire 2.7z",
+   "size": 5093263459
+  },
+  {
+   "name": "Phantom 4 Pro.7z",
+   "size": 5092668012
+  },
+  {
+   "name": "Mavic 2 Pro.7z",
+   "size": 5092904512
+  },
+  {
+   "name": "Matrice 30.7z",
+   "size": 4652219578
+  },
+  {
+   "name": "Matrice 30.7z",
+   "size": 4653353147
+  },
+  {
+   "name": "Matrice 30.7z",
+   "size": 4650063895
+  },
+  {
+   "name": "Corner Reflector.7z",
+   "size": 4887288846
+  },
+  {
+   "name": "Corner Reflector.7z",
+   "size": 4921287333
+  },
+  {
+   "name": "Corner Reflector.7z",
+   "size": 4922110285
+  },
+  {
+   "name": "Corner Reflector.7z",
+   "size": 4890407772
+  },
+  {
+   "name": "Corner Reflector.7z",
+   "size": 4919782984
+  },
+  {
+   "name": "Inspire 2.7z",
+   "size": 5062463668
+  },
+  {
+   "name": "Mavic 2 Pro.7z",
+   "size": 5061138705
+  },
+  {
+   "name": "Phantom 4 Pro.7z",
+   "size": 5089073742
+  },
+  {
+   "name": "Inspire 2.7z",
+   "size": 5060593054
+  },
+  {
+   "name": "Phantom 4 Pro.7z",
+   "size": 5060221240
+  },
+  {
+   "name": "Phantom 4 Pro.7z",
+   "size": 5060345165
+  },
+  {
+   "name": "Mavic 2 Pro.7z",
+   "size": 5060610631
+  },
+  {
+   "name": "Inspire 2.7z",
+   "size": 5092291394
+  },
+  {
+   "name": "Mavic 2 Pro.7z",
+   "size": 5090174472
+  },
+  {
+   "name": "Mavic 2 Pro.7z",
+   "size": 5091276328
+  },
+  {
+   "name": "Inspire 2.7z",
+   "size": 5090474588
+  },
+  {
+   "name": "Inspire 2.7z",
+   "size": 5090679958
+  },
+  {
+   "name": "Phantom 4 Pro.7z",
+   "size": 5091187475
+  },
+  {
+   "name": "Phantom 4 Pro.7z",
+   "size": 5090367542
+  },
+  {
+   "name": "Mavic 2 Pro.7z",
+   "size": 5090661733
+  },
+  {
+   "name": "Phantom 4 Pro.7z",
+   "size": 5059935515
+  },
+  {
+   "name": "Phantom 4 Pro.7z",
+   "size": 5059369863
+  },
+  {
+   "name": "Corner Reflector.7z",
+   "size": 4891296103
+  },
+  {
+   "name": "Inspire 2.7z",
+   "size": 5061294698
+  },
+  {
+   "name": "Mavic 2 Pro.7z",
+   "size": 5060253276
+  },
+  {
+   "name": "Phantom 4 Pro.7z",
+   "size": 5059796985
+  },
+  {
+   "name": "Corner Reflector.7z",
+   "size": 4890248938
+  },
+  {
+   "name": "Inspire 2.7z",
+   "size": 5061215177
+  },
+  {
+   "name": "Mavic 2 Pro.7z",
+   "size": 5060798209
+  },
+  {
+   "name": "Corner Reflector.7z",
+   "size": 4889397947
+  },
+  {
+   "name": "Inspire 2.7z",
+   "size": 5061432023
+  },
+  {
+   "name": "Mavic 2 Pro.7z",
+   "size": 5061208331
+  },
+  {
+   "name": "FMCW_Sample_Reconstruction_Code.m",
+   "size": 2931
+  },
+  {
+   "name": "FMCW_RawData.mat",
+   "size": 15428525
+  },
+  {
+   "name": "CNN_Training_Script.m",
+   "size": 4488
+  },
+  {
+   "name": "Crop_Based_Image_Fusion.m",
+   "size": 2710
+  },
+  {
+   "name": "RGB_Channel_Based_Image_Fusion.m",
+   "size": 2252
+  }
+ ],
+ "description": "<p dir=\"ltr\">To provide a publicly available data set for developing robust drone detection and classification systems, a multi-sensor dataset composed of time-synchronized signals from Frequency-Modulated Continuous Wave (FMCW) radar, Continuous Wave (CW) radar, and Radio Frequency (RF) receiver is provided. The dataset includes raw and processed signals collected from four different types of commercial drones and one non-drone target, and signals for different sensors are collected simultaneously. Measurements were taken across distances ranging from 2 to 30 meters in 2-meter intervals, with repeated trials under controlled conditions to ensure consistency. It contains both raw signals and processed representations\u2014range-Doppler maps, Doppler spectrum, and power spectral densities\u2014facilitating signal-level and image-based analysis. This time-synchronized dataset offers a reliable resource for developing and evaluating multimodal sensor-fusion strategies, distance-aware classification models, and advanced Artificial Intelligence (AI)-based detection algorithms, including supervised and self-supervised learning methods.</p>"
+}
