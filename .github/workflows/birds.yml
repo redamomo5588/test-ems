@@ -1,0 +1,31 @@
+name: birds-inventory
+# Download open bird radar datasets on the runner, verify checksums, write a small statistics summary.
+# Only birds/out/inventory.json is committed; raw data is never stored on GitHub (free-plan storage).
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'birds/inventory.py'
+      - '.github/workflows/birds.yml'
+permissions:
+  contents: write
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install (pinned)
+        run: pip install -q numpy==2.2.6 scipy==1.15.3 pandas==2.2.3 h5py==3.12.1 netCDF4==1.7.2 pyreadr==0.5.2 && pip freeze | grep -iE "numpy|scipy|pandas|h5py|netcdf|pyreadr"
+      - name: Download, verify, inventory
+        run: df -h / | tail -1 && python -I birds/inventory.py && du -sh /tmp/birds && ls -la birds/out
+      - name: Commit summary only
+        if: always()
+        run: |
+          test -f birds/out/inventory.json || exit 0
+          git config user.name "fdtd-bot"; git config user.email "fdtd-bot@users.noreply.github.com"
+          git add birds/out/inventory.json && git commit -q -m "birds inventory (run $GITHUB_RUN_ID)"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
