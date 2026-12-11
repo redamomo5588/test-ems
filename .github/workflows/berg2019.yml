@@ -1,0 +1,19 @@
+name: berg2019
+on:
+  push:
+    paths: ['berg2019/fetch.py', '.github/workflows/berg2019.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install openpyxl==3.1.5
+      - run: python3 berg2019/fetch.py
+      - run: |
+          git config user.name fdtd-bot; git config user.email fdtd-bot@users.noreply.github.com
+          git add berg2019/out && git commit -m "berg2019 fetch results" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
