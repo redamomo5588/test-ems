@@ -20,12 +20,493 @@
   {
    "path": "PSITTACIDADE_MPEG.zip",
    "size": 840242617
+  },
+  {
+   "path": "README_for_OTHER_1_MPEG.xlsx",
+   "size": 28699,
+   "tries": [
+    [
+     "/api/v2/files/104789/download",
+     "<HTTPError 401: 'Unauthorized'>"
+    ],
+    [
+     "/api/v2/files/104789/download",
+     "<HTTPError 401: 'Unauthorized'>"
+    ],
+    [
+     "/stash/downloads/file_stream/104789",
+     "<HTTPError 403: 'Forbidden'>"
+    ],
+    [
+     "/downloads/file_stream/104789",
+     "<HTTPError 403: 'Forbidden'>"
+    ]
+   ]
+  },
+  {
+   "path": "README_for_OTHER_2_MPEG.xlsx",
+   "size": 28699,
+   "tries": [
+    [
+     "/api/v2/files/104791/download",
+     "<HTTPError 401: 'Unauthorized'>"
+    ],
+    [
+     "/api/v2/files/104791/download",
+     "<HTTPError 401: 'Unauthorized'>"
+    ],
+    [
+     "/stash/downloads/file_stream/104791",
+     "<HTTPError 403: 'Forbidden'>"
+    ],
+    [
+     "/downloads/file_stream/104791",
+     "<HTTPError 403: 'Forbidden'>"
+    ]
+   ]
+  },
+  {
+   "path": "README_for_PASSERINE_1_MPEG.xlsx",
+   "size": 28699,
+   "tries": [
+    [
+     "/api/v2/files/104785/download",
+     "<HTTPError 401: 'Unauthorized'>"
+    ],
+    [
+     "/api/v2/files/104785/download",
+     "<HTTPError 401: 'Unauthorized'>"
+    ],
+    [
+     "/stash/downloads/file_stream/104785",
+     "<HTTPError 403: 'Forbidden'>"
+    ],
+    [
+     "/downloads/file_stream/104785",
+     "<HTTPError 403: 'Forbidden'>"
+    ]
+   ]
+  },
+  {
+   "path": "README_for_PASSERINE_2_MPEG.xlsx",
+   "size": 28699,
+   "tries": [
+    [
+     "/api/v2/files/104787/download",
+     "<HTTPError 401: 'Unauthorized'>"
+    ],
+    [
+     "/api/v2/files/104787/download",
+     "<HTTPError 401: 'Unauthorized'>"
+    ],
+    [
+     "/stash/downloads/file_stream/104787",
+     "<HTTPError 403: 'Forbidden'>"
+    ],
+    [
+     "/downloads/file_stream/104787",
+     "<HTTPError 403: 'Forbidden'>"
+    ]
+   ]
+  },
+  {
+   "path": "README_for_TROCHILIDAE_MPEG.xlsx",
+   "size": 28699,
+   "tries": [
+    [
+     "/api/v2/files/104782/download",
+     "<HTTPError 401: 'Unauthorized'>"
+    ],
+    [
+     "/api/v2/files/104782/download",
+     "<HTTPError 401: 'Unauthorized'>"
+    ],
+    [
+     "/stash/downloads/file_stream/104782",
+     "<HTTPError 403: 'Forbidden'>"
+    ],
+    [
+     "/downloads/file_stream/104782",
+     "<HTTPError 403: 'Forbidden'>"
+    ]
+   ]
+  },
+  {
+   "path": "TROCHILIDAE_MPEG.zip",
+   "size": 316103860
   }
  ],
  "errors": [
-  "dryad: <HTTPError 401: 'Unauthorized'>",
   "rs: <HTTPError 403: 'Forbidden'>"
  ],
  "license": "https://spdx.org/licenses/CC0-1.0.html",
- "title": "Data from: Phylogenetic and kinematic constraints on avian flight signals"
+ "title": "Data from: Phylogenetic and kinematic constraints on avian flight signals",
+ "versions": [
+  "/api/v2/versions/28057"
+ ],
+ "raw_files": [
+  {
+   "_links": {
+    "self": {
+     "href": "/api/v2/files/104788"
+    },
+    "stash:dataset": {
+     "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.7g7ff0s"
+    },
+    "stash:version": {
+     "href": "/api/v2/versions/28057"
+    },
+    "stash:files": {
+     "href": "/api/v2/versions/28057/files"
+    },
+    "stash:download": {
+     "href": "/api/v2/files/104788/download"
+    },
+    "curies": [
+     {
+      "name": "stash",
+      "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+      "templated": "true"
+     }
+    ]
+   },
+   "path": "OTHER_1_MPEG.zip",
+   "size": 1088083358,
+   "mimeType": "application/zip",
+   "status": "created",
+   "digest": "66d8da3b2f277e4fb8879ec9a8c40d67",
+   "digestType": "md5",
+   "description": "Video examples from other avian orders"
+  },
+  {
+   "_links": {
+    "self": {
+     "href": "/api/v2/files/104790"
+    },
+    "stash:dataset": {
+     "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.7g7ff0s"
+    },
+    "stash:version": {
+     "href": "/api/v2/versions/28057"
+    },
+    "stash:files": {
+     "href": "/api/v2/versions/28057/files"
+    },
+    "stash:download": {
+     "href": "/api/v2/files/104790/download"
+    },
+    "curies": [
+     {
+      "name": "stash",
+      "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+      "templated": "true"
+     }
+    ]
+   },
+   "path": "OTHER_2_MPEG.zip",
+   "size": 777745536,
+   "mimeType": "application/zip",
+   "status": "created",
+   "digest": "cd28f101053042d9fb7a38acadf38d57",
+   "digestType": "md5",
+   "description": "Video examples from other avian orders (continued)"
+  },
+  {
+   "_links": {
+    "self": {
+     "href": "/api/v2/files/104784"
+    },
+    "stash:dataset": {
+     "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.7g7ff0s"
+    },
+    "stash:version": {
+     "href": "/api/v2/versions/28057"
+    },
+    "stash:files": {
+     "href": "/api/v2/versions/28057/files"
+    },
+    "stash:download": {
+     "href": "/api/v2/files/104784/download"
+    },
+    "curies": [
+     {
+      "name": "stash",
+      "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+      "templated": "true"
+     }
+    ]
+   },
+   "path": "PASSERINE_1_MPEG.zip",
+   "size": 737977722,
+   "mimeType": "application/zip",
+   "status": "created",
+   "digest": "a216e31208bc5480d183b745e7e8387b",
+   "digestType": "md5",
+   "description": "Passerine video examples"
+  },
+  {
+   "_links": {
+    "self": {
+     "href": "/api/v2/files/104786"
+    },
+    "stash:dataset": {
+     "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.7g7ff0s"
+    },
+    "stash:version": {
+     "href": "/api/v2/versions/28057"
+    },
+    "stash:files": {
+     "href": "/api/v2/versions/28057/files"
+    },
+    "stash:download": {
+     "href": "/api/v2/files/104786/download"
+    },
+    "curies": [
+     {
+      "name": "stash",
+      "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+      "templated": "true"
+     }
+    ]
+   },
+   "path": "PASSERINE_2_MPEG.zip",
+   "size": 729653542,
+   "mimeType": "application/zip",
+   "status": "created",
+   "digest": "cab72b31ec07210bc03daf2d07ce9615",
+   "digestType": "md5",
+   "description": "Passerine video examples (continued)"
+  },
+  {
+   "_links": {
+    "self": {
+     "href": "/api/v2/files/104783"
+    },
+    "stash:dataset": {
+     "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.7g7ff0s"
+    },
+    "stash:version": {
+     "href": "/api/v2/versions/28057"
+    },
+    "stash:files": {
+     "href": "/api/v2/versions/28057/files"
+    },
+    "stash:download": {
+     "href": "/api/v2/files/104783/download"
+    },
+    "curies": [
+     {
+      "name": "stash",
+      "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+      "templated": "true"
+     }
+    ]
+   },
+   "path": "PSITTACIDADE_MPEG.zip",
+   "size": 840242617,
+   "mimeType": "application/zip",
+   "status": "created",
+   "digest": "d9611e88ecea6a30a08104517649856e",
+   "digestType": "md5",
+   "description": "PSITTACIDAE VIDEO EXAMPLES"
+  },
+  {
+   "_links": {
+    "self": {
+     "href": "/api/v2/files/104789"
+    },
+    "stash:dataset": {
+     "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.7g7ff0s"
+    },
+    "stash:version": {
+     "href": "/api/v2/versions/28057"
+    },
+    "stash:files": {
+     "href": "/api/v2/versions/28057/files"
+    },
+    "stash:download": {
+     "href": "/api/v2/files/104789/download"
+    },
+    "curies": [
+     {
+      "name": "stash",
+      "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+      "templated": "true"
+     }
+    ]
+   },
+   "path": "README_for_OTHER_1_MPEG.xlsx",
+   "size": 28699,
+   "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "status": "created",
+   "digest": "746138a7d4366c5751f9a956704cbfe9",
+   "digestType": "md5",
+   "description": "Video examples from other avian orders"
+  },
+  {
+   "_links": {
+    "self": {
+     "href": "/api/v2/files/104791"
+    },
+    "stash:dataset": {
+     "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.7g7ff0s"
+    },
+    "stash:version": {
+     "href": "/api/v2/versions/28057"
+    },
+    "stash:files": {
+     "href": "/api/v2/versions/28057/files"
+    },
+    "stash:download": {
+     "href": "/api/v2/files/104791/download"
+    },
+    "curies": [
+     {
+      "name": "stash",
+      "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+      "templated": "true"
+     }
+    ]
+   },
+   "path": "README_for_OTHER_2_MPEG.xlsx",
+   "size": 28699,
+   "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "status": "created",
+   "digest": "746138a7d4366c5751f9a956704cbfe9",
+   "digestType": "md5",
+   "description": "Video examples from other avian orders (continued)"
+  },
+  {
+   "_links": {
+    "self": {
+     "href": "/api/v2/files/104785"
+    },
+    "stash:dataset": {
+     "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.7g7ff0s"
+    },
+    "stash:version": {
+     "href": "/api/v2/versions/28057"
+    },
+    "stash:files": {
+     "href": "/api/v2/versions/28057/files"
+    },
+    "stash:download": {
+     "href": "/api/v2/files/104785/download"
+    },
+    "curies": [
+     {
+      "name": "stash",
+      "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+      "templated": "true"
+     }
+    ]
+   },
+   "path": "README_for_PASSERINE_1_MPEG.xlsx",
+   "size": 28699,
+   "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "status": "created",
+   "digest": "746138a7d4366c5751f9a956704cbfe9",
+   "digestType": "md5",
+   "description": "Passerine video examples"
+  },
+  {
+   "_links": {
+    "self": {
+     "href": "/api/v2/files/104787"
+    },
+    "stash:dataset": {
+     "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.7g7ff0s"
+    },
+    "stash:version": {
+     "href": "/api/v2/versions/28057"
+    },
+    "stash:files": {
+     "href": "/api/v2/versions/28057/files"
+    },
+    "stash:download": {
+     "href": "/api/v2/files/104787/download"
+    },
+    "curies": [
+     {
+      "name": "stash",
+      "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+      "templated": "true"
+     }
+    ]
+   },
+   "path": "README_for_PASSERINE_2_MPEG.xlsx",
+   "size": 28699,
+   "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "status": "created",
+   "digest": "746138a7d4366c5751f9a956704cbfe9",
+   "digestType": "md5",
+   "description": "Passerine video examples (continued)"
+  },
+  {
+   "_links": {
+    "self": {
+     "href": "/api/v2/files/104782"
+    },
+    "stash:dataset": {
+     "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.7g7ff0s"
+    },
+    "stash:version": {
+     "href": "/api/v2/versions/28057"
+    },
+    "stash:files": {
+     "href": "/api/v2/versions/28057/files"
+    },
+    "stash:download": {
+     "href": "/api/v2/files/104782/download"
+    },
+    "curies": [
+     {
+      "name": "stash",
+      "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+      "templated": "true"
+     }
+    ]
+   },
+   "path": "README_for_TROCHILIDAE_MPEG.xlsx",
+   "size": 28699,
+   "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "status": "created",
+   "digest": "746138a7d4366c5751f9a956704cbfe9",
+   "digestType": "md5",
+   "description": "TROCHILIDAE VIDEO EXAMPLES"
+  },
+  {
+   "_links": {
+    "self": {
+     "href": "/api/v2/files/104781"
+    },
+    "stash:dataset": {
+     "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.7g7ff0s"
+    },
+    "stash:version": {
+     "href": "/api/v2/versions/28057"
+    },
+    "stash:files": {
+     "href": "/api/v2/versions/28057/files"
+    },
+    "stash:download": {
+     "href": "/api/v2/files/104781/download"
+    },
+    "curies": [
+     {
+      "name": "stash",
+      "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+      "templated": "true"
+     }
+    ]
+   },
+   "path": "TROCHILIDAE_MPEG.zip",
+   "size": 316103860,
+   "mimeType": "application/zip",
+   "status": "created",
+   "digest": "fc1dfd45c0836b263635a80898b41a61",
+   "digestType": "md5",
+   "description": "TROCHILIDAE VIDEO EXAMPLES"
+  }
+ ]
 }
