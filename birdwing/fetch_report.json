@@ -6,6 +6,7 @@
   "title": "Data from: BirdWingData: wingspan and wing area data of birds compiled from multiple literature sources and original measurements",
   "doi": "10.6084/m9.figshare.23537892.v2",
   "license": null,
+  "license_source": "figshare API",
   "files": [
    {
     "name": "ReferenceList_ver2.1.csv",
@@ -339,7 +340,8 @@
   "version": null,
   "title": "Avian wingspan database: empirical and predicted wingspan for 10,618 flighted bird species",
   "doi": "10.6084/m9.figshare.32089083.v1",
-  "license": null,
+  "license": "CC BY 4.0",
+  "license_source": "https://researchportal.murdoch.edu.au/esploro/outputs/dataset/Avian-wingspan-database-empirical-and-predicted/991005878748907891",
   "files": [
    {
     "name": "AppendixS1_wingspan_data_all_xlsx.xlsx",
@@ -347,8 +349,8 @@
     "md5_figshare": "4970a3506c98859c3aeb7e98e5f5ce35",
     "md5": "4970a3506c98859c3aeb7e98e5f5ce35",
     "md5_ok": true,
-    "kept": null,
-    "why_not_kept": "licence"
+    "kept": "birdwing/data/fox2026_AppendixS1_wingspan_data_all_xlsx.xlsx",
+    "sha256": "6b55747a5761c08356d92c7a0b524b4e586c28a25316b0a6c1de3738db1d8eda"
    }
   ]
  },
@@ -359,6 +361,7 @@
   "title": "Table S1: Axis ratio as a function of the major and minor semiaxis from Estimating large-birds\u2019 radar cross section for aeroecology studies using T-matrix modeling",
   "doi": "10.6084/m9.figshare.30164921.v1",
   "license": "CC BY 4.0",
+  "license_source": "figshare API",
   "files": [
    {
     "name": "rsif20250510_si_001.docx",
