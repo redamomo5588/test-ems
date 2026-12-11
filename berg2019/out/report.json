@@ -1,0 +1,31 @@
+{
+ "dataset": "doi:10.5061/dryad.7g7ff0s",
+ "files": [
+  {
+   "path": "OTHER_1_MPEG.zip",
+   "size": 1088083358
+  },
+  {
+   "path": "OTHER_2_MPEG.zip",
+   "size": 777745536
+  },
+  {
+   "path": "PASSERINE_1_MPEG.zip",
+   "size": 737977722
+  },
+  {
+   "path": "PASSERINE_2_MPEG.zip",
+   "size": 729653542
+  },
+  {
+   "path": "PSITTACIDADE_MPEG.zip",
+   "size": 840242617
+  }
+ ],
+ "errors": [
+  "dryad: <HTTPError 401: 'Unauthorized'>",
+  "rs: <HTTPError 403: 'Forbidden'>"
+ ],
+ "license": "https://spdx.org/licenses/CC0-1.0.html",
+ "title": "Data from: Phylogenetic and kinematic constraints on avian flight signals"
+}
