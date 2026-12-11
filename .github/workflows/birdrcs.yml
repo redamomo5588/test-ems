@@ -1,0 +1,39 @@
+name: bird-rcs
+# Bird body RCS (equal-volume water sphere, Reznikov et al. 2025 method) at 9.57-10.13 GHz for all AVONET species.
+# Environment pinned to the Reznikov repository's environment.yml (python 3.8.19, numpy 1.24.4, pandas 2.0.3, pytmatrix 0.3.2).
+# Only small result files are committed.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'birdrcs/bird_rcs.py'
+      - 'birdrcs/avonet_mass.csv'
+      - '.github/workflows/birdrcs.yml'
+permissions:
+  contents: write
+jobs:
+  rcs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          python-version: '3.8.19'
+          channels: conda-forge
+          activate-environment: rcs
+      - name: Install (pinned, conda-forge)
+        run: conda install -y -q -c conda-forge numpy=1.24.4 pandas=2.0.3 pytmatrix=0.3.2 && python -c "import numpy, pandas, pytmatrix; print(numpy.__version__, pandas.__version__)" && conda list | grep -iE "pytmatrix|numpy|pandas"
+      - name: Compute
+        run: python -u birdrcs/bird_rcs.py
+      - name: Commit results only
+        if: always()
+        run: |
+          ls -la birdrcs/out || exit 0
+          git config user.name "fdtd-bot"; git config user.email "fdtd-bot@users.noreply.github.com"
+          git add birdrcs/out && git commit -q -m "bird RCS X-band, sphere model (run $GITHUB_RUN_ID)"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
