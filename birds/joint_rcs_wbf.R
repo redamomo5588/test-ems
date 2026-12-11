@@ -34,5 +34,8 @@ for (p in Sys.glob("/tmp/birds/zenodo_10899141/*.rds")) {
   }
   res[[basename(p)]] <- out
 }
-write(toJSON(res, auto_unbox = TRUE, digits = 7, null = "null", na = "null"), "birds/out/giuntini_joint.json")
-cat("written\n")
+j <- toJSON(res, auto_unbox = TRUE, digits = 7, null = "null", na = "null", pretty = TRUE)
+cat("json chars:", nchar(j), "\n")
+writeLines(as.character(j), "birds/out/giuntini_joint.json")
+cat("written bytes:", file.size("birds/out/giuntini_joint.json"), "\n")
+if (file.size("birds/out/giuntini_joint.json") < 100) quit(status = 1)
