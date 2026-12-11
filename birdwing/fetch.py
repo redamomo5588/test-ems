@@ -18,6 +18,9 @@ def article(aid, version=None, tag=''):
     url = 'https://api.figshare.com/v2/articles/%s' % aid + ('/versions/%s' % version if version else '')
     a = json.loads(get(url))
     lic = (a.get('license') or {}).get('name')
+    if not lic:                                    # version endpoint may omit the licence: read the article record
+        b = json.loads(get('https://api.figshare.com/v2/articles/%s' % aid))
+        lic = (b.get('license') or {}).get('name'); a.setdefault('doi', b.get('doi'))
     e = dict(tag=tag, id=aid, version=version, title=a.get('title'), doi=a.get('doi'), license=lic, files=[])
     ok_lic = bool(lic) and (lic.startswith('CC BY') or lic.startswith('CC0'))
     for f in a.get('files', []):
