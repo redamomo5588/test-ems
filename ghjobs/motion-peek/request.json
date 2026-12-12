@@ -1,0 +1,12 @@
+{
+ "name": "motion-peek",
+ "cmd": "sudo apt-get install -y -qq p7zip-full unzip > /dev/null && python peek.py",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "h5py==3.12.1"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797074558.6785948
+}
