@@ -1,0 +1,11 @@
+{
+ "name": "rf-inspect2",
+ "cmd": "sudo apt-get install -y -qq r-cran-randomforest >/dev/null 2>&1; Rscript inspect.R",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797095289.0440705
+}
