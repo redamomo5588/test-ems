@@ -1,0 +1,12 @@
+{
+ "name": "w5B",
+ "cmd": "python scripts/run04.py --set classes --ndraw 16 --tag cls --aspects below,head > out/cls.log 2>&1",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "pandas==2.2.3"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797109793.8353097
+}
