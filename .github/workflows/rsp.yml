@@ -1,0 +1,34 @@
+name: rsp
+# RadarSimPy free-tier smoke test. Vendor module (proprietary) stays AES-256 encrypted in the repo (secret RUN_KEY); only results are committed.
+on:
+  push:
+    paths: ['rsp/smoke_rsp.py', '.github/workflows/rsp.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy==2.2.6 scipy==1.15.3 meshio==5.3.5
+      - name: Decrypt vendor module
+        env: {RUN_KEY: '${{ secrets.RUN_KEY }}'}
+        run: |
+          mkdir -p /tmp/r && cd /tmp/r
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in $GITHUB_WORKSPACE/rsp/rsp_u22.zip.enc > v.zip
+          echo "$(sha256sum v.zip | cut -c1-64)" | diff - $GITHUB_WORKSPACE/rsp/rsp_u22.zip.sha256
+          python -c "import zipfile;zipfile.ZipFile('v.zip').extractall('.')" && rm v.zip
+          cp -r Ubuntu22_x86_64_CPU_GPU/radarsimpy . && cp $GITHUB_WORKSPACE/rsp/smoke_rsp.py .
+      - name: Run
+        run: cd /tmp/r && python smoke_rsp.py 2>&1 | tee run.log
+      - name: Commit results only
+        if: always()
+        run: |
+          mkdir -p rsp/out && cp /tmp/r/smoke_rsp_result.json /tmp/r/run.log rsp/out/ 2>/dev/null || true
+          git config user.name fdtd-bot; git config user.email fdtd-bot@users.noreply.github.com
+          git add rsp/out && git commit -m "rsp smoke results" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
