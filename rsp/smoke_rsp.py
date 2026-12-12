@@ -61,11 +61,16 @@ for ph in (1.0, 2.0, 4.0):     # PO azimuth pattern, edge a along y
 # 2. Triangular trihedral, edge L, faces in xy / yz / zx planes, axis (1,1,1)
 L = 0.20
 o, ex, ey, ez = (0, 0, 0), (L, 0, 0), (0, L, 0), (0, 0, L)
-tri = stl(os.path.join(HERE, 'trihedral.stl'), [(o, ex, ey), (o, ey, ez), (o, ez, ex)])
+neg = lambda tris: [tuple(tuple(-np.asarray(v, float)) for v in t) for t in tris]   # incident (phi,theta) = propagation direction (probe 2026-12-12)
+tri = stl(os.path.join(HERE, 'trihedral.stl'), neg([(o, ex, ey), (o, ey, ez), (o, ez, ex)]))
 th_ax = math.degrees(math.acos(1 / math.sqrt(3)))
 st = 10 * math.log10(4 * math.pi * L ** 4 / (3 * LAM ** 2))
 record('trihedral VV on axis', rcs_db(tri, 45, th_ax, V)[0], st, 1.0, '4*pi*L^4/(3*lambda^2)')
 record('trihedral HH on axis', rcs_db(tri, 45, th_ax, H)[0], st, 1.0, '')
+for dn in (30, 100, 300):
+    DENS0 = DENS; globals()['DENS'] = dn
+    record(f'trihedral VV on axis density {dn}', rcs_db(tri, 45, th_ax, V)[0], st, 1.0, 'convergence')
+    globals()['DENS'] = DENS0
 record('trihedral VH on axis (cross-pol)', rcs_db(tri, 45, th_ax, V, H)[0], None, None, 'expect very low')
 # 3. Dihedral: fold line along z through origin, plates toward +x at +-45 deg, height w along z, width h from fold
 w, h = 0.20, 0.15
@@ -75,7 +80,7 @@ def dihedral(rot_deg):
     P = lambda v: tuple(R @ np.asarray(v, float))
     p = [P(-z * w / 2), P(z * w / 2), P(u1 * h + z * w / 2), P(u1 * h - z * w / 2)]
     q = [P(-z * w / 2), P(u2 * h - z * w / 2), P(u2 * h + z * w / 2), P(z * w / 2)]
-    return stl(os.path.join(HERE, f'dihedral_{int(rot_deg)}.stl'), quad(*p) + quad(*q))
+    return stl(os.path.join(HERE, f'dihedral_{int(rot_deg)}.stl'), neg(quad(*p) + quad(*q)))
 sd = 10 * math.log10(8 * math.pi * w ** 2 * h ** 2 / LAM ** 2)
 d0, d45 = dihedral(0), dihedral(45)
 record('dihedral 0deg VV', rcs_db(d0, 0, 90, V)[0], sd, 1.0, '8*pi*w^2*h^2/lambda^2')
@@ -84,26 +89,6 @@ record('dihedral 0deg VH (cross-pol)', rcs_db(d0, 0, 90, V, H)[0], None, None, '
 record('dihedral 45deg VH (pol conversion)', rcs_db(d45, 0, 90, V, H)[0], sd, 1.0, 'all power to cross-pol')
 record('dihedral 45deg VV', rcs_db(d45, 0, 90, V)[0], None, None, 'expect very low')
 
-# 4. Convention probe: corner opening direction (+/-) and face winding (in/out) for trihedral and dihedral
-def flip(tris): return [(a, c, b) for a, b, c in tris]
-def neg(tris): return [tuple(tuple(-np.asarray(v, float)) for v in t) for t in tris]
-base_t = [(o, ex, ey), (o, ey, ez), (o, ez, ex)]
-for sgn in (1, -1):
-    for wind in ('A', 'B'):
-        tt = base_t if sgn == 1 else neg(base_t)
-        tt = tt if wind == 'A' else flip(tt)
-        m = stl(os.path.join(HERE, f'tri_{sgn}_{wind}.stl'), tt)
-        record(f'probe trihedral open{sgn:+d} wind{wind} VV', rcs_db(m, 45, th_ax, V)[0], st, 1.0, '')
-pq = lambda rot: None
-for sgn in (1, -1):
-    for wind in ('A', 'B'):
-        p = [(-z * w / 2), (z * w / 2), (u1 * h + z * w / 2), (u1 * h - z * w / 2)]
-        q = [(-z * w / 2), (u2 * h - z * w / 2), (u2 * h + z * w / 2), (z * w / 2)]
-        tt = [tuple(tuple(v) for v in t) for t in quad(*[tuple(x) for x in p]) + quad(*[tuple(x) for x in q])]
-        tt = tt if sgn == 1 else neg(tt)
-        tt = tt if wind == 'A' else flip(tt)
-        m = stl(os.path.join(HERE, f'dih_{sgn}_{wind}.stl'), tt)
-        record(f'probe dihedral open{sgn:+d} wind{wind} VV', rcs_db(m, 0, 90, V)[0], sd, 1.0, '')
 OUT['runtime_s'] = round(time.time() - t0, 3)
 n = [t['pass'] for t in OUT['tests'] if t['pass'] is not None]
 OUT['summary'] = f'{sum(n)}/{len(n)} PASS'
