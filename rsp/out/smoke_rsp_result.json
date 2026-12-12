@@ -57,7 +57,7 @@
   },
   {
    "test": "trihedral VV on axis",
-   "got_db": -28.32758,
+   "got_db": 6.39765,
    "expected_db": 8.6734,
    "tol_db": 1.0,
    "pass": false,
@@ -65,15 +65,39 @@
   },
   {
    "test": "trihedral HH on axis",
-   "got_db": -25.41752,
+   "got_db": 6.50851,
    "expected_db": 8.6734,
    "tol_db": 1.0,
    "pass": false,
    "note": ""
   },
   {
+   "test": "trihedral VV on axis density 30",
+   "got_db": 6.45316,
+   "expected_db": 8.6734,
+   "tol_db": 1.0,
+   "pass": false,
+   "note": "convergence"
+  },
+  {
+   "test": "trihedral VV on axis density 100",
+   "got_db": 6.48428,
+   "expected_db": 8.6734,
+   "tol_db": 1.0,
+   "pass": false,
+   "note": "convergence"
+  },
+  {
+   "test": "trihedral VV on axis density 300",
+   "got_db": 6.50878,
+   "expected_db": 8.6734,
+   "tol_db": 1.0,
+   "pass": false,
+   "note": "convergence"
+  },
+  {
    "test": "trihedral VH on axis (cross-pol)",
-   "got_db": -55.09591,
+   "got_db": -39.38894,
    "expected_db": null,
    "tol_db": null,
    "pass": null,
@@ -81,18 +105,18 @@
   },
   {
    "test": "dihedral 0deg VV",
-   "got_db": -24.12649,
+   "got_db": 13.87678,
    "expected_db": 13.95614,
    "tol_db": 1.0,
-   "pass": false,
+   "pass": true,
    "note": "8*pi*w^2*h^2/lambda^2"
   },
   {
    "test": "dihedral 0deg HH",
-   "got_db": -82.22784,
+   "got_db": 13.98294,
    "expected_db": 13.95614,
    "tol_db": 1.0,
-   "pass": false,
+   "pass": true,
    "note": ""
   },
   {
@@ -105,85 +129,21 @@
   },
   {
    "test": "dihedral 45deg VH (pol conversion)",
-   "got_db": -31.45007,
+   "got_db": 13.96012,
    "expected_db": 13.95614,
    "tol_db": 1.0,
-   "pass": false,
+   "pass": true,
    "note": "all power to cross-pol"
   },
   {
    "test": "dihedral 45deg VV",
-   "got_db": -31.45674,
+   "got_db": -31.59315,
    "expected_db": null,
    "tol_db": null,
    "pass": null,
    "note": "expect very low"
-  },
-  {
-   "test": "probe trihedral open+1 windA VV",
-   "got_db": -28.32758,
-   "expected_db": 8.6734,
-   "tol_db": 1.0,
-   "pass": false,
-   "note": ""
-  },
-  {
-   "test": "probe trihedral open+1 windB VV",
-   "got_db": -28.32758,
-   "expected_db": 8.6734,
-   "tol_db": 1.0,
-   "pass": false,
-   "note": ""
-  },
-  {
-   "test": "probe trihedral open-1 windA VV",
-   "got_db": 6.39765,
-   "expected_db": 8.6734,
-   "tol_db": 1.0,
-   "pass": false,
-   "note": ""
-  },
-  {
-   "test": "probe trihedral open-1 windB VV",
-   "got_db": 6.39765,
-   "expected_db": 8.6734,
-   "tol_db": 1.0,
-   "pass": false,
-   "note": ""
-  },
-  {
-   "test": "probe dihedral open+1 windA VV",
-   "got_db": -24.12649,
-   "expected_db": 13.95614,
-   "tol_db": 1.0,
-   "pass": false,
-   "note": ""
-  },
-  {
-   "test": "probe dihedral open+1 windB VV",
-   "got_db": -24.12649,
-   "expected_db": 13.95614,
-   "tol_db": 1.0,
-   "pass": false,
-   "note": ""
-  },
-  {
-   "test": "probe dihedral open-1 windA VV",
-   "got_db": 13.87678,
-   "expected_db": 13.95614,
-   "tol_db": 1.0,
-   "pass": true,
-   "note": ""
-  },
-  {
-   "test": "probe dihedral open-1 windB VV",
-   "got_db": 13.87678,
-   "expected_db": 13.95614,
-   "tol_db": 1.0,
-   "pass": true,
-   "note": ""
   }
  ],
- "runtime_s": 0.126,
- "summary": "7/18 PASS"
+ "runtime_s": 1.97,
+ "summary": "8/13 PASS"
 }
