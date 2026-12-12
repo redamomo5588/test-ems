@@ -10,23 +10,36 @@ jobs:
   run:
     runs-on: ubuntu-24.04   # same OS and glibc (2.39) as the local evidence container
     timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: {try: [1, 2, 3, 4]}   # hardware is assigned at random; only AVX-512 Intel hosts (like the local container) run, others skip
     steps:
+      - name: Hardware check
+        id: hw
+        run: |
+          grep -m1 'model name' /proc/cpuinfo
+          if grep -qw avx512f /proc/cpuinfo && grep -qw avx512vbmi2 /proc/cpuinfo && grep -q 'GenuineIntel' /proc/cpuinfo; then echo "ok=1" >> $GITHUB_OUTPUT; else echo "ok=0" >> $GITHUB_OUTPUT; echo "no AVX-512 (ICL level) Intel CPU: skip"; fi
       - uses: actions/checkout@v4
+        if: steps.hw.outputs.ok == '1'
       - uses: actions/setup-python@v5
+        if: steps.hw.outputs.ok == '1'
         with: {python-version: '3.12.3'}
       - name: Pinned stack
+        if: steps.hw.outputs.ok == '1'
         run: |
           sudo mkdir -p /home/claude && sudo chown $USER /home/claude && mkdir -p /home/claude/wf/g0v02
           python -m venv /home/claude/wf/g0v02/.venv && /home/claude/wf/g0v02/.venv/bin/pip -q install numpy==2.2.6 scipy==1.15.3 pytest==8.3.5
           /home/claude/wf/g0v02/.venv/bin/python -I -c "import sys,numpy,scipy;print(sys.version,numpy.__version__,scipy.__version__)"
           sudo apt-get install -y -qq age > /dev/null
       - name: Decrypt frozen tree to the original paths
+        if: steps.hw.outputs.ok == '1'
         env: {RUN_KEY: '${{ secrets.RUN_KEY }}'}
         run: |
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in g0n/bundle.tar.xz.enc > /tmp/b.tar.xz
           echo "$(sha256sum /tmp/b.tar.xz | cut -c1-64)" | diff - g0n/bundle.sha256
           tar xJf /tmp/b.tar.xz -C / && rm /tmp/b.tar.xz
       - name: Run
+        if: steps.hw.outputs.ok == '1'
         run: |
           R=$(python -c "import json;print(json.load(open('g0n/request.json'))['tag'])"); C=$(python -c "import json;print(json.load(open('g0n/request.json'))['cmd'])")
           O=$(python -c "import json;print(json.load(open('g0n/request.json'))['outdir'])")
@@ -37,11 +50,11 @@ jobs:
           export G0N_INPUT_ROOT=/home/claude/wf/g0v02/out_g0v0_2 G0N_CKPT=ckpt/f2 G0N_RUN=$R G0N_CONFIG=/home/claude/wf/g0n/out/${CF[$R]}_config.json G0N_SWEEPS=/home/claude/wf/g0n_build/ckpt/f2/$R/sweeps
           sha256sum g0/*.py | sha256sum | cut -c1-16
           set -o pipefail; ( time /home/claude/wf/g0v02/.venv/bin/python -I -B $C ) 2>&1 | tee /tmp/run.log
-          mkdir -p $GITHUB_WORKSPACE/g0n/out && python $GITHUB_WORKSPACE/g0n/digest.py $GITHUB_WORKSPACE/g0n/out/digest.json ckpt/f2/$R/$O/*.json
-          tar cJf /tmp/ev.tar.xz ckpt/f2/$R /tmp/run.log && age -r "$(cat $GITHUB_WORKSPACE/results_recipient.txt)" -o $GITHUB_WORKSPACE/g0n/out/evidence.tar.xz.age /tmp/ev.tar.xz
+          mkdir -p $GITHUB_WORKSPACE/g0n/out/try${{ matrix.try }} && python $GITHUB_WORKSPACE/g0n/digest.py $GITHUB_WORKSPACE/g0n/out/try${{ matrix.try }}/digest.json ckpt/f2/$R/$O/*.json
+          tar cJf /tmp/ev.tar.xz ckpt/f2/$R /tmp/run.log && age -r "$(cat $GITHUB_WORKSPACE/results_recipient.txt)" -o $GITHUB_WORKSPACE/g0n/out/try${{ matrix.try }}/evidence.tar.xz.age /tmp/ev.tar.xz
       - name: Commit
-        if: always()
+        if: always() && steps.hw.outputs.ok == '1'
         run: |
           git config user.name fdtd-bot; git config user.email fdtd-bot@users.noreply.github.com
-          git add g0n/out && git commit -m "g0n results" || exit 0
+          git add g0n/out && git commit -m "g0n results try${{ matrix.try }}" || exit 0
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
