@@ -1,0 +1,125 @@
+{
+ "radarsimpy": "15.6.0",
+ "licensed": false,
+ "python": "3.12.16",
+ "os": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.35",
+ "f_hz": 9940000000.0,
+ "lambda_m": 0.03016020704225352,
+ "density": 10,
+ "tests": [
+  {
+   "test": "plate VV broadside",
+   "got_db": 20.36541,
+   "expected_db": 20.48826,
+   "tol_db": 0.5,
+   "pass": true,
+   "note": "4*pi*A^2/lambda^2"
+  },
+  {
+   "test": "plate HH broadside",
+   "got_db": 20.36541,
+   "expected_db": 20.48826,
+   "tol_db": 0.5,
+   "pass": true,
+   "note": "4*pi*A^2/lambda^2"
+  },
+  {
+   "test": "plate VH broadside (cross-pol)",
+   "got_db": -722.56766,
+   "expected_db": null,
+   "tol_db": null,
+   "pass": null,
+   "note": "expect very low"
+  },
+  {
+   "test": "plate VV az 1.0 deg",
+   "got_db": 18.59491,
+   "expected_db": 18.69067,
+   "tol_db": 1.0,
+   "pass": true,
+   "note": "PO sinc^2 * cos^2"
+  },
+  {
+   "test": "plate VV az 2.0 deg",
+   "got_db": 12.0023,
+   "expected_db": 11.97964,
+   "tol_db": 1.0,
+   "pass": true,
+   "note": "PO sinc^2 * cos^2"
+  },
+  {
+   "test": "plate VV az 4.0 deg",
+   "got_db": 6.99853,
+   "expected_db": 7.12608,
+   "tol_db": 1.0,
+   "pass": true,
+   "note": "PO sinc^2 * cos^2"
+  },
+  {
+   "test": "trihedral VV on axis",
+   "got_db": -28.32758,
+   "expected_db": 8.6734,
+   "tol_db": 1.0,
+   "pass": false,
+   "note": "4*pi*L^4/(3*lambda^2)"
+  },
+  {
+   "test": "trihedral HH on axis",
+   "got_db": -25.41752,
+   "expected_db": 8.6734,
+   "tol_db": 1.0,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "test": "trihedral VH on axis (cross-pol)",
+   "got_db": -55.09591,
+   "expected_db": null,
+   "tol_db": null,
+   "pass": null,
+   "note": "expect very low"
+  },
+  {
+   "test": "dihedral 0deg VV",
+   "got_db": -24.12649,
+   "expected_db": 13.95614,
+   "tol_db": 1.0,
+   "pass": false,
+   "note": "8*pi*w^2*h^2/lambda^2"
+  },
+  {
+   "test": "dihedral 0deg HH",
+   "got_db": -82.22784,
+   "expected_db": 13.95614,
+   "tol_db": 1.0,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "test": "dihedral 0deg VH (cross-pol)",
+   "got_db": -347.75865,
+   "expected_db": null,
+   "tol_db": null,
+   "pass": null,
+   "note": "expect very low"
+  },
+  {
+   "test": "dihedral 45deg VH (pol conversion)",
+   "got_db": -31.45007,
+   "expected_db": 13.95614,
+   "tol_db": 1.0,
+   "pass": false,
+   "note": "all power to cross-pol"
+  },
+  {
+   "test": "dihedral 45deg VV",
+   "got_db": -31.45674,
+   "expected_db": null,
+   "tol_db": null,
+   "pass": null,
+   "note": "expect very low"
+  }
+ ],
+ "runtime_s": 0.293,
+ "summary": "5/10 PASS"
+}

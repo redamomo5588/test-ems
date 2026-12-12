@@ -1,0 +1,18 @@
+RadarSimCpp: No license file path provided. Running in free tier mode.
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/meshio/stl/_stl.py:40: RuntimeWarning: overflow encountered in scalar multiply
+  if 84 + num_triangles * 50 == filesize_bytes:
+plate VV broadside                         got   20.36541  exp   20.48826  PASS  4*pi*A^2/lambda^2
+plate HH broadside                         got   20.36541  exp   20.48826  PASS  4*pi*A^2/lambda^2
+plate VH broadside (cross-pol)             got -722.56766  exp       -     info  expect very low
+plate VV az 1.0 deg                        got   18.59491  exp   18.69067  PASS  PO sinc^2 * cos^2
+plate VV az 2.0 deg                        got   12.00230  exp   11.97964  PASS  PO sinc^2 * cos^2
+plate VV az 4.0 deg                        got    6.99853  exp    7.12608  PASS  PO sinc^2 * cos^2
+trihedral VV on axis                       got  -28.32758  exp    8.67340  FAIL  4*pi*L^4/(3*lambda^2)
+trihedral HH on axis                       got  -25.41752  exp    8.67340  FAIL  
+trihedral VH on axis (cross-pol)           got  -55.09591  exp       -     info  expect very low
+dihedral 0deg VV                           got  -24.12649  exp   13.95614  FAIL  8*pi*w^2*h^2/lambda^2
+dihedral 0deg HH                           got  -82.22784  exp   13.95614  FAIL  
+dihedral 0deg VH (cross-pol)               got -347.75865  exp       -     info  expect very low
+dihedral 45deg VH (pol conversion)         got  -31.45007  exp   13.95614  FAIL  all power to cross-pol
+dihedral 45deg VV                          got  -31.45674  exp       -     info  expect very low
+5/10 PASS runtime 0.293 s, licensed False
