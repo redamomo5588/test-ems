@@ -18,7 +18,7 @@ jobs:
         id: hw
         run: |
           grep -m1 'model name' /proc/cpuinfo
-          if grep -qw avx512f /proc/cpuinfo && grep -qw avx512vbmi2 /proc/cpuinfo && grep -q 'GenuineIntel' /proc/cpuinfo; then echo "ok=1" >> $GITHUB_OUTPUT; else echo "ok=0" >> $GITHUB_OUTPUT; echo "no AVX-512 (ICL level) Intel CPU: skip"; fi
+          if grep -qw avx512f /proc/cpuinfo && grep -qw avx512_vbmi2 /proc/cpuinfo && grep -q 'GenuineIntel' /proc/cpuinfo; then echo "ok=1" >> $GITHUB_OUTPUT; else echo "ok=0" >> $GITHUB_OUTPUT; echo "no AVX-512 (ICL level) Intel CPU: skip"; fi
       - uses: actions/checkout@v4
         if: steps.hw.outputs.ok == '1'
       - uses: actions/setup-python@v5
