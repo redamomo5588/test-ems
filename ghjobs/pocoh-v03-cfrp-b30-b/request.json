@@ -1,0 +1,11 @@
+{
+ "name": "pocoh-v03-cfrp-b30-b",
+ "cmd": "bash demo/run_mavic.sh cfrp 30 -20,-30",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797098853.2032278
+}
