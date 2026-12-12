@@ -1,0 +1,10 @@
+{
+ "name": "bit-probe",
+ "cmd": "python probe.py",
+ "pip": [
+  "requests"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797089807.4460497
+}
