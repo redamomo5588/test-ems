@@ -1,0 +1,11 @@
+{
+ "name": "pocoh-v03-abs-b90-b",
+ "cmd": "bash demo/run_mavic.sh abs 90 -20,-30",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797099073.0452673
+}
