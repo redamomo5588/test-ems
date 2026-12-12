@@ -1,0 +1,13 @@
+{
+ "name": "r8radar",
+ "cmd": "python radar.py",
+ "pip": [
+  "requests",
+  "netCDF4",
+  "xradar",
+  "numpy==2.2.6"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797109928.2843368
+}
