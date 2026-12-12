@@ -1,0 +1,17 @@
+{
+ "name": "atmos_rain2",
+ "cmd": "RAIN_ONLY=1 python -I verdict_job.py",
+ "pip": [
+  "itur==0.4.0",
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "pyproj==3.7.1",
+  "astropy==6.1.7",
+  "pytest==8.3.5",
+  "requests==2.32.3",
+  "pypdf==5.1.0"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797077133.164244
+}
