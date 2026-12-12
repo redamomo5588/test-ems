@@ -15,4 +15,12 @@ dihedral 0deg HH                           got  -82.22784  exp   13.95614  FAIL
 dihedral 0deg VH (cross-pol)               got -347.75865  exp       -     info  expect very low
 dihedral 45deg VH (pol conversion)         got  -31.45007  exp   13.95614  FAIL  all power to cross-pol
 dihedral 45deg VV                          got  -31.45674  exp       -     info  expect very low
-5/10 PASS runtime 0.293 s, licensed False
+probe trihedral open+1 windA VV            got  -28.32758  exp    8.67340  FAIL  
+probe trihedral open+1 windB VV            got  -28.32758  exp    8.67340  FAIL  
+probe trihedral open-1 windA VV            got    6.39765  exp    8.67340  FAIL  
+probe trihedral open-1 windB VV            got    6.39765  exp    8.67340  FAIL  
+probe dihedral open+1 windA VV             got  -24.12649  exp   13.95614  FAIL  
+probe dihedral open+1 windB VV             got  -24.12649  exp   13.95614  FAIL  
+probe dihedral open-1 windA VV             got   13.87678  exp   13.95614  PASS  
+probe dihedral open-1 windB VV             got   13.87678  exp   13.95614  PASS  
+7/18 PASS runtime 0.196 s, licensed False
