@@ -1,21 +1,9 @@
 RadarSimCpp: No license file path provided. Running in free tier mode.
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/meshio/stl/_stl.py:40: RuntimeWarning: overflow encountered in scalar multiply
   if 84 + num_triangles * 50 == filesize_bytes:
-plate VV broadside                         got   20.36541  exp   20.48826  PASS  4*pi*A^2/lambda^2
-plate HH broadside                         got   20.36541  exp   20.48826  PASS  4*pi*A^2/lambda^2
-plate VH broadside (cross-pol)             got -722.56766  exp       -     info  expect very low
-plate VV az 1.0 deg                        got   18.59491  exp   18.69067  PASS  PO sinc^2 * cos^2
-plate VV az 2.0 deg                        got   12.00230  exp   11.97964  PASS  PO sinc^2 * cos^2
-plate VV az 4.0 deg                        got    6.99853  exp    7.12608  PASS  PO sinc^2 * cos^2
-trihedral VV on axis                       got    6.39765  exp    8.67340  FAIL  4*pi*L^4/(3*lambda^2)
-trihedral HH on axis                       got    6.50851  exp    8.67340  FAIL  
-trihedral VV on axis density 30            got    6.45316  exp    8.67340  FAIL  convergence
-trihedral VV on axis density 100           got    6.48428  exp    8.67340  FAIL  convergence
-trihedral VV on axis density 300           got    6.50878  exp    8.67340  FAIL  convergence
-trihedral VH on axis (cross-pol)           got  -39.38894  exp       -     info  expect very low
-dihedral 0deg VV                           got   13.87678  exp   13.95614  PASS  8*pi*w^2*h^2/lambda^2
-dihedral 0deg HH                           got   13.98294  exp   13.95614  PASS  
-dihedral 0deg VH (cross-pol)               got -347.75865  exp       -     info  expect very low
-dihedral 45deg VH (pol conversion)         got   13.96012  exp   13.95614  PASS  all power to cross-pol
-dihedral 45deg VV                          got  -31.59315  exp       -     info  expect very low
-8/13 PASS runtime 1.97 s, licensed False
+plate          best conv a^T S b: strong pairs 30, max |err| 2.95856 dB, rms 1.08139 dB, wrong nulls ['D>A', 'A>D', 'C1>C1', 'C2>C2'] | other conv rms 1.08139 dB, wrong nulls 4
+dihedral_0.0   best conv a^T S b: strong pairs 30, max |err| 3.10778 dB, rms 1.13843 dB, wrong nulls ['D>D', 'A>A', 'C1>C2', 'C2>C1'] | other conv rms 1.13843 dB, wrong nulls 4
+dihedral_22.5  best conv a^T S b: strong pairs 30, max |err| 3.03960 dB, rms 1.10557 dB, wrong nulls ['H>A', 'V>D', 'C1>C2', 'C2>C1'] | other conv rms 1.10557 dB, wrong nulls 4
+dihedral_45.0  best conv a^T S b: strong pairs 30, max |err| 3.04818 dB, rms 1.11071 dB, wrong nulls ['D>A', 'A>D', 'C1>C2', 'C2>C1'] | other conv rms 1.11071 dB, wrong nulls 4
+dielectric plate eps_r 4.0: got 10.99758 dBsm, expected |Gamma|^2 sigma 10.94584 dBsm, err +0.05174 dB
+dielectric plate eps_r 10.0: got 14.85161 dBsm, expected |Gamma|^2 sigma 14.79987 dBsm, err +0.05174 dB
