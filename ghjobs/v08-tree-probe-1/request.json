@@ -1,0 +1,8 @@
+{
+ "name": "v08-tree-probe-1",
+ "cmd": "bash probe.sh",
+ "pip": [],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797074462.780122
+}
