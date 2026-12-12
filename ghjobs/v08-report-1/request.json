@@ -1,0 +1,19 @@
+{
+ "name": "v08-report-1",
+ "cmd": "O=$PWD/out; mkdir -p $O/prep; nproc > $O/nproc.txt; cd birddb && cp -r o/. $O/ && SPAN_V08_OUT=$O python3 span_model/make_report_v0_8.py > $O/report_stdout.log 2>&1",
+ "pip": [
+  "numpy==2.5.3",
+  "pandas==3.0.5",
+  "scipy==1.18.1",
+  "scikit-learn==1.9.1",
+  "openpyxl==3.1.5",
+  "et_xmlfile==2.0.0",
+  "joblib==1.6.0",
+  "threadpoolctl==3.7.0",
+  "python-dateutil==2.9.0.post0",
+  "six==1.17.0"
+ ],
+ "python": "3.13",
+ "intel_pin": true,
+ "submitted": 1797088622.3728316
+}
