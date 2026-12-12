@@ -32,8 +32,8 @@ jobs:
           O=$(python -c "import json;print(json.load(open('g0n/request.json'))['outdir'])")
           declare -A CF=([G0.1]=n1/G0.1 [G0.3]=n3/G0.3 [G0.6]=n6/G0.6 [G0.60g]=n60/G0.60 [G0.60d]=n60_decided/G0.60)
           cd /home/claude/wf/g0n_build
-          export OPENBLAS_NUM_THREADS=1   # same as the local evidence environment
-          grep -m1 'model name' /proc/cpuinfo; /home/claude/wf/g0v02/.venv/bin/python -I -c "import numpy;numpy.show_runtime()" 2>&1 | grep -A3 found | tr -d ' \n'; echo
+          export OPENBLAS_NUM_THREADS=1 OPENBLAS_CORETYPE=SkylakeX NPY_DISABLE_CPU_FEATURES=AVX512_SPR   # match local: 1 thread, OpenBLAS SkylakeX kernels, NumPy dispatch up to AVX512_ICL
+          grep -m1 'model name' /proc/cpuinfo; /home/claude/wf/g0v02/.venv/bin/python -I -c "import numpy;numpy.show_runtime()" 2>&1 | tr -d ' \n' | grep -o "'found'.*"; echo
           export G0N_INPUT_ROOT=/home/claude/wf/g0v02/out_g0v0_2 G0N_CKPT=ckpt/f2 G0N_RUN=$R G0N_CONFIG=/home/claude/wf/g0n/out/${CF[$R]}_config.json G0N_SWEEPS=/home/claude/wf/g0n_build/ckpt/f2/$R/sweeps
           sha256sum g0/*.py | sha256sum | cut -c1-16
           set -o pipefail; ( time /home/claude/wf/g0v02/.venv/bin/python -I -B $C ) 2>&1 | tee /tmp/run.log
