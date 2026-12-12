@@ -1,0 +1,13 @@
+{
+ "name": "rain_probe2",
+ "cmd": "python probe2.py",
+ "pip": [
+  "requests==2.32.3",
+  "numpy==2.2.6",
+  "netCDF4==1.7.2",
+  "cftime==1.6.4.post1"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797075701.0680954
+}
