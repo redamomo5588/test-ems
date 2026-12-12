@@ -1,0 +1,1 @@
+{"job": "gate", "tag": "G0.1", "cmd": "tools/chain_evidence2.py 1 near both", "outdir": "chain3", "note": "env gate: must be bit-identical (except runtime_s) to local ckpt/f2/G0.1/chain3 s21_s1_near_* + s22_s1_near"}
