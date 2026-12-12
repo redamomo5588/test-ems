@@ -1,0 +1,11 @@
+{
+ "name": "ins-verify",
+ "cmd": "python verify.py",
+ "pip": [
+  "numpy==2.2.6",
+  "pypdf==5.1.0"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797090497.8512986
+}
