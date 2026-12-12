@@ -1,0 +1,12 @@
+{
+ "name": "mb-recon",
+ "cmd": "python -I recon.py",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "h5py==3.12.1"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797073536.2177236
+}
