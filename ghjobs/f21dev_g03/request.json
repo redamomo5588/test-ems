@@ -1,0 +1,11 @@
+{
+ "name": "f21dev_g03",
+ "cmd": "bash run.sh G0.3 chain noise s27 checks",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797076716.311567
+}
