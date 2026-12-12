@@ -1,0 +1,11 @@
+{
+ "name": "pocoh-v03-ev1",
+ "cmd": "bash tests/run_evidence.sh",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797098822.75907
+}
