@@ -1,0 +1,10 @@
+{
+ "name": "flap03_fetch3",
+ "cmd": "python fetch.py",
+ "pip": [
+  "pypdf==4.3.1"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797095840.620245
+}
