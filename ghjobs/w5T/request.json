@@ -1,0 +1,12 @@
+{
+ "name": "w5T",
+ "cmd": "python tests/test_em04.py --full > out/tests.log 2>&1; python scripts/duet_diag04.py > out/duet.log 2>&1",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "pandas==2.2.3"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797115695.0196128
+}
