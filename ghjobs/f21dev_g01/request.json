@@ -1,0 +1,11 @@
+{
+ "name": "f21dev_g01",
+ "cmd": "bash run.sh G0.1 v01",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797076677.8201594
+}
