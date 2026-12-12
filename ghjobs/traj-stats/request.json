@@ -1,0 +1,12 @@
+{
+ "name": "traj-stats",
+ "cmd": "python -I test_kin.py > out/test_kin.txt; python -I traj_stats.py",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "pyulog==1.2.4"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797077294.01211
+}
