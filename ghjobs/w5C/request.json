@@ -1,0 +1,12 @@
+{
+ "name": "w5C",
+ "cmd": "python scripts/run04.py --set rep --ndraw 8 --tag wetlo --wet lo > out/wetlo.log 2>&1; python scripts/run04.py --set rep --ndraw 8 --tag wethi --wet hi > out/wethi.log 2>&1; python scripts/run04.py --set rep --ndraw 8 --tag gate --gate > out/gate.log 2>&1",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "pandas==2.2.3"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797109816.9535124
+}
