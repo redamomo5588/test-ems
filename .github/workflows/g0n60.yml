@@ -1,0 +1,95 @@
+name: g0n60
+# G0.60g preset (freeze 2) on GitHub (Red 2026-12-12 10:12Z, numerical-equivalence rule). Frozen orchestration tools/g0n_presets2.sh,
+# one job per stage; stage checkpoints pass between jobs AES-encrypted (RUN_KEY); final evidence age-encrypted. Trigger: g0n/g0n60_request.json
+on:
+  push:
+    paths: ['g0n/g0n60_request.json']
+permissions:
+  contents: write
+env:
+  TAG: G0.60g
+jobs:
+  v01:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - &checkout
+        uses: actions/checkout@v4
+      - &py
+        uses: actions/setup-python@v5
+        with: {python-version: '3.12.3'}
+      - &setup
+        name: Setup (pinned venv, frozen tree at original paths, host pinning)
+        env: {RUN_KEY: '${{ secrets.RUN_KEY }}'}
+        run: |
+          sudo mkdir -p /home/claude && sudo chown $USER /home/claude && mkdir -p /home/claude/wf/g0v02
+          python -m venv /home/claude/wf/g0v02/.venv && /home/claude/wf/g0v02/.venv/bin/pip -q install numpy==2.2.6 scipy==1.15.3 pytest==8.3.5
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in g0n/bundle.tar.xz.enc > /tmp/b.tar.xz
+          echo "$(sha256sum /tmp/b.tar.xz | cut -c1-64)" | diff - g0n/bundle.sha256 && tar xJf /tmp/b.tar.xz -C / && rm /tmp/b.tar.xz
+          sudo apt-get install -y -qq age > /dev/null
+          echo "OPENBLAS_NUM_THREADS=1" >> $GITHUB_ENV
+          if grep -qw avx512f /proc/cpuinfo && grep -qw avx512_vbmi2 /proc/cpuinfo && grep -q GenuineIntel /proc/cpuinfo; then
+            echo "OPENBLAS_CORETYPE=SkylakeX" >> $GITHUB_ENV; echo "NPY_DISABLE_CPU_FEATURES=AVX512_SPR" >> $GITHUB_ENV; echo "HOSTCLASS=intel-avx512-pinned" >> $GITHUB_ENV
+          else echo "HOSTCLASS=other" >> $GITHUB_ENV; fi
+          mkdir -p /tmp/meta && { grep -m1 'model name' /proc/cpuinfo; echo; } > /tmp/meta/host_${{ github.job }}.txt
+      - name: Run v01
+        run: |
+          cat /tmp/meta/host_*.txt; echo $HOSTCLASS
+          cd /home/claude/wf/g0n_build && bash tools/g0n_presets2.sh $TAG v01
+          echo "$HOSTCLASS $(grep -m1 'model name' /proc/cpuinfo)" > ckpt/f2/$TAG/logs/host_v01.txt; mv ckpt/f2/$TAG/logs/progress ckpt/f2/$TAG/logs/progress_v01
+      - &pack
+        name: Pack stage checkpoint (encrypted)
+        if: always()
+        env: {RUN_KEY: '${{ secrets.RUN_KEY }}'}
+        run: |
+          cd /home/claude/wf/g0n_build && tar cJf /tmp/st.tar.xz ckpt/f2/$TAG
+          openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:RUN_KEY -in /tmp/st.tar.xz -out /tmp/st_${{ github.job }}${{ matrix.stage }}.enc
+      - &upload
+        uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'st_${{ github.job }}${{ matrix.stage }}', path: '/tmp/st_*.enc', retention-days: 5}
+  stages:
+    needs: v01
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: {stage: [chain, noise, keystone, s27]}
+    steps:
+      - *checkout
+      - *py
+      - *setup
+      - uses: actions/download-artifact@v4
+        with: {name: st_v01, path: /tmp/in}
+      - name: Restore v01 and run stage
+        env: {RUN_KEY: '${{ secrets.RUN_KEY }}'}
+        run: |
+          cd /home/claude/wf/g0n_build && openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in /tmp/in/st_v01.enc | tar xJf -
+          bash tools/g0n_presets2.sh $TAG ${{ matrix.stage }}
+          echo "$HOSTCLASS $(grep -m1 'model name' /proc/cpuinfo)" > ckpt/f2/$TAG/logs/host_${{ matrix.stage }}.txt; mv ckpt/f2/$TAG/logs/progress ckpt/f2/$TAG/logs/progress_${{ matrix.stage }}
+      - *pack
+      - *upload
+  final:
+    needs: stages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - *checkout
+      - *py
+      - *setup
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/in, pattern: 'st_*', merge-multiple: true}
+      - name: Merge stages, run s25 + checks
+        env: {RUN_KEY: '${{ secrets.RUN_KEY }}'}
+        run: |
+          cd /home/claude/wf/g0n_build
+          for f in st_v01 st_stageschain st_stagesnoise st_stageskeystone st_stagess27; do openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in /tmp/in/$f.enc | tar xJf -; done
+          bash tools/g0n_presets2.sh $TAG s25 checks
+          echo "$HOSTCLASS $(grep -m1 'model name' /proc/cpuinfo)" > ckpt/f2/$TAG/logs/host_final.txt
+          tar cJf /tmp/ev.tar.xz ckpt/f2/$TAG && mkdir -p $GITHUB_WORKSPACE/g0n/out60 && age -r "$(cat $GITHUB_WORKSPACE/results_recipient.txt)" -o $GITHUB_WORKSPACE/g0n/out60/evidence.tar.xz.age /tmp/ev.tar.xz
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name fdtd-bot; git config user.email fdtd-bot@users.noreply.github.com
+          git add g0n/out60 && git commit -m "g0n60 results" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
