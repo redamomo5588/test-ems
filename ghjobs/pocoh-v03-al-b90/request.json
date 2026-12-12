@@ -1,0 +1,11 @@
+{
+ "name": "pocoh-v03-al-b90",
+ "cmd": "bash demo/run_mavic.sh al 90",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797099068.0307202
+}
