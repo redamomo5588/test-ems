@@ -1,0 +1,12 @@
+{
+ "name": "pocoh-v02-ev2",
+ "cmd": "bash tests/run_v02only.sh",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "pytest==8.3.5"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797093444.0464144
+}
