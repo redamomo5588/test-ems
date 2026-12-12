@@ -83,6 +83,27 @@ record('dihedral 0deg HH', rcs_db(d0, 0, 90, H)[0], sd, 1.0, '')
 record('dihedral 0deg VH (cross-pol)', rcs_db(d0, 0, 90, V, H)[0], None, None, 'expect very low')
 record('dihedral 45deg VH (pol conversion)', rcs_db(d45, 0, 90, V, H)[0], sd, 1.0, 'all power to cross-pol')
 record('dihedral 45deg VV', rcs_db(d45, 0, 90, V)[0], None, None, 'expect very low')
+
+# 4. Convention probe: corner opening direction (+/-) and face winding (in/out) for trihedral and dihedral
+def flip(tris): return [(a, c, b) for a, b, c in tris]
+def neg(tris): return [tuple(tuple(-np.asarray(v, float)) for v in t) for t in tris]
+base_t = [(o, ex, ey), (o, ey, ez), (o, ez, ex)]
+for sgn in (1, -1):
+    for wind in ('A', 'B'):
+        tt = base_t if sgn == 1 else neg(base_t)
+        tt = tt if wind == 'A' else flip(tt)
+        m = stl(os.path.join(HERE, f'tri_{sgn}_{wind}.stl'), tt)
+        record(f'probe trihedral open{sgn:+d} wind{wind} VV', rcs_db(m, 45, th_ax, V)[0], st, 1.0, '')
+pq = lambda rot: None
+for sgn in (1, -1):
+    for wind in ('A', 'B'):
+        p = [(-z * w / 2), (z * w / 2), (u1 * h + z * w / 2), (u1 * h - z * w / 2)]
+        q = [(-z * w / 2), (u2 * h - z * w / 2), (u2 * h + z * w / 2), (z * w / 2)]
+        tt = [tuple(tuple(v) for v in t) for t in quad(*[tuple(x) for x in p]) + quad(*[tuple(x) for x in q])]
+        tt = tt if sgn == 1 else neg(tt)
+        tt = tt if wind == 'A' else flip(tt)
+        m = stl(os.path.join(HERE, f'dih_{sgn}_{wind}.stl'), tt)
+        record(f'probe dihedral open{sgn:+d} wind{wind} VV', rcs_db(m, 0, 90, V)[0], sd, 1.0, '')
 OUT['runtime_s'] = round(time.time() - t0, 3)
 n = [t['pass'] for t in OUT['tests'] if t['pass'] is not None]
 OUT['summary'] = f'{sum(n)}/{len(n)} PASS'
