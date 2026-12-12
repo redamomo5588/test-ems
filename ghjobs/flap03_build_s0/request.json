@@ -1,0 +1,13 @@
+{
+ "name": "flap03_build_s0",
+ "cmd": "python scripts/corr_v03.py > out/corr_stdout.txt && python -m pytest -q tests/test_v03.py > out/tests_result.txt 2>&1; python scripts/build_v03.py 0 4 > out/build_s0.log 2>&1",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "pandas==2.2.3",
+  "pytest==8.3.5"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797095818.2282543
+}
