@@ -1,0 +1,12 @@
+{
+ "name": "flap031_kin",
+ "cmd": "mkdir -p out; python scripts/nudds_appx_v031.py > out/appx_log.txt 2>&1 && python scripts/build_v031.py > out/build_log.txt 2>&1; rm -rf v03",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "pandas==2.2.3"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797103140.5762932
+}
