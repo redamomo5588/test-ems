@@ -1,0 +1,11 @@
+{
+ "name": "pocoh-v03-o3diag",
+ "cmd": "python -u tests/o3_diag.py",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797099162.0953858
+}
