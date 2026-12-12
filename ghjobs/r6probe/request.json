@@ -1,0 +1,13 @@
+{
+ "name": "r6probe",
+ "cmd": "python p6probe.py",
+ "pip": [
+  "requests",
+  "netCDF4",
+  "pypdf",
+  "numpy==2.2.6"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797108027.611617
+}
