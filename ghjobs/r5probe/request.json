@@ -1,0 +1,13 @@
+{
+ "name": "r5probe",
+ "cmd": "python p5probe.py",
+ "pip": [
+  "requests",
+  "netCDF4",
+  "pypdf",
+  "numpy==2.2.6"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797107797.974884
+}
