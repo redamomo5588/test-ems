@@ -1,0 +1,10 @@
+{
+ "name": "r9knmi",
+ "cmd": "python k.py",
+ "pip": [
+  "requests"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797111940.0408654
+}
