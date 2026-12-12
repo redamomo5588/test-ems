@@ -1,0 +1,11 @@
+{
+ "name": "rain_lit2",
+ "cmd": "python lit2.py",
+ "pip": [
+  "requests==2.32.3",
+  "pypdf==5.1.0"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797076404.9835057
+}
