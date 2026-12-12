@@ -1,0 +1,10 @@
+{
+ "name": "flap031_mix",
+ "cmd": "mkdir -p out; python classmix_v031.py inputs > out/mix_log.txt 2>&1; cp out/../out/classmix_v031.* out/ 2>/dev/null; true",
+ "pip": [
+  "numpy==2.2.6"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797103620.2728612
+}
