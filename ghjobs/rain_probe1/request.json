@@ -1,0 +1,10 @@
+{
+ "name": "rain_probe1",
+ "cmd": "python probe1.py",
+ "pip": [
+  "requests==2.32.3"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797075480.1035962
+}
