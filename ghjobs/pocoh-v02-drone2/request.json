@@ -1,0 +1,11 @@
+{
+ "name": "pocoh-v02-drone2",
+ "cmd": "bash demo/run_drone.sh",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797093999.1880157
+}
