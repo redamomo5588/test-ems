@@ -1,0 +1,11 @@
+{
+ "name": "idra-probe4",
+ "cmd": "python idra_probe2.py",
+ "pip": [
+  "numpy==2.2.6",
+  "netCDF4"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797111129.2080963
+}
