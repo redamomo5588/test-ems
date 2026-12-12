@@ -1,0 +1,11 @@
+{
+ "name": "f21_s28_gas3",
+ "cmd": "bash run.sh",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797085944.245522
+}
