@@ -1,0 +1,13 @@
+{
+ "name": "rain_tripex1",
+ "cmd": "python tripex1.py",
+ "pip": [
+  "numpy==2.2.6",
+  "requests==2.32.3",
+  "netCDF4==1.7.2",
+  "cftime==1.6.4.post1"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797076883.6996377
+}
