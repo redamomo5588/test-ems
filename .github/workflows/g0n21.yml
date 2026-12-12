@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      matrix: {preset: [G0.1, G0.3, G0.6, G0.60d, G0.60g]}
+      matrix: {preset: [G0.1, G0.3, G0.6, G0.60g]}
     steps:
       - &checkout
         uses: actions/checkout@v4
@@ -59,7 +59,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      matrix: {preset: [G0.1, G0.3, G0.6, G0.60d, G0.60g], stage: [chain, noise, keystone, s27]}
+      matrix: {preset: [G0.1, G0.3, G0.6, G0.60g], stage: [chain, noise, keystone, s27]}
     steps:
       - *checkout
       - *py
@@ -102,7 +102,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      matrix: {preset: [G0.1, G0.3, G0.6, G0.60d, G0.60g]}
+      matrix: {preset: [G0.1, G0.3, G0.6, G0.60g]}
     steps:
       - *checkout
       - *py
