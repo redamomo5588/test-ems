@@ -1,0 +1,12 @@
+{
+ "name": "mb-tsms3",
+ "cmd": "python -I tsms/tsms_v3.py",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "h5py==3.12.1"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797089230.810584
+}
