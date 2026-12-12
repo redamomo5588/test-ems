@@ -1,0 +1,50 @@
+name: ghjob
+# Generic compute job: agents write/vet code locally, every calculation runs here. Input bundle AES-256 encrypted (RUN_KEY),
+# outputs age-encrypted to the off-GitHub key. Trigger: push of ghjobs/<name>/request.json
+#   {"name": "...", "cmd": "bash run.sh", "pip": ["numpy==2.2.6", ...], "python": "3.12.3", "timeout_min": 300, "intel_pin": true}
+on:
+  push:
+    paths: ['ghjobs/*/request.json']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - name: Which job
+        id: j
+        run: |
+          N=$(git diff --name-only HEAD~1 HEAD | grep -E '^ghjobs/[^/]+/request.json$' | head -1 | cut -d/ -f2)
+          [ -n "$N" ] || { echo "no request changed"; exit 1; }
+          echo "name=$N" >> $GITHUB_OUTPUT
+          echo "py=$(python3 -c "import json;print(json.load(open('ghjobs/$N/request.json')).get('python','3.12.3'))")" >> $GITHUB_OUTPUT
+      - uses: actions/setup-python@v5
+        with: {python-version: '${{ steps.j.outputs.py }}'}
+      - name: Setup
+        env: {RUN_KEY: '${{ secrets.RUN_KEY }}'}
+        run: |
+          N=${{ steps.j.outputs.name }}; R=ghjobs/$N/request.json
+          python -m venv /tmp/venv && /tmp/venv/bin/pip -q install $(python -c "import json;print(' '.join(json.load(open('$R')).get('pip',[])))")
+          mkdir -p /tmp/work && openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in ghjobs/$N/bundle.tar.xz.enc > /tmp/b.tar.xz
+          echo "$(sha256sum /tmp/b.tar.xz | cut -c1-64)" | diff - ghjobs/$N/bundle.sha256 && tar xJf /tmp/b.tar.xz -C /tmp/work && rm /tmp/b.tar.xz
+          sudo apt-get install -y -qq age > /dev/null
+          echo "OPENBLAS_NUM_THREADS=1" >> $GITHUB_ENV
+          if [ "$(python -c "import json;print(json.load(open('$R')).get('intel_pin',True))")" = True ] && grep -qw avx512f /proc/cpuinfo && grep -qw avx512_vbmi2 /proc/cpuinfo && grep -q GenuineIntel /proc/cpuinfo; then
+            echo "OPENBLAS_CORETYPE=SkylakeX" >> $GITHUB_ENV; echo "NPY_DISABLE_CPU_FEATURES=AVX512_SPR" >> $GITHUB_ENV; fi
+      - name: Run
+        run: |
+          N=${{ steps.j.outputs.name }}; C=$(python -c "import json;print(json.load(open('ghjobs/$N/request.json'))['cmd'])")
+          cd /tmp/work && mkdir -p out && { grep -m1 'model name' /proc/cpuinfo; /tmp/venv/bin/python -V; /tmp/venv/bin/pip freeze; env | grep -E 'OPENBLAS|NPY_' ; } > out/_env.txt
+          export PATH=/tmp/venv/bin:$PATH; set -o pipefail; ( time bash -c "$C" ) 2>&1 | tee out/_run.log
+      - name: Return (encrypted)
+        if: always()
+        run: |
+          N=${{ steps.j.outputs.name }}; cd /tmp/work && tar cJf /tmp/o.tar.xz out
+          age -r "$(cat $GITHUB_WORKSPACE/results_recipient.txt)" -o $GITHUB_WORKSPACE/ghjobs/$N/out.tar.xz.age /tmp/o.tar.xz
+          cd $GITHUB_WORKSPACE && echo "${{ job.status }} $(date -u +%FT%TZ)" > ghjobs/$N/status.txt
+          git config user.name fdtd-bot; git config user.email fdtd-bot@users.noreply.github.com
+          git add ghjobs/$N/out.tar.xz.age ghjobs/$N/status.txt && git commit -m "ghjob $N done" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
