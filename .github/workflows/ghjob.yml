@@ -35,6 +35,7 @@ jobs:
           if [ "$(python -c "import json;print(json.load(open('$R')).get('intel_pin',True))")" = True ] && grep -qw avx512f /proc/cpuinfo && grep -qw avx512_vbmi2 /proc/cpuinfo && grep -q GenuineIntel /proc/cpuinfo; then
             echo "OPENBLAS_CORETYPE=SkylakeX" >> $GITHUB_ENV; echo "NPY_DISABLE_CPU_FEATURES=AVX512_SPR" >> $GITHUB_ENV; fi
       - name: Run
+        env: {KNMI_API_KEY: '${{ secrets.KNMI }}'}
         run: |
           N=${{ steps.j.outputs.name }}; C=$(python -c "import json;print(json.load(open('ghjobs/$N/request.json'))['cmd'])")
           cd /tmp/work && mkdir -p out && { grep -m1 'model name' /proc/cpuinfo; /tmp/venv/bin/python -V; /tmp/venv/bin/pip freeze; env | grep -E 'OPENBLAS|NPY_' ; } > out/_env.txt
