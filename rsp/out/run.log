@@ -23,4 +23,4 @@ probe dihedral open+1 windA VV             got  -24.12649  exp   13.95614  FAIL
 probe dihedral open+1 windB VV             got  -24.12649  exp   13.95614  FAIL  
 probe dihedral open-1 windA VV             got   13.87678  exp   13.95614  PASS  
 probe dihedral open-1 windB VV             got   13.87678  exp   13.95614  PASS  
-7/18 PASS runtime 0.196 s, licensed False
+7/18 PASS runtime 0.126 s, licensed False
