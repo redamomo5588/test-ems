@@ -1,0 +1,12 @@
+{
+ "name": "f21_p676grid",
+ "cmd": "bash run.sh",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "itur==0.4.0"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797074465.9416249
+}
