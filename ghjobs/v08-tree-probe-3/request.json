@@ -1,0 +1,10 @@
+{
+ "name": "v08-tree-probe-3",
+ "cmd": "bash probe.sh",
+ "pip": [
+  "numpy==2.2.6"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797074895.6978705
+}
