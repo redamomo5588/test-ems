@@ -1,0 +1,12 @@
+{
+ "name": "mb-saab2",
+ "cmd": "python -I saab/saab_run.py",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "h5py==3.12.1"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797086146.1604729
+}
