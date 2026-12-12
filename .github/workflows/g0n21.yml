@@ -1,0 +1,133 @@
+name: g0n21
+# G0.N freeze 2.1 evidence (brief G0N_BUILD_BRIEF_freeze2_1.md sec. 4; FREEZE_G0N_2_1.json + amendments) on GitHub, all five presets.
+# Modelled on g0n60.yml: frozen orchestration tools/g0n_presets21.sh (ckpt base ckpt/f21, tags unchanged), one job per (preset, stage);
+# stage checkpoints pass between jobs AES-encrypted (RUN_KEY); final evidence age-encrypted per preset. G0.60g S25 split per
+# (seed, generated mode) (F21-15: projected 155.38139 min per job on Intel Xeon 6975P-C). Trigger: g0n/g0n21_request.json.
+# Bundle (expected names): g0n/bundle21.tar.xz.enc (AES-256-CBC, pbkdf2 600000, RUN_KEY) and g0n/bundle21.sha256 (sha256 of the
+# unencrypted tar.xz, first 64 characters), built by main from GH_BUNDLE_LIST.txt (absolute paths, tar extracted at /).
+# Freeze: FREEZE_G0N_2_1.json + amendments 1-3 (code ba305503...), verified on every runner. G0.60d on GitHub: new freeze lineage (matrix sec. 19 rule).
+on:
+  push:
+    paths: ['g0n/g0n21_request.json']
+permissions:
+  contents: write
+jobs:
+  v01:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: {preset: [G0.1, G0.3, G0.6, G0.60d, G0.60g]}
+    steps:
+      - &checkout
+        uses: actions/checkout@v4
+      - &py
+        uses: actions/setup-python@v5
+        with: {python-version: '3.12.3'}
+      - &setup
+        name: Setup (pinned venv, frozen trees at original paths, host pinning)
+        env: {RUN_KEY: '${{ secrets.RUN_KEY }}'}
+        run: |
+          sudo mkdir -p /home/claude && sudo chown $USER /home/claude && mkdir -p /home/claude/wf/g0v02
+          python -m venv /home/claude/wf/g0v02/.venv && /home/claude/wf/g0v02/.venv/bin/pip -q install numpy==2.2.6 scipy==1.15.3 pytest==8.3.5
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in g0n/bundle21.tar.xz.enc > /tmp/b.tar.xz
+          echo "$(sha256sum /tmp/b.tar.xz | cut -c1-64)" | diff - g0n/bundle21.sha256 && tar xJf /tmp/b.tar.xz -C / && rm /tmp/b.tar.xz
+          sudo apt-get install -y -qq age > /dev/null
+          echo "OPENBLAS_NUM_THREADS=1" >> $GITHUB_ENV
+          if grep -qw avx512f /proc/cpuinfo && grep -qw avx512_vbmi2 /proc/cpuinfo && grep -q GenuineIntel /proc/cpuinfo; then
+            echo "OPENBLAS_CORETYPE=SkylakeX" >> $GITHUB_ENV; echo "NPY_DISABLE_CPU_FEATURES=AVX512_SPR" >> $GITHUB_ENV; echo "HOSTCLASS=intel-avx512-pinned" >> $GITHUB_ENV
+          else echo "HOSTCLASS=other" >> $GITHUB_ENV; fi
+          cd /home/claude/wf/g0n_build_f21 && /home/claude/wf/g0v02/.venv/bin/python -I -B -c "import json, hashlib; f = json.load(open('FREEZE_G0N_2_1.json')); F = dict(f['files']); [F.update(a.get('sha256', {})) for a in f['amendments']]; bad = [k for k, v in F.items() if hashlib.sha256(open(k, 'rb').read()).hexdigest() != v]; assert not bad, bad; print('freeze 2.1 + amendments verified', len(F))"
+      - name: Run v01
+        run: |
+          cd /home/claude/wf/g0n_build_f21 && bash tools/g0n_presets21.sh ${{ matrix.preset }} v01
+          echo "$HOSTCLASS $(grep -m1 'model name' /proc/cpuinfo)" > ckpt/f21/${{ matrix.preset }}/logs/host_v01.txt; mv ckpt/f21/${{ matrix.preset }}/logs/progress ckpt/f21/${{ matrix.preset }}/logs/progress_v01
+      - &pack
+        name: Pack stage checkpoint (encrypted)
+        if: always()
+        env: {RUN_KEY: '${{ secrets.RUN_KEY }}'}
+        run: |
+          cd /home/claude/wf/g0n_build_f21 && tar cJf /tmp/st.tar.xz ckpt/f21/${{ matrix.preset }}
+          openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:RUN_KEY -in /tmp/st.tar.xz -out /tmp/st_${{ matrix.preset }}_${{ github.job }}${{ matrix.stage }}${{ matrix.si }}${{ matrix.mode }}.enc
+      - &upload
+        uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'st_${{ matrix.preset }}_${{ github.job }}${{ matrix.stage }}${{ matrix.si }}${{ matrix.mode }}', path: '/tmp/st_*.enc', retention-days: 5}
+  stages:
+    needs: v01
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: {preset: [G0.1, G0.3, G0.6, G0.60d, G0.60g], stage: [chain, noise, keystone, s27]}
+    steps:
+      - *checkout
+      - *py
+      - *setup
+      - &getv01
+        uses: actions/download-artifact@v4
+        with: {name: 'st_${{ matrix.preset }}_v01', path: /tmp/in}
+      - name: Restore v01 and run stage
+        env: {RUN_KEY: '${{ secrets.RUN_KEY }}'}
+        run: |
+          cd /home/claude/wf/g0n_build_f21 && openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in /tmp/in/st_${{ matrix.preset }}_v01.enc | tar xJf -
+          bash tools/g0n_presets21.sh ${{ matrix.preset }} ${{ matrix.stage }}
+          echo "$HOSTCLASS $(grep -m1 'model name' /proc/cpuinfo)" > ckpt/f21/${{ matrix.preset }}/logs/host_${{ matrix.stage }}.txt; mv ckpt/f21/${{ matrix.preset }}/logs/progress ckpt/f21/${{ matrix.preset }}/logs/progress_${{ matrix.stage }}
+      - *pack
+      - *upload
+  s25split:
+    needs: v01
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix: {preset: [G0.60g], si: [1, 2], mode: [mode2, mode3, mode4]}
+    steps:
+      - *checkout
+      - *py
+      - *setup
+      - *getv01
+      - name: Restore v01 and run one S25 (seed, generated mode) (F21-15)
+        env: {RUN_KEY: '${{ secrets.RUN_KEY }}', S25_SI: '${{ matrix.si }}', S25_MODE: '${{ matrix.mode }}'}
+        run: |
+          cd /home/claude/wf/g0n_build_f21 && openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in /tmp/in/st_${{ matrix.preset }}_v01.enc | tar xJf -
+          bash tools/g0n_presets21.sh ${{ matrix.preset }} s25split
+          echo "$HOSTCLASS $(grep -m1 'model name' /proc/cpuinfo)" > ckpt/f21/${{ matrix.preset }}/logs/host_s25_${{ matrix.si }}_${{ matrix.mode }}.txt; mv ckpt/f21/${{ matrix.preset }}/logs/progress ckpt/f21/${{ matrix.preset }}/logs/progress_s25_${{ matrix.si }}_${{ matrix.mode }}
+      - *pack
+      - *upload
+  final:
+    needs: [stages, s25split]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: {preset: [G0.1, G0.3, G0.6, G0.60d, G0.60g]}
+    steps:
+      - *checkout
+      - *py
+      - *setup
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/in, pattern: 'st_${{ matrix.preset }}_*', merge-multiple: true}
+      - name: Merge stages, run s25 (G0.1 .. G0.60d) + checks
+        env: {RUN_KEY: '${{ secrets.RUN_KEY }}'}
+        run: |
+          cd /home/claude/wf/g0n_build_f21
+          for f in /tmp/in/st_${{ matrix.preset }}_v01.enc /tmp/in/st_${{ matrix.preset }}_stages*.enc /tmp/in/st_${{ matrix.preset }}_s25split*.enc; do [ -f "$f" ] && openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in $f | tar xJf -; done
+          if [ "${{ matrix.preset }}" = G0.60g ]; then bash tools/g0n_presets21.sh ${{ matrix.preset }} checks; else bash tools/g0n_presets21.sh ${{ matrix.preset }} s25 checks; fi
+          echo "$HOSTCLASS $(grep -m1 'model name' /proc/cpuinfo)" > ckpt/f21/${{ matrix.preset }}/logs/host_final.txt
+          tar cJf /tmp/ev.tar.xz ckpt/f21/${{ matrix.preset }} && mkdir -p $GITHUB_WORKSPACE/g0n/out21 && age -r "$(cat $GITHUB_WORKSPACE/results_recipient.txt)" -o $GITHUB_WORKSPACE/g0n/out21/evidence_${{ matrix.preset }}.tar.xz.age /tmp/ev.tar.xz
+      - uses: actions/upload-artifact@v4
+        with: {name: 'ev_${{ matrix.preset }}', path: 'g0n/out21/*.age', retention-days: 5}
+  commit:
+    needs: final
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - *checkout
+      - uses: actions/download-artifact@v4
+        with: {path: g0n/out21, pattern: 'ev_*', merge-multiple: true}
+      - run: |
+          git config user.name fdtd-bot; git config user.email fdtd-bot@users.noreply.github.com
+          git add g0n/out21 && git commit -m "g0n21 results" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
