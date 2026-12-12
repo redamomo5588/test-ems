@@ -1,0 +1,12 @@
+{
+ "name": "wf04a",
+ "cmd": "python tests/test_em04.py --full > out/tests.log 2>&1; python scripts/mie_check04.py > out/mie.log 2>&1; python scripts/run04.py --set rep --ndraw 32 --tag rep --ts > out/rep.log 2>&1; nproc >> out/rep.log",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "pandas==2.2.3"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797106230.6503398
+}
