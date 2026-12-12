@@ -1,0 +1,11 @@
+{
+ "name": "r13idra",
+ "cmd": "python idrazr.py",
+ "pip": [
+  "netCDF4",
+  "numpy==2.2.6"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797114910.450265
+}
