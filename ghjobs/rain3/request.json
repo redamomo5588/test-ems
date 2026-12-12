@@ -1,0 +1,10 @@
+{
+ "name": "rain3",
+ "cmd": "python3 rain3.py",
+ "pip": [
+  "xradar netCDF4 h5py requests pypdf"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797105751.1720777
+}
