@@ -1,0 +1,12 @@
+{
+ "name": "wf04e",
+ "cmd": "python scripts/run04.py --set all --nshard 200 --shard 0 --ndraw 8 --tag probe --budget_s 1500 > out/probe.log 2>&1; nproc >> out/probe.log",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "pandas==2.2.3"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797106292.79385
+}
