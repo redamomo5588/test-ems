@@ -1,0 +1,13 @@
+{
+ "name": "v07-report-2",
+ "cmd": "mkdir -p out && cp -r o/. out/ && SPAN_V07_OUT=$PWD/out python3 span_model/make_report_v0_7.py > out/report_stdout.log 2>&1",
+ "pip": [
+  "numpy==2.5.3",
+  "pandas==3.0.5",
+  "python-dateutil==2.9.0.post0",
+  "six==1.17.0"
+ ],
+ "python": "3.13",
+ "intel_pin": true,
+ "submitted": 1797073887.6096122
+}
