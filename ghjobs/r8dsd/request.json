@@ -1,0 +1,12 @@
+{
+ "name": "r8dsd",
+ "cmd": "python dsd.py",
+ "pip": [
+  "requests",
+  "netCDF4",
+  "numpy==2.2.6"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797109713.227222
+}
