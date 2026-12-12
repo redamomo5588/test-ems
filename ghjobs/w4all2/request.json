@@ -1,0 +1,12 @@
+{
+ "name": "w4all2",
+ "cmd": "python scripts/run04.py --set all --nshard 6 --shard 2 --ndraw 4 --tag all --budget_s 20400 > out/all2.log 2>&1",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "pandas==2.2.3"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797108100.660537
+}
