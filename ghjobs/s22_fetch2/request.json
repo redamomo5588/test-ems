@@ -1,0 +1,11 @@
+{
+ "name": "s22_fetch2",
+ "cmd": "python fetch2.py",
+ "pip": [
+  "requests==2.32.3",
+  "pypdf==5.1.0"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797077375.7642872
+}
