@@ -1,0 +1,10 @@
+{
+ "name": "rw02",
+ "cmd": "python rain_wind_v02_job.py",
+ "pip": [
+  "numpy==2.2.6 scipy==1.15.3 pytest==8.3.5 requests pypdf==4.3.1"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797090176.6777575
+}
