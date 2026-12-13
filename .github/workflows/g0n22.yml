@@ -24,7 +24,7 @@ jobs:
           python -m venv /home/claude/wf/g0v02/.venv && /home/claude/wf/g0v02/.venv/bin/pip -q install numpy==2.2.6 scipy==1.15.3 pytest==8.3.5
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in ghjobs/$J/bundle.tar.xz.enc > /tmp/b.tar.xz
           echo "$(sha256sum /tmp/b.tar.xz | cut -c1-64)" | diff - ghjobs/$J/bundle.sha256 && mkdir -p /tmp/work && tar xJf /tmp/b.tar.xz -C /tmp/work && rm /tmp/b.tar.xz
-          cp -a /tmp/work/fs/home/claude/wf/. /home/claude/wf/ && rm -rf /tmp/work
+          cp -a /tmp/work/fs/home/claude/wf/. /home/claude/wf/ && (chmod -R u+w /tmp/work; rm -rf /tmp/work || true)
           sudo apt-get install -y -qq age > /dev/null
           echo "OPENBLAS_NUM_THREADS=1" >> $GITHUB_ENV
           if grep -qw avx512f /proc/cpuinfo && grep -qw avx512_vbmi2 /proc/cpuinfo && grep -q GenuineIntel /proc/cpuinfo; then
