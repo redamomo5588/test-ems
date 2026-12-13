@@ -1,0 +1,11 @@
+{
+ "name": "f22ev_60g_s25_1_mode3",
+ "cmd": "bash run.sh G0.60g s25split 1 mode3",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797177622.9879773
+}
