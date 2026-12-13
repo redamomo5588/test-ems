@@ -1,0 +1,50 @@
+name: g0n22
+# G0.N freeze 2.2: G0.60g v01 stage through the proven g0n21.yml setup (coordinator 2026-12-13: v01 failed 3x through ghjob.yml).
+# Same setup as g0n21.yml (venv at /home/claude/wf/g0v02/.venv, tree restored at its absolute paths, host pinning, freeze verified);
+# bundle = the ghjob bundle of job f22ev_G060g_v01b (staging of tools/gh22_stage.sh + ITERATIONS.md, RUN_KEY); output age-encrypted
+# into ghjobs/<job>/out.tar.xz.age so tools/ghjob.py fetch reads it. Trigger: g0n/g0n22_request.json {"job": ..., "stage": ...}.
+on:
+  push:
+    paths: ['g0n/g0n22_request.json']
+permissions:
+  contents: write
+jobs:
+  v01:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12.3'}
+      - name: Setup (pinned venv, frozen tree at original paths, host pinning) = g0n21.yml
+        env: {RUN_KEY: '${{ secrets.RUN_KEY }}'}
+        run: |
+          J=$(python -c "import json;print(json.load(open('g0n/g0n22_request.json'))['bundle_job'])")
+          sudo mkdir -p /home/claude && sudo chown $USER /home/claude && mkdir -p /home/claude/wf/g0v02
+          python -m venv /home/claude/wf/g0v02/.venv && /home/claude/wf/g0v02/.venv/bin/pip -q install numpy==2.2.6 scipy==1.15.3 pytest==8.3.5
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in ghjobs/$J/bundle.tar.xz.enc > /tmp/b.tar.xz
+          echo "$(sha256sum /tmp/b.tar.xz | cut -c1-64)" | diff - ghjobs/$J/bundle.sha256 && mkdir -p /tmp/work && tar xJf /tmp/b.tar.xz -C /tmp/work && rm /tmp/b.tar.xz
+          cp -a /tmp/work/fs/home/claude/wf/. /home/claude/wf/ && rm -rf /tmp/work
+          sudo apt-get install -y -qq age > /dev/null
+          echo "OPENBLAS_NUM_THREADS=1" >> $GITHUB_ENV
+          if grep -qw avx512f /proc/cpuinfo && grep -qw avx512_vbmi2 /proc/cpuinfo && grep -q GenuineIntel /proc/cpuinfo; then
+            echo "OPENBLAS_CORETYPE=SkylakeX" >> $GITHUB_ENV; echo "NPY_DISABLE_CPU_FEATURES=AVX512_SPR" >> $GITHUB_ENV; echo "HOSTCLASS=intel-avx512-pinned" >> $GITHUB_ENV
+          else echo "HOSTCLASS=other" >> $GITHUB_ENV; fi
+          cd /home/claude/wf/g0n_build_f22 && /home/claude/wf/g0v02/.venv/bin/python -I -B -c "import json, hashlib; f = json.load(open('FREEZE_G0N_2_2.json')); bad = [k for k, v in f['files'].items() if hashlib.sha256(open(k, 'rb').read()).hexdigest() != v]; assert not bad, bad; print('freeze 2.2 verified', len(f['files']))"
+          df -h / ; free -m
+      - name: Run stage
+        run: |
+          ST=$(python -c "import json;print(json.load(open('g0n/g0n22_request.json'))['stage'])")
+          cd /home/claude/wf/g0n_build_f22 && bash tools/g0n_presets22.sh G0.60g $ST
+          echo "$HOSTCLASS $(grep -m1 'model name' /proc/cpuinfo)" > ckpt/f22/G0.60g/logs/host_g0n22_$ST.txt; df -h / > ckpt/f22/G0.60g/logs/df_g0n22_$ST.txt; free -m >> ckpt/f22/G0.60g/logs/df_g0n22_$ST.txt
+      - name: Return (encrypted, ghjob layout)
+        if: always()
+        run: |
+          J=$(python -c "import json;print(json.load(open('g0n/g0n22_request.json'))['job'])")
+          mkdir -p /tmp/o/out && cd /home/claude/wf/g0n_build_f22/ckpt/f22/G0.60g && tar cf - --exclude=./sweeps . | tar xf - -C /tmp/o/out
+          cd /tmp/o && tar cJf /tmp/o.tar.xz out && mkdir -p $GITHUB_WORKSPACE/ghjobs/$J
+          age -r "$(cat $GITHUB_WORKSPACE/results_recipient.txt)" -o $GITHUB_WORKSPACE/ghjobs/$J/out.tar.xz.age /tmp/o.tar.xz
+          cd $GITHUB_WORKSPACE && echo "${{ job.status }} $(date -u +%FT%TZ)" > ghjobs/$J/status.txt
+          git config user.name fdtd-bot; git config user.email fdtd-bot@users.noreply.github.com
+          git add ghjobs/$J/out.tar.xz.age ghjobs/$J/status.txt && git commit -m "g0n22 $J done" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
