@@ -1,0 +1,48 @@
+name: g0n22s11
+# G0.N freeze 2.2b: G0.60d S11 one sequence per job (Red GO 2026-12-13), g0n22.yml setup + 16 GB swap. Bundle = ghjob bundle of
+# job f22b_s11_bundle (staging + s11.sh). Output per sequence age-encrypted into ghjobs/f22b_s11_<seq>/out.tar.xz.age (ghjob layout).
+on:
+  push:
+    paths: ['g0n/g0n22s11_request.json']
+permissions:
+  contents: write
+jobs:
+  s11:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [family_birds_clutter, family_clear_drones, family_dense_busy, family_dense_typical, family_dense_worst, family_drfm, family_lowalt_multipath, family_mixed_air, family_noise_jam, family_rain, family_urban_ground, family_wooded_helo, stress_a, stress_b1, stress_b2, stress_c, stress_d, stress_e, stress_f]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12.3'}
+      - name: Swap 16 GB
+        run: |
+          sudo swapoff -a || true; sudo fallocate -l 16G /swapfile16 && sudo chmod 600 /swapfile16 && sudo mkswap /swapfile16 && sudo swapon /swapfile16; free -m
+      - name: Setup (g0n22 setup)
+        env: {RUN_KEY: '${{ secrets.RUN_KEY }}'}
+        run: |
+          J=$(python -c "import json;print(json.load(open('g0n/g0n22s11_request.json'))['bundle_job'])")
+          sudo mkdir -p /home/claude && sudo chown $USER /home/claude && mkdir -p /home/claude/wf/g0v02
+          python -m venv /home/claude/wf/g0v02/.venv && /home/claude/wf/g0v02/.venv/bin/pip -q install numpy==2.2.6 scipy==1.15.3
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in ghjobs/$J/bundle.tar.xz.enc > /tmp/b.tar.xz
+          echo "$(sha256sum /tmp/b.tar.xz | cut -c1-64)" | diff - ghjobs/$J/bundle.sha256 && mkdir -p /tmp/work && tar xJf /tmp/b.tar.xz -C /tmp/work && rm /tmp/b.tar.xz
+          sudo apt-get install -y -qq age time > /dev/null
+          echo "OPENBLAS_NUM_THREADS=1" >> $GITHUB_ENV
+          if grep -qw avx512f /proc/cpuinfo && grep -qw avx512_vbmi2 /proc/cpuinfo && grep -q GenuineIntel /proc/cpuinfo; then
+            echo "OPENBLAS_CORETYPE=SkylakeX" >> $GITHUB_ENV; echo "NPY_DISABLE_CPU_FEATURES=AVX512_SPR" >> $GITHUB_ENV; fi
+      - name: Run S11 sequence
+        run: |
+          mkdir -p /tmp/o/out && cd /tmp/work && bash s11.sh ${{ matrix.seq }} /tmp/o/out
+      - name: Return (encrypted, ghjob layout)
+        if: always()
+        run: |
+          J=f22b_s11_${{ matrix.seq }}; mkdir -p /tmp/o/out; dmesg 2>/dev/null | grep -i -E 'killed process|out of memory' | tail -5 > /tmp/o/out/oom_dmesg.txt || true
+          cd /tmp/o && tar cJf /tmp/o.tar.xz out && mkdir -p $GITHUB_WORKSPACE/ghjobs/$J
+          age -r "$(cat $GITHUB_WORKSPACE/results_recipient.txt)" -o $GITHUB_WORKSPACE/ghjobs/$J/out.tar.xz.age /tmp/o.tar.xz
+          cd $GITHUB_WORKSPACE && echo "${{ job.status }} $(date -u +%FT%TZ)" > ghjobs/$J/status.txt
+          git config user.name fdtd-bot; git config user.email fdtd-bot@users.noreply.github.com
+          git add ghjobs/$J/out.tar.xz.age ghjobs/$J/status.txt && git commit -m "g0n22s11 $J done" || exit 0
+          for i in $(seq 1 12); do git pull -q --rebase origin main && git push -q && break; sleep $((RANDOM % 20 + 5)); done
