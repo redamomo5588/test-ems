@@ -1,0 +1,14 @@
+{
+ "name": "xc6-L_c80",
+ "cmd": "bash job_xc.sh L_c80 30000 60",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "h5py==3.16.0",
+  "cython==3.3.2",
+  "setuptools==84.2.1"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797120725.160089
+}
