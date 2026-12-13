@@ -1,0 +1,11 @@
+{
+ "name": "f22ev_G01_v01b",
+ "cmd": "bash run.sh G0.1 v01",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797185318.3407025
+}
