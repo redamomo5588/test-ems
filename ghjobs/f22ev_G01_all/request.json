@@ -1,0 +1,11 @@
+{
+ "name": "f22ev_G01_all",
+ "cmd": "bash run.sh G0.1 'v01 chain noise keystone s27 s25 checks'",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797180006.170524
+}
