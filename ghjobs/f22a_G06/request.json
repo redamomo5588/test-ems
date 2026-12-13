@@ -1,0 +1,11 @@
+{
+ "name": "f22a_G06",
+ "cmd": "bash job.sh G0.6",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797195700.909398
+}
