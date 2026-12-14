@@ -1,0 +1,17 @@
+{
+ "code_job": "f23_code",
+ "prev_job": "f23_prev",
+ "prefix": "f23",
+ "entries": [
+  "mem:f22:G0.1",
+  "mem:f22:G0.3",
+  "mem:f22:G0.6",
+  "mem:f23:G0.1",
+  "mem:f23:G0.3",
+  "mem:f23:G0.6",
+  "s11:f23:G0.60d:family_urban_ground",
+  "s11:f23:G0.60d:family_lowalt_multipath",
+  "s11:f23:G0.60d:family_birds_clutter"
+ ],
+ "submitted": 1797206749.2713811
+}

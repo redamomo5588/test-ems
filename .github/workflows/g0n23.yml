@@ -1,0 +1,62 @@
+name: g0n23
+# G0.N freeze 2.3 (F23-1 step 3, F23-5): matrix of jobs on one code bundle (ghjob bundle of request.code_job) and, for memscan
+# jobs, one stage-output bundle (request.prev_job). g0n22s11.yml setup + 16 GB swap. Each job: bash f23job.sh <entry> (entry from
+# request.entries). Output age-encrypted into ghjobs/<prefix>_<entry id>/out.tar.xz.age (ghjob layout, ghjob.py fetch).
+# Trigger: push of g0n/g0n23_request.json.
+on:
+  push:
+    paths: ['g0n/g0n23_request.json']
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs: {entries: '${{ steps.p.outputs.entries }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "entries=$(python3 -c "import json;print(json.dumps(json.load(open('g0n/g0n23_request.json'))['entries']))")" >> $GITHUB_OUTPUT
+  run:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        e: ${{ fromJson(needs.plan.outputs.entries) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12.3'}
+      - name: Swap 16 GB
+        run: |
+          sudo swapoff -a || true; sudo fallocate -l 16G /swapfile16 && sudo chmod 600 /swapfile16 && sudo mkswap /swapfile16 && sudo swapon /swapfile16; free -m
+      - name: Setup
+        env: {RUN_KEY: '${{ secrets.RUN_KEY }}'}
+        run: |
+          R=g0n/g0n23_request.json; J=$(python -c "import json;print(json.load(open('$R'))['code_job'])"); P=$(python -c "import json;print(json.load(open('$R')).get('prev_job',''))")
+          sudo mkdir -p /home/claude && sudo chown $USER /home/claude && mkdir -p /home/claude/wf/g0v02
+          python -m venv /home/claude/wf/g0v02/.venv && /home/claude/wf/g0v02/.venv/bin/pip -q install numpy==2.2.6 scipy==1.15.3
+          mkdir -p /tmp/work
+          for B in $J $P; do
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in ghjobs/$B/bundle.tar.xz.enc > /tmp/b.tar.xz
+            echo "$(sha256sum /tmp/b.tar.xz | cut -c1-64)" | diff - ghjobs/$B/bundle.sha256 && tar xJf /tmp/b.tar.xz -C /tmp/work && rm /tmp/b.tar.xz
+          done
+          sudo apt-get install -y -qq age > /dev/null
+          echo "OPENBLAS_NUM_THREADS=1" >> $GITHUB_ENV
+          if grep -qw avx512f /proc/cpuinfo && grep -qw avx512_vbmi2 /proc/cpuinfo && grep -q GenuineIntel /proc/cpuinfo; then
+            echo "OPENBLAS_CORETYPE=SkylakeX" >> $GITHUB_ENV; echo "NPY_DISABLE_CPU_FEATURES=AVX512_SPR" >> $GITHUB_ENV; fi
+      - name: Run
+        run: |
+          mkdir -p /tmp/o/out && cd /tmp/work && bash f23job.sh ${{ matrix.e }} /tmp/o/out
+      - name: Return (encrypted, ghjob layout)
+        if: always()
+        run: |
+          PRE=$(python -c "import json;print(json.load(open('g0n/g0n23_request.json'))['prefix'])"); J=${PRE}_$(echo "${{ matrix.e }}" | tr ':' '_')
+          mkdir -p /tmp/o/out; dmesg 2>/dev/null | grep -i -E 'killed process|out of memory' | tail -5 > /tmp/o/out/oom_dmesg.txt || true
+          cd /tmp/o && tar cJf /tmp/o.tar.xz out && mkdir -p $GITHUB_WORKSPACE/ghjobs/$J
+          age -r "$(cat $GITHUB_WORKSPACE/results_recipient.txt)" -o $GITHUB_WORKSPACE/ghjobs/$J/out.tar.xz.age /tmp/o.tar.xz
+          cd $GITHUB_WORKSPACE && echo "${{ job.status }} $(date -u +%FT%TZ)" > ghjobs/$J/status.txt
+          git config user.name fdtd-bot; git config user.email fdtd-bot@users.noreply.github.com
+          git add ghjobs/$J/out.tar.xz.age ghjobs/$J/status.txt && git commit -m "g0n23 $J done" || exit 0
+          for i in $(seq 1 12); do git pull -q --rebase origin main && git push -q && break; sleep $((RANDOM % 20 + 5)); done
