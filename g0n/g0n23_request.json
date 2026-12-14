@@ -1,13 +1,13 @@
 {
- "code_job": "f24_code2",
+ "code_job": "f24d_code",
  "prev_job": "",
- "prefix": "f24r",
+ "prefix": "f24d",
  "entries": [
-  "band:f24:G0.1:f24",
-  "band:f24:G0.3:f24",
-  "band:f24:G0.6:f24",
-  "band:f24:G0.60d:f24",
-  "band:f24:G0.60g:f24"
+  "band:f24:G0.1:f24d:2_4d",
+  "band:f24:G0.3:f24d:2_4d",
+  "band:f24:G0.6:f24d:2_4d",
+  "band:f24:G0.60d:f24d:2_4d",
+  "band:f24:G0.60g:f24d:2_4d"
  ],
- "submitted": 1797244959.0216975
+ "submitted": 1797263549.5564604
 }
