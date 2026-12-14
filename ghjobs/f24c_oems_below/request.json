@@ -1,0 +1,14 @@
+{
+ "name": "f24c_oems_below",
+ "cmd": "bash run_bird.sh below 10000",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "h5py==3.16.0",
+  "cython==3.3.2",
+  "setuptools==84.2.1"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797243707.8522115
+}
