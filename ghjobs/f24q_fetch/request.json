@@ -1,0 +1,10 @@
+{
+ "name": "f24q_fetch",
+ "cmd": "bash run.sh",
+ "pip": [
+  "numpy==2.2.6"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797251944.7869165
+}
