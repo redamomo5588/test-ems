@@ -1,0 +1,13 @@
+{
+ "name": "f24b_l1",
+ "cmd": "bash run.sh",
+ "pip": [
+  "numpy==1.26.4",
+  "scipy==1.11.4",
+  "setuptools==59.8.0",
+  "wheel"
+ ],
+ "python": "3.11",
+ "intel_pin": true,
+ "submitted": 1797243582.0680113
+}
