@@ -1,0 +1,13 @@
+{
+ "name": "f24b_l1grid2",
+ "cmd": "GRID=1 EPS=29.29,12.89 MAX_G=400 bash run.sh",
+ "pip": [
+  "numpy==1.26.4",
+  "scipy==1.11.4",
+  "setuptools==59.8.0",
+  "wheel"
+ ],
+ "python": "3.11",
+ "intel_pin": true,
+ "submitted": 1797252588.4834592
+}
