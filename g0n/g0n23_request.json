@@ -1,7 +1,7 @@
 {
- "code_job": "f24_code",
+ "code_job": "f24_code2",
  "prev_job": "",
- "prefix": "f24",
+ "prefix": "f24r",
  "entries": [
   "band:f24:G0.1:f24",
   "band:f24:G0.3:f24",
@@ -9,5 +9,5 @@
   "band:f24:G0.60d:f24",
   "band:f24:G0.60g:f24"
  ],
- "submitted": 1797243141.944387
+ "submitted": 1797244959.0216975
 }
