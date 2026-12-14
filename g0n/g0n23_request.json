@@ -1,13 +1,23 @@
 {
- "code_job": "f23b_code",
+ "code_job": "f23c_code",
  "prev_job": "",
- "prefix": "f23b",
+ "prefix": "f23c",
  "entries": [
-  "band:f23:G0.1",
-  "band:f23:G0.3",
-  "band:f23:G0.6",
-  "band:f23:G0.60d",
-  "band:f23:G0.60g"
+  "band:f23:G0.1:f23c",
+  "band:f23:G0.3:f23c",
+  "band:f23:G0.6:f23c",
+  "band:f23:G0.60d:f23c",
+  "band:f23:G0.60g:f23c",
+  "cs:f23:G0.1:f21",
+  "cs:f23:G0.3:f21",
+  "cs:f23:G0.6:f21",
+  "cs:f23:G0.60d:f21",
+  "cs:f23:G0.60g:f21",
+  "cs:f23:G0.1:f23c",
+  "cs:f23:G0.3:f23c",
+  "cs:f23:G0.6:f23c",
+  "cs:f23:G0.60d:f23c",
+  "cs:f23:G0.60g:f23c"
  ],
- "submitted": 1797209567.8943534
+ "submitted": 1797231350.940116
 }
