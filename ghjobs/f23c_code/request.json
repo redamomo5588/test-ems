@@ -1,0 +1,11 @@
+{
+ "name": "f23c_code",
+ "cmd": "echo bundle-only",
+ "pip": [
+  "numpy==2.2.6",
+  "scipy==1.15.3"
+ ],
+ "python": "3.12.3",
+ "intel_pin": true,
+ "submitted": 1797231344.740607
+}
