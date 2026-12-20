@@ -1,0 +1,225 @@
+name: runs
+# Port-excitation FDTD runs. Trigger: push of jobs/<SIDE>/request.json  {"side": "LH", "tag": "...", "cases": [...], "nrts_override": ""}
+# Bundle (code + geometry + model) is AES-256 encrypted (secret RUN_KEY); results are age-encrypted to a key held off-GitHub.
+on:
+  push:
+    paths:
+      - 'jobs/*/request.json'
+permissions:
+  contents: write
+env:
+  OEMS_COMMIT: f1d021db79acbd644ebcc899247bec72d0f55f9d
+  CACHE_KEY: openems-f1d021db79acbd644ebcc899247bec72d0f55f9d-py312-np226-sp1153-v2
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      side: ${{ steps.p.outputs.side }}
+      tag: ${{ steps.p.outputs.tag }}
+      cases: ${{ steps.p.outputs.cases }}
+      nrts: ${{ steps.p.outputs.nrts }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: p
+        run: |
+          f=$(git diff --name-only HEAD~1 HEAD | grep -E '^jobs/[^/]+/request.json$' | head -1)
+          echo "request file: $f"
+          python3 - "$f" >> $GITHUB_OUTPUT <<'EOF'
+          import json, sys
+          r = json.load(open(sys.argv[1]))
+          print('side=%s' % r['side']); print('tag=%s' % r['tag']); print('cases=%s' % json.dumps(r['cases'])); print('nrts=%s' % r.get('nrts_override', ''))
+          EOF
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: System libraries
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq build-essential cmake git libhdf5-dev libvtk9-dev \
+            libboost-all-dev libcgal-dev libtinyxml-dev qtbase5-dev libvtk9-qt-dev python3.12-dev python3.12-venv > /tmp/apt.log 2>&1
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            /opt/openEMS
+            /opt/emvenv
+          key: ${{ env.CACHE_KEY }}
+      - name: Build openEMS + Python bindings (pinned)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          sudo mkdir -p /opt/openEMS /opt/emvenv && sudo chown $USER /opt/openEMS /opt/emvenv
+          python3.12 -m venv /opt/emvenv
+          /opt/emvenv/bin/pip install -q numpy==2.2.6 scipy==1.15.3 h5py matplotlib cython setuptools shapely==2.2.0
+          git clone -q https://github.com/thliebig/openEMS-Project.git /tmp/oems
+          cd /tmp/oems && git checkout -q $OEMS_COMMIT && git submodule update -q --init --recursive
+          git log -1 --format='%H %cd' > /opt/openEMS/commit.txt
+          source /opt/emvenv/bin/activate
+          ./update_openEMS.sh /opt/openEMS --python > /tmp/build.log 2>&1 || (tail -60 /tmp/build.log; exit 1)
+          tail -3 /tmp/build.log
+          /opt/emvenv/bin/python -c "import openEMS, CSXCAD, numpy, scipy, shapely, h5py; print('py ok', numpy.__version__, scipy.__version__, shapely.__version__)"
+  run:
+    needs: [plan, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        alias: ${{ fromJSON(needs.plan.outputs.cases) }}
+    env:
+      SIDE: ${{ needs.plan.outputs.side }}
+      TAG: ${{ needs.plan.outputs.tag }}
+      NRTS_OVERRIDE: ${{ needs.plan.outputs.nrts }}
+      ALIAS: ${{ matrix.alias }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Runtime libraries
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libhdf5-dev libvtk9-dev libboost-all-dev libcgal-dev libtinyxml-dev \
+            qtbase5-dev libvtk9-qt-dev python3.12-dev age xz-utils > /tmp/apt.log 2>&1
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            /opt/openEMS
+            /opt/emvenv
+          key: ${{ env.CACHE_KEY }}
+          fail-on-cache-miss: true
+      - name: Decrypt bundle
+        env:
+          RUN_KEY: ${{ secrets.RUN_KEY }}
+        run: |
+          mkdir -p /tmp/w && cd /tmp/w
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in $GITHUB_WORKSPACE/jobs/$SIDE/bundle.tar.xz.enc > b.tar.xz
+          echo "$(sha256sum b.tar.xz | cut -c1-64)" | diff - $GITHUB_WORKSPACE/jobs/$SIDE/bundle.sha256
+          tar xJf b.tar.xz && rm b.tar.xz
+      - name: FDTD run + extraction
+        run: |
+          cd /tmp/w
+          export LD_LIBRARY_PATH=/opt/openEMS/lib:$LD_LIBRARY_PATH
+          start=$(date +%s)
+          /opt/emvenv/bin/python -I run_t15.py run "$ALIAS" > run_py.log 2>&1 || echo "RUN_EXIT=$?" >> run_py.log
+          echo "WALL_S=$(( $(date +%s) - start ))" >> run_py.log
+          tail -3 run_py.log
+      - name: Field slices
+        if: always()
+        run: |
+          cd /tmp/w; c=$(ls -d sim/*/ | head -1)
+          if [ -f "$c/Ediel.h5" ]; then /opt/emvenv/bin/python -I fd_slices.py "$c" > slices.log 2>&1 || echo "SLICE_EXIT=$?" >> slices.log; tail -1 slices.log; fi
+      - name: Pack, encrypt, push
+        if: always()
+        run: |
+          cd /tmp/w; c=$(ls -d sim/*/ | head -1); n=$(basename "$c")
+          python3 - "$c" <<'EOF'
+          import sys, os, re, json
+          c = sys.argv[1]; log = open(os.path.join(c, 'openEMS.log'), errors='replace').read() if os.path.exists(os.path.join(c, 'openEMS.log')) else ''
+          ts = re.findall(r'Timestep:\s*([0-9]+).*?Energy: ~([0-9.e+-]+) \(\s*-?\s*([0-9.]+)dB\)', log)
+          sp = re.findall(r'Speed:\s*([0-9.]+) MCells/s', log); rp = open('run_py.log', errors='replace').read()
+          st = dict(alias=os.environ['ALIAS'], side=os.environ['SIDE'], tag=os.environ['TAG'], status=open(os.path.join(c, 'STATUS')).read().strip() if os.path.exists(os.path.join(c, 'STATUS')) else 'no STATUS',
+                    extracted=os.path.exists(os.path.join(c, 'result_t15.npz')), slices=os.path.exists(os.path.join(c, 'slices.npz')),
+                    last_timestep=int(ts[-1][0]) if ts else None, last_energy_dB=-float(ts[-1][2]) if ts else None, speed_MCps=float(sp[-1]) if sp else None,
+                    wall_s=int(re.findall(r'WALL_S=([0-9]+)', rp)[-1]) if 'WALL_S=' in rp else None, run_exit='RUN_EXIT' in rp, run_id=os.environ.get('GITHUB_RUN_ID'))
+          # verdict (2026-12-02): openEMS stops on NaN as if the end criterion was reached -> check the energy trace itself
+          db = [-float(t[2]) for t in ts]; bad = []
+          if re.search(r'Energy: ~\s*(inf|nan)', log, re.I) or 'nandB' in log: bad.append('diverged (inf/NaN energy)')
+          if db and min(db) < db[-1] - 10.0: bad.append('energy grew %.2f dB above its minimum' % (db[-1] - min(db)))
+          if not db or db[-1] > -40.0: bad.append('not settled (last %s dB > -40)' % (db[-1] if db else None))
+          if 'Max. number of timesteps was reached' in log: bad.append('max timesteps reached')
+          if re.search(r'forced timestep.*larger than calculated timestep', log, re.I): bad.append('forced time step above the solver CFL step')
+          dt = re.findall(r'FDTD timestep is:\s*([0-9.e+-]+)', log); json.dump(dict(timestep_s=float(dt[-1]) if dt else None), open('timestep.json', 'w'))   # r-8: inside the encrypted pack only
+          st['verdict'] = 'FAIL: ' + '; '.join(bad) if bad else 'PASS'
+          json.dump(st, open('status.json', 'w'), indent=1); print(json.dumps(st))
+          EOF
+          tar cJf pack.tar.xz --ignore-failed-read run_py.log slices.log timestep.json "$c"/result_t15.npz "$c"/result_manifest.json "$c"/manifest.json "$c"/port_table.json \
+            "$c"/STATUS "$c"/openEMS.log "$c"/slices.npz $(ls "$c" | grep -E '^(port_ut|port_it|Vload)' | sed "s#^#$c#")
+          D=$GITHUB_WORKSPACE/results/$SIDE/$TAG; mkdir -p $D
+          age -r "$(cat $GITHUB_WORKSPACE/results_recipient.txt)" -o $D/$n.tar.xz.age pack.tar.xz
+          cp status.json $D/$n.status.json
+          cd $GITHUB_WORKSPACE
+          git config user.name "fdtd-bot"; git config user.email "fdtd-bot@users.noreply.github.com"
+          git add results && git commit -q -m "results $SIDE $TAG $n (run $GITHUB_RUN_ID)"
+          for i in $(seq 1 12); do git pull -q --rebase origin main && git push -q && echo pushed && break; sleep $((RANDOM % 20 + 5)); done
+      - name: Dielectric pack (W = sqrt(kappa dV/2) E) for the GitHub P_diel matrix
+        if: always()
+        env:
+          RUN_KEY: ${{ secrets.RUN_KEY }}
+        run: |
+          cd /tmp/w; c=$(ls -d sim/*/ | head -1)
+          if [ -f "$c/Ediel.h5" ]; then   # r-5 (Red 2026-12-04): after the results push; r-8: no clear-text values in the log
+            mkdir -p /tmp/edart
+            /opt/emvenv/bin/python -I diel_q.py pack "$c" > dielpack.log 2>&1 && echo "dielectric pack: exit 0" || echo "dielectric pack: FAILED"
+            if [ -f "$c/ediel_w.npz" ]; then
+              mkdir -p /tmp/edart && openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in "$c/ediel_w.npz" -out "/tmp/edart/ediel_${ALIAS}.npz.enc"
+            fi
+            openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in dielpack.log -out "/tmp/edart/dielpack_${ALIAS}.log.enc"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ediel-${{ matrix.alias }}
+          path: /tmp/edart/
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: warn
+  diel:
+    needs: [plan, build, run]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      SIDE: ${{ needs.plan.outputs.side }}
+      TAG: ${{ needs.plan.outputs.tag }}
+    steps:
+      - name: Free disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/share/boost "$AGENT_TOOLSDIRECTORY" || true
+          df -h / | tail -1
+      - uses: actions/checkout@v4
+      - name: Runtime libraries
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libhdf5-dev python3.12-dev age xz-utils > /tmp/apt.log 2>&1
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            /opt/openEMS
+            /opt/emvenv
+          key: ${{ env.CACHE_KEY }}
+          fail-on-cache-miss: true
+      - name: Decrypt bundle
+        env:
+          RUN_KEY: ${{ secrets.RUN_KEY }}
+        run: |
+          mkdir -p /tmp/w && cd /tmp/w
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in $GITHUB_WORKSPACE/jobs/$SIDE/bundle.tar.xz.enc > b.tar.xz
+          echo "$(sha256sum b.tar.xz | cut -c1-64)" | diff - $GITHUB_WORKSPACE/jobs/$SIDE/bundle.sha256
+          tar xJf b.tar.xz && rm b.tar.xz
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ediel-*
+          path: /tmp/edart
+          merge-multiple: true
+      - name: Dielectric-loss matrix Q (exact, all runs)
+        env:
+          RUN_KEY: ${{ secrets.RUN_KEY }}
+        run: |
+          mkdir -p /tmp/w/ed && cd /tmp/edart
+          for f in ediel_*.npz.enc; do a=${f#ediel_}; a=${a%.npz.enc}
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in "$f" -out "/tmp/w/ed/$a.npz" && rm "$f"; done
+          mkdir -p /tmp/w/plog; for f in dielpack_*.log.enc; do [ -f "$f" ] && openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in "$f" -out "/tmp/w/plog/${f%.enc}"; done
+          df -h / | tail -1
+          export DIEL_TAG="$TAG" DIEL_RUN_ID="$GITHUB_RUN_ID" DIEL_BUNDLE_SHA="$(cat $GITHUB_WORKSPACE/jobs/$SIDE/bundle.sha256)"   # r-3 binding
+          cd /tmp/w && /opt/emvenv/bin/python -I diel_q.py gram /tmp/w/ed /tmp/w/diel_matrix.npz > diel.log 2>&1; e=$?; echo "GRAM_EXIT=$e" >> diel.log; echo "gram exit $e"
+      - name: Encrypt, push
+        if: always()
+        run: |
+          cd /tmp/w; D=$GITHUB_WORKSPACE/results/$SIDE/$TAG; mkdir -p $D
+          tar cJf dpack.tar.xz --ignore-failed-read diel_matrix.npz diel.log plog
+          age -r "$(cat $GITHUB_WORKSPACE/results_recipient.txt)" -o $D/diel_matrix.tar.xz.age dpack.tar.xz
+          python3 -c "import json,re,os; l=open('diel.log').read() if os.path.exists('diel.log') else ''; json.dump(dict(ok=('GRAM_EXIT=0' in l), run_id=os.environ.get('GITHUB_RUN_ID')), open('$D/diel.status.json','w'), indent=1)"
+          cd $GITHUB_WORKSPACE
+          git config user.name "fdtd-bot"; git config user.email "fdtd-bot@users.noreply.github.com"
+          git add results && git commit -q -m "results $SIDE $TAG dielectric matrix (run $GITHUB_RUN_ID)"
+          for i in $(seq 1 12); do git pull -q --rebase origin main && git push -q && echo pushed && break; sleep $((RANDOM % 20 + 5)); done

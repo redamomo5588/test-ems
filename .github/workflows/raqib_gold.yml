@@ -1,0 +1,73 @@
+name: raqib_gold
+# Keyed: code, request, patterns, artifacts and results are AES-256 encrypted (RUN_KEY). Nothing readable is stored or uploaded.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['raqib_gold/request.json.enc']
+permissions:
+  contents: write
+concurrency: { group: raqib_gold, cancel-in-progress: false }
+env: { DEC: 'openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY', ENC: 'openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY' }
+jobs:
+  cpi:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy: { fail-fast: false, matrix: { m: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12.3' }
+      - run: pip install -q numpy==2.2.6 scipy==1.15.3
+      - name: Decrypt
+        env: { RUN_KEY: '${{ secrets.RUN_KEY }}' }
+        run: |
+          mkdir -p /tmp/w/out; cd raqib_gold
+          $DEC -in code.tar.xz.enc -out /tmp/c.tar.xz && echo "$(sha256sum /tmp/c.tar.xz | cut -c1-64)" | diff - code.sha256 && tar xJf /tmp/c.tar.xz -C /tmp/w
+          for u in 1 2; do $DEC -in pat_u$u.npz.enc -out /tmp/pat_u$u.npz && echo "$(sha256sum /tmp/pat_u$u.npz | cut -c1-64)" | diff - pat_u$u.sha256; done
+          $DEC -in request.json.enc -out /tmp/w/request.json
+      - name: CPIs on the fly + watchdog (wall budget)
+        timeout-minutes: 225
+        env: { RAQIB_PAT: /tmp/pat_u1.npz, RAQIB_PAT_U2: /tmp/pat_u2.npz, RAQIB_PROCS: '4' }
+        run: |
+          cd /tmp/w; M=${{ matrix.m }}; T0=$(date +%s)
+          B=$(python -c "import json;print(int(json.load(open('request.json')).get('budget_min',200))*60)")
+          python -c "
+          import json; r=json.load(open('request.json'))
+          for i,j in enumerate(r['jobs']):
+              if i % r['machines'] == $M: print(i, j['mode'], j['sub'], j['seed'], j['cpi'], json.dumps(j.get('over', {})).replace(' ', ''))
+          " > myjobs.txt
+          while read i md sb sd cp ov; do
+            if [ $(( $(date +%s)-T0 )) -ge $B ]; then echo "WATCHDOG machine=$M BUDGET_STOP before job=$i"; break; fi
+            s=$(date +%s)
+            timeout 1500 python -s run_cpi.py $md $sb $sd $cp out/j${i}.json run "$ov" || echo "FAIL job $i rc=$?"
+            echo "WATCHDOG machine=$M job=$i mode=$md sub=$sb wall_s=$(( $(date +%s)-s )) free_mb=$(free -m | awk '/Mem/{print $7}')"
+          done < myjobs.txt
+          echo "WATCHDOG machine=$M done=$(ls out | wc -l) of=$(wc -l < myjobs.txt)"
+      - name: Encrypt outputs
+        if: always()
+        env: { RUN_KEY: '${{ secrets.RUN_KEY }}' }
+        run: |
+          mkdir -p /tmp/a; cd /tmp/w && tar cJf /tmp/o.tar.xz out && $ENC -in /tmp/o.tar.xz -out /tmp/a/o${{ matrix.m }}.tar.xz.enc
+          rm -f /tmp/pat_u1.npz /tmp/pat_u2.npz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'g${{ matrix.m }}', path: /tmp/a/, retention-days: 3 }
+  summary:
+    needs: cpi
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: art }
+      - name: Merge + commit (encrypted)
+        env: { RUN_KEY: '${{ secrets.RUN_KEY }}' }
+        run: |
+          $DEC -in raqib_gold/request.json.enc -out /tmp/req.json; RUN=$(python3 -c "import json;print(json.load(open('/tmp/req.json'))['run'])")
+          mkdir -p /tmp/m; for f in art/*/*.enc; do $DEC -in $f -out /tmp/x.tar.xz && tar xJf /tmp/x.tar.xz -C /tmp/m; done
+          python3 -c "
+          import json,glob; R=[json.load(open(f)) for f in sorted(glob.glob('/tmp/m/out/*.json'))]
+          json.dump(R,open('/tmp/res.json','w')); print('results', len(R))"
+          $ENC -in /tmp/res.json -out raqib_gold/results_$RUN.json.enc
+          git config user.name redamomo5588; git config user.email redamomo5588@users.noreply.github.com
+          git add raqib_gold/results_$RUN.json.enc; git commit -qm "raqib_gold results [skip ci]"; git pull -q --rebase; git push -q
