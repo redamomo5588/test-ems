@@ -1,1 +1,0 @@
-{"name": "an4_ev1", "cmd": "bash run.sh", "pip": ["numpy==2.2.6", "scipy==1.15.3", "pytest==8.3.5"], "python": "3.12.3", "timeout_min": 60, "intel_pin": true}
