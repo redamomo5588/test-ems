@@ -1,5 +1,6 @@
 name: raqib_gold
 # Keyed: code, request, patterns, artifacts and results are AES-256 encrypted (RUN_KEY). Nothing readable is stored or uploaded.
+# The code bundle must hold env/requirements.lock and env/test_env.py of the molecule repository (pinned stack, hashes required).
 on:
   workflow_dispatch:
   push:
@@ -17,7 +18,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12.3' }
-      - run: pip install -q numpy==2.2.6 scipy==1.15.3
       - name: Decrypt
         env: { RUN_KEY: '${{ secrets.RUN_KEY }}' }
         run: |
@@ -26,6 +26,12 @@ jobs:
           $DEC -in $CB.tar.xz.enc -out /tmp/c.tar.xz && echo "$(sha256sum /tmp/c.tar.xz | cut -c1-64)" | diff - $CB.sha256 && tar xJf /tmp/c.tar.xz -C /tmp/w
           for u in 1 2; do $DEC -in pat_u$u.npz.enc -out /tmp/pat_u$u.npz && echo "$(sha256sum /tmp/pat_u$u.npz | cut -c1-64)" | diff - pat_u$u.sha256; done
           $DEC -in request.json.enc -out /tmp/w/request.json
+      - name: Pinned stack (lock with hashes) and environment test
+        run: |
+          cd /tmp/w/env; python -m venv /tmp/venv
+          /tmp/venv/bin/pip install --require-hashes --no-deps -r requirements.lock > /tmp/pip.log 2>&1 || { echo "install from the lock failed"; exit 1; }
+          /tmp/venv/bin/python -m pytest -p no:cacheprovider test_env.py > /tmp/env_test.log 2>&1 || { echo "environment test failed"; exit 1; }
+          echo "/tmp/venv/bin" >> $GITHUB_PATH
       - name: CPIs on the fly + watchdog (wall budget)
         timeout-minutes: 225
         env: { RAQIB_PAT: /tmp/pat_u1.npz, RAQIB_PAT_U2: /tmp/pat_u2.npz, RAQIB_PROCS: '4' }

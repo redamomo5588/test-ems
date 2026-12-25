@@ -1,13 +1,15 @@
 name: ghjob
-# Generic compute job: agents write/vet code locally, every calculation runs here. Input bundle AES-256 encrypted (RUN_KEY),
-# outputs age-encrypted to the off-GitHub key. Trigger: push of ghjobs/<name>/request.json
-#   {"name": "...", "cmd": "bash run.sh", "pip": ["numpy==2.2.6", ...], "python": "3.12.3", "timeout_min": 300, "intel_pin": true}
+# Generic compute job: agents write/vet code locally, every calculation runs here. Everything readable is inside the input bundle
+# (AES-256, RUN_KEY); outputs are age-encrypted to the off-GitHub key. The job log is public: a job must not print readable results.
+# Trigger: push of ghjobs/<name>/bundle.tar.xz.enc + bundle.sha256, made with tools/ghjob_pack.py of the molecule repository, one job per push.
+# Bundle: request.json {"name", "cmd", "intel_pin"}, env/requirements.lock, env/test_env.py, job/ (cmd runs in job/, results go to job/out/).
 on:
   push:
-    paths: ['ghjobs/*/request.json']
+    paths: ['ghjobs/*/bundle.tar.xz.enc']
 permissions:
   contents: write
   actions: read
+env: {W: /tmp/work}
 jobs:
   run:
     runs-on: ubuntu-24.04
@@ -16,37 +18,44 @@ jobs:
       - uses: actions/checkout@v4
         with: {fetch-depth: 2}
       - name: Which job
-        id: j
         run: |
-          N=$(git diff --name-only HEAD~1 HEAD | grep -E '^ghjobs/[^/]+/request.json$' | head -1 | cut -d/ -f2)
-          [ -n "$N" ] || { echo "no request changed"; exit 1; }
-          echo "name=$N" >> $GITHUB_OUTPUT
-          echo "py=$(python3 -c "import json;print(json.load(open('ghjobs/$N/request.json')).get('python','3.12.3'))")" >> $GITHUB_OUTPUT
-      - uses: actions/setup-python@v5
-        with: {python-version: '${{ steps.j.outputs.py }}'}
-      - name: Setup
+          N=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD | grep -E '^ghjobs/[A-Za-z0-9._-]+/bundle.tar.xz.enc$' | cut -d/ -f2)
+          [ "$(echo "$N" | grep -c .)" = 1 ] || { echo "the last commit must add exactly one job bundle"; exit 1; }
+          echo "N=$N" >> $GITHUB_ENV
+      - name: Decrypt
         env: {RUN_KEY: '${{ secrets.RUN_KEY }}'}
         run: |
-          N=${{ steps.j.outputs.name }}; R=ghjobs/$N/request.json
-          python -m venv /tmp/venv && /tmp/venv/bin/pip -q install $(python -c "import json;print(' '.join(json.load(open('$R')).get('pip',[])))")
-          mkdir -p /tmp/work && openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in ghjobs/$N/bundle.tar.xz.enc > /tmp/b.tar.xz
-          echo "$(sha256sum /tmp/b.tar.xz | cut -c1-64)" | diff - ghjobs/$N/bundle.sha256 && tar xJf /tmp/b.tar.xz -C /tmp/work && rm /tmp/b.tar.xz
-          sudo apt-get install -y -qq age > /dev/null
-          echo "OPENBLAS_NUM_THREADS=1" >> $GITHUB_ENV
-          if [ "$(python -c "import json;print(json.load(open('$R')).get('intel_pin',True))")" = True ] && grep -qw avx512f /proc/cpuinfo && grep -qw avx512_vbmi2 /proc/cpuinfo && grep -q GenuineIntel /proc/cpuinfo; then
+          mkdir -p $W
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in ghjobs/$N/bundle.tar.xz.enc -out /tmp/b.tar.xz
+          [ "$(sha256sum /tmp/b.tar.xz | cut -c1-64)" = "$(cat ghjobs/$N/bundle.sha256)" ] || { echo "bundle sha256 differs"; exit 1; }
+          tar xJf /tmp/b.tar.xz -C $W && rm /tmp/b.tar.xz
+          mkdir -p $W/job/out
+          [ "$(jq -r .name $W/request.json)" = "$N" ] || { echo "job name in the bundle differs"; exit 1; }
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12.3'}
+      - name: Pinned stack (lock with hashes) and environment test
+        run: |
+          O=$W/job/out
+          if [ "$(jq -r .intel_pin $W/request.json)" = true ] && grep -qw avx512f /proc/cpuinfo && grep -qw avx512_vbmi2 /proc/cpuinfo && grep -q GenuineIntel /proc/cpuinfo; then
             echo "OPENBLAS_CORETYPE=SkylakeX" >> $GITHUB_ENV; echo "NPY_DISABLE_CPU_FEATURES=AVX512_SPR" >> $GITHUB_ENV; fi
+          echo "OPENBLAS_NUM_THREADS=1" >> $GITHUB_ENV
+          python -m venv /tmp/venv
+          /tmp/venv/bin/pip install --require-hashes --no-deps -r $W/env/requirements.lock > $O/_pip.log 2>&1 || { echo "install from the lock failed"; exit 1; }
+          { grep -m1 'model name' /proc/cpuinfo; /tmp/venv/bin/python -V; /tmp/venv/bin/pip freeze --all; } > $O/_env.txt
+          cd $W/env && /tmp/venv/bin/python -m pytest -p no:cacheprovider test_env.py > $O/_env_test.log 2>&1 || { echo "environment test failed"; exit 1; }
+          echo "environment test passed"
       - name: Run
         env: {KNMI_API_KEY: '${{ secrets.KNMI }}', GH_ART_TOKEN: '${{ github.token }}'}
         run: |
-          N=${{ steps.j.outputs.name }}; C=$(python -c "import json;print(json.load(open('ghjobs/$N/request.json'))['cmd'])")
-          cd /tmp/work && mkdir -p out && { grep -m1 'model name' /proc/cpuinfo; /tmp/venv/bin/python -V; /tmp/venv/bin/pip freeze; env | grep -E 'OPENBLAS|NPY_' ; } > out/_env.txt
-          export PATH=/tmp/venv/bin:$PATH; set -o pipefail; ( time bash -c "$C" ) 2>&1 | tee out/_run.log
+          cd $W/job; env | grep -E 'OPENBLAS|NPY_' >> out/_env.txt
+          export PATH=/tmp/venv/bin:$PATH; set -o pipefail; ( time bash -c "$(jq -r .cmd $W/request.json)" ) 2>&1 | tee out/_run.log
       - name: Return (encrypted)
-        if: always()
+        if: always() && env.N != ''
         run: |
-          N=${{ steps.j.outputs.name }}; cd /tmp/work && tar cJf /tmp/o.tar.xz out
-          age -r "$(cat $GITHUB_WORKSPACE/results_recipient.txt)" -o $GITHUB_WORKSPACE/ghjobs/$N/out.tar.xz.age /tmp/o.tar.xz
-          cd $GITHUB_WORKSPACE && echo "${{ job.status }} $(date -u +%FT%TZ)" > ghjobs/$N/status.txt
+          sudo apt-get install -y -qq age > /dev/null
+          mkdir -p $W/job/out && tar cJf /tmp/o.tar.xz -C $W/job out
+          age -r "$(cat results_recipient.txt)" -o ghjobs/$N/out.tar.xz.age /tmp/o.tar.xz
+          echo "${{ job.status }} $(date -u +%FT%TZ)" > ghjobs/$N/status.txt
           git config user.name fdtd-bot; git config user.email fdtd-bot@users.noreply.github.com
           git add ghjobs/$N/out.tar.xz.age ghjobs/$N/status.txt && git commit -m "ghjob $N done" || exit 0
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
