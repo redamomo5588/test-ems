@@ -1,0 +1,251 @@
+name: xruns
+# Encrypted variant of runs.yml (rule 2026-12-20: nothing readable on a public repository). This file itself is public: no study content in it.
+# Copy of .github/workflows/runs.yml (sha256 8238f233678773cc23e2b5fc3310e332fa0d4de673bc5434f97dc371253c2066, left unchanged) with these changes only:
+#  1. the request is an encrypted file jobs/<PUB>/request.json.enc (AES-256-CBC, pbkdf2 600000, secret RUN_KEY, as the bundle); side, tag, cases and
+#     nrts_override are read inside the encrypted request; <PUB> is a neutral public word (proposed: X1);
+#  2. every status file (case status, dielectric status) is age-encrypted to results_recipient.txt, as the result packs;
+#  3. public paths and commit messages hold only <PUB>, the run id and the case letter: results/<PUB>/<run id>/case_<case>.*.age;
+#  4. the public job log prints only neutral WATCHDOG lines (no status word, time step, energy, speed, verdict, study name or case folder name;
+#     tar and python diagnostics go to /dev/null or into the encrypted pack); a failed results push ends the step with exit 1;
+#  5. the run verdict takes the end state from openEMS's own stop ('Time for N iterations', N < NrTS of the case manifest, no max-steps
+#     text, no inf / NaN, no forced-step warning, STATUS OK); the last printed energy line is information only.
+# Same pinned openEMS build, same cache key, same run / extraction / pack / dielectric steps. It does not start on jobs/*/request.json (runs.yml does).
+on:
+  push:
+    paths:
+      - 'jobs/*/request.json.enc'
+permissions:
+  contents: write
+env:
+  OEMS_COMMIT: f1d021db79acbd644ebcc899247bec72d0f55f9d
+  CACHE_KEY: openems-f1d021db79acbd644ebcc899247bec72d0f55f9d-py312-np226-sp1153-v2
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      pub: ${{ steps.p.outputs.pub }}
+      cases: ${{ steps.p.outputs.cases }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Plan
+        id: p
+        env:
+          RUN_KEY: ${{ secrets.RUN_KEY }}
+        run: |
+          f=$(git diff --name-only HEAD~1 HEAD | grep -E '^jobs/[^/]+/request.json.enc$' | head -1)
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in "$f" -out /tmp/request.json
+          echo "pub=$(basename "$(dirname "$f")")" >> $GITHUB_OUTPUT
+          python3 - >> $GITHUB_OUTPUT 2> /dev/null <<'EOF'
+          import json
+          r = json.load(open('/tmp/request.json'))
+          print('cases=%s' % json.dumps(r['cases']))
+          EOF
+          rm /tmp/request.json
+          echo "WATCHDOG plan: done"
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: System libraries
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq build-essential cmake git libhdf5-dev libvtk9-dev \
+            libboost-all-dev libcgal-dev libtinyxml-dev qtbase5-dev libvtk9-qt-dev python3.12-dev python3.12-venv > /tmp/apt.log 2>&1
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            /opt/openEMS
+            /opt/emvenv
+          key: ${{ env.CACHE_KEY }}
+      - name: Build openEMS + Python bindings (pinned)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          sudo mkdir -p /opt/openEMS /opt/emvenv && sudo chown $USER /opt/openEMS /opt/emvenv
+          python3.12 -m venv /opt/emvenv
+          /opt/emvenv/bin/pip install -q numpy==2.2.6 scipy==1.15.3 h5py matplotlib cython setuptools shapely==2.2.0
+          git clone -q https://github.com/thliebig/openEMS-Project.git /tmp/oems
+          cd /tmp/oems && git checkout -q $OEMS_COMMIT && git submodule update -q --init --recursive
+          git log -1 --format='%H %cd' > /opt/openEMS/commit.txt
+          source /opt/emvenv/bin/activate
+          ./update_openEMS.sh /opt/openEMS --python > /tmp/build.log 2>&1 || (tail -60 /tmp/build.log; exit 1)
+          tail -3 /tmp/build.log
+          /opt/emvenv/bin/python -c "import openEMS, CSXCAD, numpy, scipy, shapely, h5py; print('py ok', numpy.__version__, scipy.__version__, shapely.__version__)"
+  run:
+    needs: [plan, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        alias: ${{ fromJSON(needs.plan.outputs.cases) }}
+    env:
+      PUB: ${{ needs.plan.outputs.pub }}
+      ALIAS: ${{ matrix.alias }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Runtime libraries
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libhdf5-dev libvtk9-dev libboost-all-dev libcgal-dev libtinyxml-dev \
+            qtbase5-dev libvtk9-qt-dev python3.12-dev age xz-utils > /tmp/apt.log 2>&1
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            /opt/openEMS
+            /opt/emvenv
+          key: ${{ env.CACHE_KEY }}
+          fail-on-cache-miss: true
+      - name: Decrypt bundle
+        env:
+          RUN_KEY: ${{ secrets.RUN_KEY }}
+        run: |
+          mkdir -p /tmp/w && cd /tmp/w
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in $GITHUB_WORKSPACE/jobs/$PUB/bundle.tar.xz.enc > b.tar.xz
+          echo "$(sha256sum b.tar.xz | cut -c1-64)" | diff - $GITHUB_WORKSPACE/jobs/$PUB/bundle.sha256 > /dev/null
+          tar xJf b.tar.xz 2> /dev/null && rm b.tar.xz
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in $GITHUB_WORKSPACE/jobs/$PUB/request.json.enc -out request.json
+          echo "WATCHDOG decrypt: done"
+      - name: FDTD run + extraction
+        run: |
+          cd /tmp/w
+          export LD_LIBRARY_PATH=/opt/openEMS/lib:$LD_LIBRARY_PATH
+          export NRTS_OVERRIDE="$(python3 -c "import json; print(json.load(open('request.json')).get('nrts_override', ''))" 2> /dev/null)"
+          start=$(date +%s)
+          /opt/emvenv/bin/python -I run_t15.py run "$ALIAS" > run_py.log 2>&1 || echo "RUN_EXIT=$?" >> run_py.log
+          echo "WALL_S=$(( $(date +%s) - start ))" >> run_py.log
+          echo "WATCHDOG run: done"
+      - name: Field slices
+        if: always()
+        run: |
+          cd /tmp/w; c=$(ls -d sim/*/ 2> /dev/null | head -1)
+          if [ -f "$c/Ediel.h5" ]; then /opt/emvenv/bin/python -I fd_slices.py "$c" > slices.log 2>&1 || echo "SLICE_EXIT=$?" >> slices.log; fi
+          echo "WATCHDOG slices: done"
+      - name: Pack, encrypt, push
+        if: always()
+        run: |
+          cd /tmp/w; c=$(ls -d sim/*/ 2> /dev/null | head -1); n=$(basename "$c")
+          python3 - "$c" > /dev/null 2> pack_py.log <<'EOF'
+          import sys, os, re, json
+          c = sys.argv[1]; log = open(os.path.join(c, 'openEMS.log'), errors='replace').read() if os.path.exists(os.path.join(c, 'openEMS.log')) else ''
+          ts = re.findall(r'Timestep:\s*([0-9]+).*?Energy: ~([0-9.e+-]+) \(\s*-?\s*([0-9.]+)dB\)', log)
+          sp = re.findall(r'Speed:\s*([0-9.]+) MCells/s', log); rp = open('run_py.log', errors='replace').read()
+          R = json.load(open('request.json'))
+          st = dict(alias=os.environ['ALIAS'], side=R['side'], tag=R['tag'], status=open(os.path.join(c, 'STATUS')).read().strip() if os.path.exists(os.path.join(c, 'STATUS')) else 'no STATUS',
+                    extracted=os.path.exists(os.path.join(c, 'result_t15.npz')), slices=os.path.exists(os.path.join(c, 'slices.npz')),
+                    last_timestep=int(ts[-1][0]) if ts else None, last_energy_dB=-float(ts[-1][2]) if ts else None, speed_MCps=float(sp[-1]) if sp else None,
+                    wall_s=int(re.findall(r'WALL_S=([0-9]+)', rp)[-1]) if 'WALL_S=' in rp else None, run_exit='RUN_EXIT' in rp, run_id=os.environ.get('GITHUB_RUN_ID'))
+          # verdict (rule of 2027-01-02): the end state is openEMS's own stop, not the last printed energy line (printed about every 4 s of wall time, none at the stop)
+          db = [-float(t[2]) for t in ts]; bad = []
+          st['info_energy_grew_dB'] = (db[-1] - min(db)) if db else None   # information only (printed lines)
+          man = json.load(open(os.path.join(c, 'manifest.json'))) if os.path.exists(os.path.join(c, 'manifest.json')) else {}
+          cap = (man.get('settings') or {}).get('nrts'); it = re.findall(r'Time for ([0-9]+) iterations', log)
+          st['stop_iterations'] = int(it[-1]) if it else None; st['nrts'] = cap
+          if re.search(r'Energy: ~\s*(inf|nan)', log, re.I) or 'nandB' in log: bad.append('diverged (inf/NaN energy)')
+          if not it: bad.append('no openEMS stop line')
+          if cap is None: bad.append('no NrTS in manifest.json')
+          if it and cap is not None and int(it[-1]) >= int(cap): bad.append('stopped at the step cap')
+          if not st['status'].startswith('OK'): bad.append('STATUS not OK')
+          if 'Max. number of timesteps was reached' in log: bad.append('max timesteps reached')
+          if re.search(r'forced timestep.*larger than calculated timestep', log, re.I): bad.append('forced time step above the solver CFL step')
+          dt = re.findall(r'FDTD timestep is:\s*([0-9.e+-]+)', log); json.dump(dict(timestep_s=float(dt[-1]) if dt else None), open('timestep.json', 'w'))   # r-8: inside the encrypted pack only
+          st['verdict'] = 'FAIL: ' + '; '.join(bad) if bad else 'PASS'
+          json.dump(st, open('status.json', 'w'), indent=1)
+          EOF
+          tar cJf pack.tar.xz --ignore-failed-read run_py.log slices.log timestep.json pack_py.log "$c"/result_t15.npz "$c"/result_manifest.json "$c"/manifest.json "$c"/port_table.json \
+            "$c"/STATUS "$c"/openEMS.log "$c"/slices.npz $(ls "$c" 2> /dev/null | grep -E '^(port_ut|port_it|Vload)' | sed "s#^#$c#") 2> /dev/null
+          D=$GITHUB_WORKSPACE/results/$PUB/$GITHUB_RUN_ID; mkdir -p $D
+          age -r "$(cat $GITHUB_WORKSPACE/results_recipient.txt)" -o $D/case_$ALIAS.tar.xz.age pack.tar.xz
+          age -r "$(cat $GITHUB_WORKSPACE/results_recipient.txt)" -o $D/case_$ALIAS.status.json.age status.json
+          cd $GITHUB_WORKSPACE
+          git config user.name "fdtd-bot"; git config user.email "fdtd-bot@users.noreply.github.com"
+          git add results && git commit -q -m "results $PUB case $ALIAS (run $GITHUB_RUN_ID)"
+          ok=0; for i in $(seq 1 12); do git pull -q --rebase origin main > /dev/null 2>&1 && git push -q > /dev/null 2>&1 && ok=1 && echo "WATCHDOG push: done" && break; sleep $((RANDOM % 20 + 5)); done
+          [ "$ok" = 1 ] || { echo "WATCHDOG push: failed"; exit 1; }
+      - name: Dielectric pack (W = sqrt(kappa dV/2) E) for the GitHub P_diel matrix
+        if: always()
+        env:
+          RUN_KEY: ${{ secrets.RUN_KEY }}
+        run: |
+          cd /tmp/w; c=$(ls -d sim/*/ 2> /dev/null | head -1)
+          if [ -f "$c/Ediel.h5" ]; then   # r-5 (Red 2026-12-04): after the results push; r-8: no clear-text values in the log
+            mkdir -p /tmp/edart
+            /opt/emvenv/bin/python -I diel_q.py pack "$c" > dielpack.log 2>&1 || true
+            if [ -f "$c/ediel_w.npz" ]; then
+              mkdir -p /tmp/edart && openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in "$c/ediel_w.npz" -out "/tmp/edart/ediel_${ALIAS}.npz.enc"
+            fi
+            openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in dielpack.log -out "/tmp/edart/dielpack_${ALIAS}.log.enc"
+          fi
+          echo "WATCHDOG dielectric pack: done"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ediel-${{ matrix.alias }}
+          path: /tmp/edart/
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: warn
+  diel:
+    needs: [plan, build, run]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PUB: ${{ needs.plan.outputs.pub }}
+    steps:
+      - name: Free disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/share/boost "$AGENT_TOOLSDIRECTORY" || true
+          echo "WATCHDOG free disk: done"
+      - uses: actions/checkout@v4
+      - name: Runtime libraries
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libhdf5-dev python3.12-dev age xz-utils > /tmp/apt.log 2>&1
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            /opt/openEMS
+            /opt/emvenv
+          key: ${{ env.CACHE_KEY }}
+          fail-on-cache-miss: true
+      - name: Decrypt bundle
+        env:
+          RUN_KEY: ${{ secrets.RUN_KEY }}
+        run: |
+          mkdir -p /tmp/w && cd /tmp/w
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in $GITHUB_WORKSPACE/jobs/$PUB/bundle.tar.xz.enc > b.tar.xz
+          echo "$(sha256sum b.tar.xz | cut -c1-64)" | diff - $GITHUB_WORKSPACE/jobs/$PUB/bundle.sha256 > /dev/null
+          tar xJf b.tar.xz 2> /dev/null && rm b.tar.xz
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in $GITHUB_WORKSPACE/jobs/$PUB/request.json.enc -out request.json
+          echo "WATCHDOG decrypt: done"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ediel-*
+          path: /tmp/edart
+          merge-multiple: true
+      - name: Dielectric-loss matrix Q (exact, all runs)
+        env:
+          RUN_KEY: ${{ secrets.RUN_KEY }}
+        run: |
+          mkdir -p /tmp/w/ed && cd /tmp/edart
+          for f in ediel_*.npz.enc; do a=${f#ediel_}; a=${a%.npz.enc}
+            [ -f "$f" ] && openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in "$f" -out "/tmp/w/ed/$a.npz" && rm "$f"; done
+          mkdir -p /tmp/w/plog; for f in dielpack_*.log.enc; do [ -f "$f" ] && openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RUN_KEY -in "$f" -out "/tmp/w/plog/${f%.enc}"; done
+          export DIEL_TAG="$(python3 -c "import json; print(json.load(open('/tmp/w/request.json'))['tag'])" 2> /dev/null)" DIEL_RUN_ID="$GITHUB_RUN_ID" DIEL_BUNDLE_SHA="$(cat $GITHUB_WORKSPACE/jobs/$PUB/bundle.sha256)"   # r-3 binding
+          cd /tmp/w && /opt/emvenv/bin/python -I diel_q.py gram /tmp/w/ed /tmp/w/diel_matrix.npz > diel.log 2>&1; e=$?; echo "GRAM_EXIT=$e" >> diel.log; echo "WATCHDOG gram: done"
+      - name: Encrypt, push
+        if: always()
+        run: |
+          cd /tmp/w; D=$GITHUB_WORKSPACE/results/$PUB/$GITHUB_RUN_ID; mkdir -p $D
+          tar cJf dpack.tar.xz --ignore-failed-read diel_matrix.npz diel.log plog 2> /dev/null
+          age -r "$(cat $GITHUB_WORKSPACE/results_recipient.txt)" -o $D/diel_matrix.tar.xz.age dpack.tar.xz
+          python3 -c "import json,re,os; l=open('diel.log').read() if os.path.exists('diel.log') else ''; json.dump(dict(ok=('GRAM_EXIT=0' in l), run_id=os.environ.get('GITHUB_RUN_ID')), open('diel.status.json','w'), indent=1)" 2> /dev/null
+          age -r "$(cat $GITHUB_WORKSPACE/results_recipient.txt)" -o $D/diel.status.json.age diel.status.json
+          cd $GITHUB_WORKSPACE
+          git config user.name "fdtd-bot"; git config user.email "fdtd-bot@users.noreply.github.com"
+          git add results && git commit -q -m "results $PUB dielectric (run $GITHUB_RUN_ID)"
+          ok=0; for i in $(seq 1 12); do git pull -q --rebase origin main > /dev/null 2>&1 && git push -q > /dev/null 2>&1 && ok=1 && echo "WATCHDOG push: done" && break; sleep $((RANDOM % 20 + 5)); done
+          [ "$ok" = 1 ] || { echo "WATCHDOG push: failed"; exit 1; }
